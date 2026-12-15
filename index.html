@@ -24,6 +24,15 @@
   .req summary{cursor:pointer;font-weight:700;color:var(--purple);padding:12px 14px;min-height:48px;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
   .req ul{margin:0;padding:0 14px 12px 34px;font-size:16px;color:var(--ink)}
   .req li{margin:0 0 6px}
+  .steps{margin:0 0 18px;padding:0 0 0 24px;color:var(--mute);font-size:17px}
+  .steps li{margin:0 0 4px}
+  .steps b{color:var(--ink)}
+  .how{margin:0 0 14px;font-size:16px;color:var(--ink);background:#faf8fd;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+  .alt{margin-top:12px}
+  .alt summary{cursor:pointer;color:var(--mute);font-weight:700;font-size:16px;min-height:48px;padding:12px 0}
+  .search{grid-column:1 / span 2;width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;padding:0 12px;-webkit-appearance:none;appearance:none}
+  .search:focus{outline:3px solid #8a63d2;outline-offset:2px}
+  .count{margin:0 0 12px;color:var(--mute);font-size:15px}
   .btn{display:block;width:100%;min-height:56px;padding:15px 16px;border-radius:14px;font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;text-align:center;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
   .btn+.btn{margin-top:10px}
   .btn-wa{background:var(--green);color:#fff;border:2px solid var(--green)}
@@ -53,11 +62,13 @@
 <main>
   <div class="top"><img src="logo.svg" alt="intraRHecursos" width="230" height="63"></div>
   <h1>Vacantes disponibles</h1>
-  <p class="lead">Lee los requisitos, elige tu vacante y envía tu CV por WhatsApp o por correo. Aceptamos PDF, Word, JPG o PNG.</p>
+  <ol class="steps"><li>Elige tu vacante</li><li>Toca <b>WhatsApp</b> o <b>correo</b></li><li>Adjunta tu CV (PDF, Word, JPG o PNG) y envía</li></ol>
   <div class="filters" id="filters" hidden>
+    <input class="search" id="q" type="search" placeholder="Buscar puesto (ej. chófer, cajera)" aria-label="Buscar puesto" autocomplete="off">
     <select id="fCat" aria-label="Filtrar por profesión"></select>
     <select id="fZone" aria-label="Filtrar por ubicación"></select>
   </div>
+  <p class="count" id="count"></p>
   <div id="list"></div>
   <noscript>
     <div class="card">
@@ -72,14 +83,16 @@
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sTitle">
     <h3 id="sTitle">¿Con qué correo envías tu CV?</h3>
     <p class="sub" id="sSub"></p>
+    <p class="how">Se abre un correo ya escrito. Solo <b>adjunta tu CV</b> (clip), escribe tu nombre y teléfono, y envía.</p>
     <p class="tip" id="tip" hidden>Estás dentro de Instagram o Facebook. Si tu correo no se abre, toca ⋯ (arriba a la derecha) y elige “Abrir en el navegador”.</p>
     <div id="opts"></div>
-    <p class="small">¿Prefieres escribirlo tú? Copia los datos:</p>
+    <details class="alt" id="alt"><summary>¿No se abre? Escríbelo tú</summary>
     <div class="copyrow">
       <button class="btn opt" id="cMail" type="button">Copiar correo</button>
       <button class="btn opt" id="cSubj" type="button">Copiar asunto</button>
     </div>
     <p class="manual" id="manual"></p>
+    </details>
     <button class="close" id="sClose" type="button">Cerrar</button>
   </div>
 </div>
@@ -89,16 +102,54 @@
 var EMAIL = "tugente@intrarhecursos.com";
 var WHATSAPP = "18494524751"; /* con código de país, sin + ni espacios */
 /* req = lista de requisitos (opcional). Si no pones req, la vacante sale sin ese bloque. */
+var P = "Punta Cana", S = "Santo Domingo";
+var RES = "Residir en la zona de Verón, Bávaro o Punta Cana.";
+var C3 = "Indispensable contar con licencia de conducir categoría 3 vigente.";
+var VENTA_REQ = ["Estudiante de término o graduado de Mercadeo o Administración de Empresas.", "Experiencia comprobable en ventas, preferiblemente consultivas, por llamadas o videollamadas.", "Experiencia en cierre de ventas de alto valor.", "Manejo de CRM y seguimiento de prospectos.", RES];
 var VACANTES = [
-  { title: "Asesor Inmobiliario", zone: "Zona Este", cat: "Inmobiliaria" },
-  { title: "Agente de Ventas Telefónico", zone: "Punta Cana", cat: "Ventas",
-    req: [
-      "Estudiante de término o graduado de Mercadeo o Administración de Empresas.",
-      "Experiencia comprobable en ventas, preferiblemente consultivas, por llamadas o videollamadas.",
-      "Experiencia en cierre de ventas de alto valor.",
-      "Manejo de CRM y seguimiento de prospectos.",
-      "Residir en la zona de Verón, Bávaro o Punta Cana."
-    ] }
+  { title: "Encargada de Sucursal", zone: P, cat: "Gerencia y operaciones", req: ["Graduado en Administración de Empresas o áreas afines.", "Experiencia previa supervisando equipos, preferiblemente en mensajería, logística o servicio al cliente.", "Habilidades de comunicación, liderazgo y manejo de personal.", "Orientación a resultados y cumplimiento de metas.", "Manejo de herramientas informáticas y sistemas de gestión.", "Imprescindible residir en la zona de Verón, Bávaro o Punta Cana."] },
+  { title: "Abogado/a", zone: P, cat: "Legal", req: ["Grado en Derecho y estar habilitado para ejercer en el país.", "Conocimiento de leyes nacionales.", "Experiencia en redacción de documentos legales.", "Conocimiento en derecho comercial y sociedades.", "Inglés imprescindible."] },
+  { title: "Gestor/a de Contenido y Marketing", zone: P, cat: "Marketing", req: ["Profesional graduado o estudiante de término en áreas como marketing, publicidad o afines.", "Experiencia en contenido, redes sociales y creación digital.", "Manejo de herramientas como CapCut, Canva y similares.", "Manejo de Meta Business Suite y programación (deseable).", "Disponibilidad para trabajar presencial en Punta Cana."] },
+  { title: "Vendedor/a Inmobiliario", zone: P, cat: "Ventas", req: ["Graduado en Administración de Empresas, Mercadeo o áreas afines.", "Experiencia en ventas inmobiliarias.", "Manejo de Microsoft Office.", "Debe contar con vehículo propio.", "Residir en Verón, Punta Cana o zonas aledañas.", "Disponibilidad de trabajar horario de oficina."] },
+  { title: "Servicio al Cliente", zone: P, cat: "Servicio al cliente", req: ["Residencia en Punta Cana o Bávaro.", "Disponibilidad para trabajar en horarios rotativos, fines de semana y días feriados.", "Actitud positiva, responsabilidad y disposición para aprender.", "No requiere experiencia previa."] },
+  { title: "Asesora de Ventas (Tienda de Ropa)", zone: P, cat: "Ventas", req: ["Bachiller concluido o estudiante universitario.", "Experiencia en ventas y servicio al cliente (preferible).", "Conocimientos básicos de inglés.", "Capacidad para brindar apoyo en caja, organización de tienda y reposición de mercancía.", "Residir en Verón o zonas cercanas. (La empresa NO proporciona alojamiento ni transporte).", "Disponibilidad para trabajar en horarios rotativos."] },
+  { title: "Asesor de Ventas Internas", zone: P, cat: "Ventas", req: ["Graduado o estudiante de Administración de Empresas, Mercadeo, Contabilidad o carreras afines.", "Experiencia en ventas y servicio al cliente (preferible).", "Inglés avanzado.", "Experiencia en call center o servicios en inglés.", "Residir en Verón o zonas cercanas. (La empresa NO proporciona alojamiento ni transporte)."] },
+  { title: "Gerente de Gestión Humana", zone: P, cat: "Recursos Humanos", req: ["Licenciatura en Psicología Industrial, Administración de Empresas, Gestión Humana o carreras afines.", "Mínimo tres (3) años de experiencia en posiciones de supervisión, coordinación o gestión de equipos.", "Dominio de las plataformas y normativas relacionadas con TSS, SISALRIL, IDOPPRIL y el Ministerio de Trabajo.", "Experiencia en gestión de indicadores, auditorías y procesos de cumplimiento.", "Nivel de inglés intermedio."] },
+  { title: "Gerente de E-Commerce y OTA", zone: S, cat: "Gerencia y operaciones", req: ["Más de 5 años de experiencia liderando estrategias de E-Commerce, distribución hotelera, ventas online y Revenue Management.", "Conocimiento de OTAs, motores de reservas, channel managers y plataformas de distribución hotelera.", "Experiencia en negociación y gestión de relaciones con socios estratégicos.", "Inglés avanzado y Excel avanzado."] },
+  { title: "Coordinador Legal", zone: S, cat: "Legal", req: ["Graduado/a en Derecho.", "Mínimo 5 años de experiencia en Derecho Societario y Derecho Inmobiliario.", "Experiencia liderando y supervisando equipos de trabajo.", "Capacidad para desarrollar e implementar estrategias legales para la gestión y resolución de casos.", "Conocimiento en asesoría corporativa, contratos, procesos societarios y transacciones inmobiliarias.", "Residencia en Santo Domingo."] },
+  { title: "Commercial FP&A", zone: P, cat: "Finanzas y contabilidad", req: ["Licenciatura en Finanzas, Economía, Contabilidad, Administración de Empresas o carreras afines.", "Maestría o especialización en Finanzas Corporativas, Administración de Empresas (MBA) o certificaciones profesionales como CFA, CPA o equivalentes.", "Experiencia mínima de 5 años en áreas de Planeación y Análisis Financiero (FP&A), Control de Gestión Comercial o Finanzas de Ventas.", "Manejo de herramientas de inteligencia de negocios (BI).", "Inglés avanzado (indispensable).", "Vehículo propio y disponibilidad para desplazarse según las necesidades de la posición.", "Residir o disposición de mudarse en Punta Cana."] },
+  { title: "Chófer Almacenista", zone: P, cat: "Logística y transporte", req: ["Experiencia previa en almacén, manejo de inventario, transporte, montaje e instalación de muebles.", C3, "Conocimiento básico de manejo de mercancía y rutas, además de habilidades para el trabajo físico."] },
+  { title: "Chófer Categoría 3", zone: P, cat: "Logística y transporte", req: ["Experiencia previa como chófer.", C3, "Conocimiento de rutas Bávaro, Verón, Punta Cana.", "Responsabilidad y compromiso."] },
+  { title: "Asistente de Hogar", zone: P, cat: "Hogar y villas", req: ["Certificación de 8vo o Bachiller.", "Deseable experiencia en limpieza y cocina.", "Vivir en Bávaro, Verón o Punta Cana.", "Capacidad de seguir instrucciones y adaptarse a la rutina."] },
+  { title: "Conserje", zone: P, cat: "Hogar y villas", req: ["Certificación de 8vo o Bachiller.", "Deseable experiencia en limpieza.", "Buena comunicación y respeto.", "Capacidad de seguir instrucciones y adaptarse a la rutina."] },
+  { title: "Piscinero", zone: P, cat: "Hogar y villas", req: ["Certificación de 8vo o Bachiller.", "Deseable experiencia o conocimientos de mantenimiento de piscinas.", "Licencia categoría 2.", "Capacidad de seguir instrucciones y adaptarse a la rutina."] },
+  { title: "Asistente de Gerencia", zone: P, cat: "Administración", req: ["Profesional en Administración de Empresas, Contabilidad o carreras afines.", "Experiencia en manejo de documentación, reportes y seguimiento de procesos internos.", "Experiencia en coordinación de tareas y seguimiento de requerimientos entre departamentos.", "Manejo de Excel.", "Experiencia en procesos contables.", RES] },
+  { title: "Arquitecto/a Dibujante", zone: P, cat: "Ingeniería y arquitectura", req: ["Estudiante de término o graduada de Arquitectura.", "Dominio de AutoCAD.", "No se requiere experiencia laboral previa.", RES] },
+  { title: "Pasante de Arquitecto Dibujante", zone: P, cat: "Ingeniería y arquitectura", req: ["Conocimiento básico de AutoCAD.", "No se requiere experiencia laboral previa.", RES] },
+  { title: "Servicio al Cliente (Cafetería)", zone: P, cat: "Servicio al cliente", req: ["Experiencia previa en servicio al cliente, cafeterías, restaurantes o áreas afines.", "Disponibilidad de horario.", "Certificación de 8vo curso.", RES] },
+  { title: "Barista", zone: P, cat: "Gastronomía y alimentos", req: ["Experiencia previa como barista en cafeterías, restaurantes o áreas afines.", "Disponibilidad de horario.", "Vehículo propio.", RES] },
+  { title: "Cajera", zone: P, cat: "Servicio al cliente", req: ["Experiencia previa en caja, cafeterías, restaurantes o áreas afines.", "Disponibilidad de horario.", "Certificación de 8vo curso.", RES] },
+  { title: "Recepcionista Administrativa", zone: P, cat: "Administración", req: ["Experiencia en recepción, administración o puestos afines.", "Disponibilidad de horario.", RES, "Manejo de agendas, sistemas de citas y Office 365."] },
+  { title: "Cajera Vendedora (Tienda de Ropa)", zone: P, cat: "Ventas", req: ["Experiencia en ventas o en servicio al cliente.", "Disponibilidad para trabajar turnos rotativos.", "Residir en la zona de Verón o zonas cercanas.", "Inglés intermedio."] },
+  { title: "Asistente Administrativo/a de Almacén", zone: P, cat: "Administración", req: ["Estudiante de Administración, Contabilidad o carreras afines.", "Experiencia en operaciones administrativas de almacén.", "Experiencia en manejo y control de inventario, entradas y salidas de mercancía.", "Manejo de Excel.", RES] },
+  { title: "Analista de Recursos Humanos", zone: S, cat: "Recursos Humanos", req: ["Estudiante de término o graduado(a) de Psicología Industrial.", "1 a 2 años de experiencia en Recursos Humanos, Gestión Humana o Reclutamiento y Selección.", "Experiencia en publicación de vacantes, búsqueda, depuración, entrevistas y selección de candidatos.", "Experiencia en manejo de expedientes, documentación e ingreso de personal.", "Conocimientos de inducción, asistencia, novedades y procesos administrativos de personal."] },
+  { title: "Asistente Administrativa", zone: P, cat: "Administración", req: ["Profesional o estudiante de término en Administración de Empresas, Contabilidad o carreras afines.", "Manejo de paquete de Office y herramientas digitales para control administrativo.", "Imprescindible residir en la zona de Verón o Bávaro."] },
+  { title: "Ingeniero/a Residente", zone: P, cat: "Ingeniería y arquitectura", req: ["Ingeniero Civil, Arquitecto o estudiante de término.", "2 a 3 años de experiencia en construcción, residencia, supervisión y control de obras.", "Experiencia en manejo de bitácoras y seguimiento de avances de obra.", "Experiencia en supervisión de obra.", "Vehículo propio y laptop.", RES] },
+  { title: "Cocinera de Villa", zone: P, cat: "Hogar y villas", req: ["Experiencia preparando comidas variadas y caseras.", "Conocimientos de higiene y manipulación de alimentos.", "Disponibilidad para trabajar en villas y adaptarse a las necesidades de los clientes.", "Disponible con alojamiento."] },
+  { title: "Camarista en Villa de Lujo", zone: P, cat: "Hogar y villas", req: ["Experiencia mínima de 2 años como camarista en villas de lujo.", "Experiencia en limpieza y mantenimiento de áreas comunes y habitaciones.", "Disponibilidad de trabajar con alojamiento."] },
+  { title: "Utility de Mantenimiento de Villa", zone: P, cat: "Hogar y villas", req: ["Experiencia previa en mantenimiento general o como Utility, Handyman o Conserje en villas.", "Conocimientos básicos de electricidad, plomería, carpintería y pintura.", "Licencia de conducir vigente.", "Disponibilidad con alojamiento."] },
+  { title: "Camarero", zone: P, cat: "Gastronomía y alimentos", req: ["Experiencia previa como camarero de bares y restaurantes.", "Disponibilidad de horario y facilidad para trabajar en equipo.", "Preferible tener motor o carro.", "Residir en Verón, Bávaro o Punta Cana."] },
+  { title: "Ingeniero/a de Control y Presupuesto", zone: P, cat: "Ingeniería y arquitectura", req: ["Ingeniero(a) Civil o Arquitecto(a), colegiado(a) en CODIA.", "Mínimo 3 años de experiencia en presupuestos y cubicaciones de obras.", "Manejo avanzado de Excel y conocimientos de AutoCAD o Presto.", "Conocimiento de costos y precios de materiales de construcción en República Dominicana.", "Licencia de conducir y vehículo propio.", RES] },
+  { title: "Analista FP&A", zone: S, cat: "Finanzas y contabilidad", req: ["Grado universitario en Economía, Administración, Ingeniería Industrial o áreas afines.", "Maestría o especialidad en Finanzas o Dirección de Empresas (deseable).", "Mínimo 3 años de experiencia en presupuestos, análisis financiero y modelos financieros.", "Manejo avanzado de Excel, proyecciones financieras y evaluación de proyectos.", "Residir en la zona de Santo Domingo."] },
+  { title: "Gerente de Showroom y Diseño de Interiores", zone: S, cat: "Gerencia y operaciones", req: ["Mínimo 5 años de experiencia en la industria del mobiliario.", "Graduado de Diseño de Interiores o Arquitectura.", "Conocimientos en diseño de interiores y asesoría comercial.", "Experiencia en supervisión de personal y gestión de proyectos.", "Capacidad para gestionar exhibiciones y dar seguimiento a cotizaciones y metas comerciales.", "Residir en la zona de Santo Domingo."] },
+  { title: "Coordinadora de Operaciones", zone: P, cat: "Gerencia y operaciones", req: ["Estudiante de término o recién graduada de Ingeniería Civil, Industrial o áreas afines.", "Manejo avanzado de Excel y elaboración de reportes.", "Facilidad de comunicación y atención a clientes.", "Experiencia en soporte administrativo y seguimiento operativo (deseable).", RES] },
+  { title: "Closer de Ventas", zone: P, cat: "Ventas", req: VENTA_REQ },
+  { title: "Agente de Ventas Telefónico", zone: P, cat: "Ventas", req: VENTA_REQ },
+  { title: "Carnicero", zone: P, cat: "Gastronomía y alimentos", req: ["Experiencia comprobable como carnicero.", "Conocimiento en corte, desposte y preparación de carnes.", "Manejo adecuado de herramientas y equipos de carnicería.", "Disponibilidad para vivir en Verón o Punta Cana."] },
+  { title: "Vendedor de Productos Cárnicos", zone: P, cat: "Ventas", req: ["Experiencia comprobable en ventas, preferiblemente de productos cárnicos.", "Experiencia en ventas de productos de consumo masivo.", "Conocimiento de la zona Este: La Romana, Bávaro, Punta Cana y Miches.", RES, "Vehículo propio."] },
+  { title: "Contador/a General", zone: P, cat: "Finanzas y contabilidad", req: ["Licenciatura en Contabilidad.", "Experiencia comprobable en contabilidad general.", "Experiencia en empresas de consumo masivo (preferiblemente).", "Conocimientos de registros contables, conciliaciones y elaboración de estados financieros.", RES] },
+  { title: "Ejecutivo de Ventas B2B", zone: P, cat: "Ventas", req: ["Experiencia en ventas B2B (empresa a empresa).", "Experiencia negociando con constructoras, desarrolladoras, ingenieros, arquitectos o clientes corporativos.", "Capacidad para preparar cotizaciones y presupuestos.", "Manejo de herramientas digitales y CRM.", "Vehículo propio.", RES] },
+  { title: "Supervisor de Operaciones", zone: S, cat: "Gerencia y operaciones", req: ["Graduado de Administración de Empresas o Ingeniería Industrial.", "Mínimo 2 años de experiencia en supervisión de operaciones, sucursales o instalaciones.", "Experiencia coordinando personal administrativo y operativo.", "Conocimientos de inventarios, caja chica, compras y control de gastos.", "Manejo de Excel y elaboración de reportes.", "Vehículo propio y disponibilidad para trasladarse entre diferentes localidades."] }
 ];
 /* ============================================= */
 
@@ -108,14 +159,14 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 
 /* Mensajes: mismo formato en WhatsApp y correo para poder filtrar a mano o con script */
 function build(v){
-  var subject = v.title + " - " + v.zone + " - ";
-  var head = "POSTULACIÓN\nVacante: " + v.title + "\nZona: " + v.zone;
-  var waText = head + "\nNombre completo: ";
-  var body = head + "\n\nNombre completo: \nTeléfono: \n\nAdjunto mi CV (PDF, Word, JPG o PNG).";
+  var subject = v.title + " - " + v.zone;
+  var head = "Hola, quiero postularme a esta vacante:\nVacante: " + v.title + "\nZona: " + v.zone;
+  var waText = head + "\nMi nombre: ";
+  var body = head + "\n\nMi nombre: \nMi teléfono: \n\n(Mi CV va adjunto)";
   var s = encodeURIComponent(subject), b = encodeURIComponent(body), t = encodeURIComponent(EMAIL);
   return {
     subject: subject,
-    wa: "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(waText),
+    wa: "https://wa.me/" + (v.wa || WHATSAPP) + "?text=" + encodeURIComponent(waText),
     mailto: "mailto:" + EMAIL + "?subject=" + s + "&body=" + encodeURIComponent(body.replace(/\n/g, "\r\n")),
     gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + t + "&su=" + s + "&body=" + b,
     outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=" + t + "&subject=" + s + "&body=" + b
@@ -141,7 +192,8 @@ function card(v, i){
   '</section>';
 }
 
-var fCat = document.getElementById("fCat"), fZone = document.getElementById("fZone"), box = document.getElementById("filters");
+var fCat = document.getElementById("fCat"), fZone = document.getElementById("fZone"), box = document.getElementById("filters"), qEl = document.getElementById("q");
+function norm(t){ t = String(t).toLowerCase(); try{ t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }catch(e){} return t; }
 var shown = [];
 
 function uniq(key){
@@ -153,8 +205,9 @@ function fill(sel, label, values){
   sel.innerHTML = '<option value="">' + label + '</option>' + values.map(function(x){ return '<option>' + esc(x) + '</option>'; }).join("");
 }
 function render(){
-  var c = fCat.value, z = fZone.value;
-  shown = VACANTES.filter(function(v){ return (!c || v.cat === c) && (!z || v.zone === z); });
+  var c = fCat.value, z = fZone.value, q = norm(qEl.value.replace(/^\s+|\s+$/g, ""));
+  shown = VACANTES.filter(function(v){ return (!c || v.cat === c) && (!z || v.zone === z) && (!q || norm(v.title).indexOf(q) > -1); });
+  document.getElementById("count").textContent = shown.length + (shown.length === 1 ? " vacante" : " vacantes");
   var html = "";
   for(var i = 0; i < shown.length; i++){ html += card(shown[i], i); }
   document.getElementById("list").innerHTML = html || '<p class="empty">No hay vacantes con ese filtro.</p>';
@@ -178,7 +231,8 @@ function openSheet(v, btn){
   document.getElementById("cMail").textContent = "Copiar correo";
   document.getElementById("cSubj").textContent = "Copiar asunto";
   document.getElementById("tip").hidden = !enApp;
-  document.getElementById("manual").innerHTML = 'Correo: <b>' + esc(EMAIL) + '</b><br>Asunto: <b>' + esc(l.subject) + 'Tu Nombre</b><br>Adjunta tu CV en PDF, Word, JPG o PNG.';
+  document.getElementById("alt").open = false;
+  document.getElementById("manual").innerHTML = 'Correo: <b>' + esc(EMAIL) + '</b><br>Asunto: <b>' + esc(l.subject) + '</b><br>Adjunta tu CV en PDF, Word, JPG o PNG.';
   sheet.hidden = false;
   document.body.style.overflow = "hidden";
   document.getElementById("sClose").focus();
@@ -227,6 +281,7 @@ function init(){
     fill(fZone, "Todas las ubicaciones", uniq("zone"));
     fCat.addEventListener("change", render);
     fZone.addEventListener("change", render);
+    qEl.addEventListener("input", render);
   }
   render();
 }
