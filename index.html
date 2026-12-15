@@ -6,6 +6,8 @@
 <title>Vacantes disponibles | intraRHecursos</title>
 <meta name="description" content="Consulta las vacantes de intraRHecursos y aplica por WhatsApp o por correo.">
 <meta name="theme-color" content="#503086">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preload" href="poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -161,14 +163,57 @@
     .fc2 .soc{margin:0;flex-wrap:nowrap}
     .soc-row{flex:1 1 0}
     .fc3{flex:none;text-align:center}
-    .hero{padding:40px 0 14px}
-    .hero h1{font-size:32px}
-    .hero .sub{font-size:16px;max-width:640px}
-    .seg{max-width:760px;flex-wrap:nowrap}
-    .seg button{flex:1 1 auto;padding:0 14px}
-    .search{max-width:640px}
-    #list{display:grid;grid-template-columns:1fr 1fr;grid-gap:16px;align-items:start}
     .card{margin-bottom:0}
+  }
+
+  /* ===== Ajuste por dispositivo ===== */
+  .noreq{margin:8px 0 0;font-size:12.5px;color:var(--mute);font-style:italic}
+  .hero{padding:18px 0 14px}
+  .hero .kicker{margin-bottom:8px;font-size:11px;padding:4px 10px}
+  .hero h1{font-size:23px;margin-bottom:4px}
+  .hero .sub{font-size:14px;margin-bottom:14px}
+  .steps .n{width:30px;height:30px;line-height:30px;font-size:13px;margin-bottom:6px}
+  .steps li{font-size:12px}
+  .steps li:not(:last-child):after{top:14px}
+  .fmt{margin-top:12px;font-size:12px}
+  .tools{padding-top:14px}
+  .search{height:44px;font-size:15px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:10px 0}
+  .seg button{padding:0 8px;min-height:38px;font-size:13.5px}
+  @media (min-width:640px){ .seg{display:flex;flex-wrap:nowrap} .seg button{flex:1 0 auto;padding:0 14px} }
+  .count{margin:6px 2px 10px;font-size:13.5px}
+  .card{padding:12px 13px;margin-bottom:10px;border-radius:13px;box-shadow:0 4px 14px rgba(46,26,85,.05)}
+  .tile{width:38px;height:38px;border-radius:10px;margin-right:11px}
+  .tile svg{width:21px;height:21px}
+  .card h2{font-size:16px}
+  .meta{font-size:13px}.meta svg{width:14px;height:14px}
+  .area{font-size:12.5px}
+  .req{margin-top:10px}
+  .req summary{min-height:38px;font-size:13.5px}
+  .req li{font-size:13.5px;padding-bottom:6px}
+  .apply.solo{margin-top:10px}
+  .apply .btn{min-height:42px;font-size:14.5px}
+  .wrap{max-width:1200px}
+  @media (min-width:640px){
+    #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:12px;align-items:start}
+    .card{margin-bottom:0}
+    .trow{display:flex;gap:12px;align-items:center}
+  }
+  @media (min-width:860px){
+    .hero{padding:22px 0 18px;text-align:left}
+    .hwrap{display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .hl{flex:1;min-width:0}
+    .hr{flex:0 0 440px;text-align:center}
+    .hero h1{font-size:30px}
+    .hero .sub{margin:0;font-size:15px;max-width:none}
+    .steps{max-width:none}
+    .tools{display:flex;gap:12px;align-items:center;padding-top:18px}
+    .tools .search{flex:1 1 auto;max-width:none;margin:0}
+    .tools .seg{flex:0 0 auto;margin:0;max-width:none}
+    .count{margin:12px 2px 10px}
+  }
+  @media (min-width:1080px){
+    #list{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
 
   .sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(27,21,48,.62);display:flex;align-items:flex-end;justify-content:center;z-index:10}
@@ -195,16 +240,20 @@
 <body>
 <header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos" width="172" height="47"></div></header>
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hwrap">
+    <div class="hl">
     <span class="kicker">OPORTUNIDADES DE EMPLEO</span>
     <h1>Vacantes disponibles</h1>
     <p class="sub">Elige el puesto que va contigo y envía tu currículum en pocos pasos.</p>
+    </div>
+    <div class="hr">
     <ol class="steps">
       <li><span class="n">1</span>Elige la vacante</li>
       <li><span class="n">2</span><span id="paso2">Postúlate por WhatsApp o correo</span></li>
       <li><span class="n">3</span>Envía tu currículum</li>
     </ol>
     <span class="fmt">Formatos: <b>PDF, Word o imagen (JPG, PNG)</b></span>
+    </div>
   </div>
 </section>
 <main class="wrap">
@@ -212,6 +261,7 @@
   <div class="tools" id="tools" hidden>
     <input class="search" id="q" type="search" placeholder="Escribe el puesto (ej. chófer)" aria-label="Buscar puesto" autocomplete="off">
     <div class="seg" id="seg" role="group" aria-label="Zona"></div>
+
   </div>
   <p class="count" id="count"></p>
   <div id="list"></div>
@@ -405,7 +455,7 @@ function build(v){
 }
 
 function reqBlock(v, abierto){
-  if(!v.req || !v.req.length){ return ""; }
+  if(!v.req || !v.req.length){ return '<p class="noreq">Los requisitos te los explicamos al contactarte.</p>'; }
   var li = "";
   for(var k = 0; k < v.req.length; k++){ li += "<li>" + esc(v.req[k]) + "</li>"; }
   return '<details class="req"' + (abierto ? " open" : "") + '><summary>Ver requisitos</summary><ul>' + li + '</ul></details>';
@@ -737,20 +787,30 @@ function arrancar(){ try{ init(); }catch(err){
     '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '">Escribir por WhatsApp</a>' +
     '<p>O escribe a <b>' + esc(EMAIL) + '</b> indicando la vacante y la zona en el asunto.</p></section>';
 } }
-/* Las vacantes se leen de la hoja "Vacantes" (portal publicar). Si no responde, se usa la lista de respaldo de arriba. */
+/* Las vacantes se leen de la hoja "Vacantes" (portal publicar).
+   Para que cargue al instante: se muestra la última lista guardada en este teléfono (o la de respaldo)
+   y, en segundo plano, se pide la lista al día; si cambió, se actualiza sola. */
+var CLAVE_LOCAL = "intra_vac_v1";
+try{ var guardada = JSON.parse(localStorage.getItem(CLAVE_LOCAL) || "null"); if(guardada && guardada.length){ VACANTES = guardada; } }catch(e){}
+arrancar();
 if(SCRIPT_URL){
-  document.getElementById("list").innerHTML = '<div class="empty">Cargando vacantes…</div>';
-  var xr = new XMLHttpRequest(), listo = false;
-  function seguir(){ if(!listo){ listo = true; arrancar(); } }
+  var xr = new XMLHttpRequest();
   xr.open("GET", SCRIPT_URL + "?accion=vacantes", true);
-  xr.timeout = 15000;
+  xr.timeout = 20000;
   xr.onload = function(){
-    try{ var r = JSON.parse(xr.responseText); if(r.ok && Object.prototype.toString.call(r.vacantes) === "[object Array]"){ VACANTES = r.vacantes; } }catch(e){}
-    seguir();
+    try{
+      var r = JSON.parse(xr.responseText);
+      if(!r.ok || Object.prototype.toString.call(r.vacantes) !== "[object Array]"){ return; }
+      var nueva = JSON.stringify(r.vacantes);
+      try{ localStorage.setItem(CLAVE_LOCAL, nueva); }catch(e){}
+      if(nueva === JSON.stringify(VACANTES, function(k, x){ return k === "_k" ? undefined : x; })){ return; }
+      VACANTES = r.vacantes;
+      if(typeof buildTools === "function" && !tools.hidden){ buildTools(); }
+      render();
+    }catch(e){}
   };
-  xr.onerror = xr.ontimeout = seguir;
   xr.send();
-} else { arrancar(); }
+}
 </script>
 </body>
 </html>
