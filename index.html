@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vacantes disponibles | intraRHecursos</title>
-<meta name="description" content="Elige una vacante y postúlate en un toque: se abre tu correo con el mensaje listo.">
+<meta name="description" content="Elige una vacante y postúlate: te ayudamos a enviar tu CV por correo o WhatsApp.">
 <style>
   :root{--purple:#503086;--purple-dark:#3a2063;--lav:#F3EFF9;--line:#d9d0ea;--ink:#241a3a;--mute:#5d5278}
   *{box-sizing:border-box}
   body{margin:0;background:var(--lav);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
-  main{max-width:520px;margin:0 auto;padding:24px 16px 40px}
-  .brand{font-weight:700;font-size:18px;color:var(--purple);margin:0 0 6px}
-  .brand span{font-weight:400}
+  main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+  .top{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:center}
+  .top img{display:block;width:190px;max-width:70%;height:auto}
   h1{font-size:28px;line-height:1.1;margin:0 0 6px;color:var(--purple);letter-spacing:-.02em;text-transform:uppercase}
   .lead{color:var(--mute);margin:0 0 18px;font-size:16px}
   .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
@@ -21,30 +21,54 @@
   h2{font-size:19px;line-height:1.2;margin:0 0 6px;color:var(--purple-dark);text-transform:uppercase}
   .chip{display:inline-block;border:2px solid var(--purple);color:var(--purple);font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:14px}
   .row{display:flex;gap:10px}
-  .btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;text-align:center}
-  .btn-main{flex:1;background:var(--purple);color:#fff}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;text-align:center;font-family:inherit;cursor:pointer}
+  .btn-main{flex:1;background:var(--purple);color:#fff;border:2px solid var(--purple)}
   .btn-wa{border:2px solid var(--purple);color:var(--purple);background:#fff}
-  .btn-alt{flex:1;border:2px solid var(--line);color:var(--ink);background:#fff;font-size:15px;min-height:44px}
-  .btn:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8a63d2;outline-offset:3px}
-  details{margin-top:12px}
-  summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}
-  .alts{display:flex;gap:10px;margin-top:8px}
-  .manual{font-size:13px;color:var(--mute);margin:10px 0 0;overflow-wrap:anywhere}
-  .manual b{color:var(--ink)}
+  .btn:focus-visible,select:focus-visible{outline:3px solid #8a63d2;outline-offset:3px}
   .empty{color:var(--mute);text-align:center;padding:20px 0}
+  .sheet{position:fixed;inset:0;background:rgba(36,26,58,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+  .sheet[hidden]{display:none}
+  .panel{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 24px}
+  @media (min-width:600px){.sheet{align-items:center}.panel{border-radius:22px}}
+  .panel h3{font-size:20px;line-height:1.2;margin:0 0 4px;color:var(--purple-dark)}
+  .panel .sub{margin:0 0 14px;color:var(--mute);font-size:15px}
+  .opts{display:grid;gap:10px}
+  .opt{border:2px solid var(--purple);color:var(--purple);background:#fff;font-size:17px}
+  .tip{background:#fff6d6;border:2px solid #e6c34d;color:#4a3b00;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+  .tip[hidden]{display:none}
+  .manual{font-size:14px;color:var(--mute);margin:14px 0 0;overflow-wrap:anywhere}
+  .manual b{color:var(--ink)}
+  .close{margin-top:14px;width:100%;border:0;background:transparent;color:var(--mute);font-size:16px;min-height:44px;font-weight:600}
 </style>
 </head>
 <body>
 <main>
-  <p class="brand">intraRH<span>ecursos</span></p>
+  <div class="top"><img src="logo.svg" alt="intraRHecursos" width="236" height="72"></div>
   <h1>Vacantes disponibles</h1>
-  <p class="lead">Elige una vacante y toca “Postularme”. Solo adjunta tu CV en PDF.</p>
+  <p class="lead">Elige una vacante y toca “Postularme”. Puedes enviar tu CV en PDF, Word, JPG o PNG.</p>
   <div class="filters" id="filters" hidden>
     <select id="fCat" aria-label="Filtrar por profesión"></select>
     <select id="fZone" aria-label="Filtrar por ubicación"></select>
   </div>
   <div id="list"></div>
 </main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <h3 id="sTitle">Enviar mi CV</h3>
+    <p class="sub" id="sSub"></p>
+    <p class="tip" id="tip" hidden>Estás en el navegador de Instagram o Facebook. Si tu correo no se abre, toca ⋯ (arriba a la derecha) y elige “Abrir en el navegador”.</p>
+    <div class="opts">
+      <a class="btn opt" id="oGmail" target="_blank" rel="noopener">Gmail</a>
+      <a class="btn opt" id="oOutlook" target="_blank" rel="noopener">Outlook / Hotmail</a>
+      <a class="btn opt" id="oMail">Otra app de correo</a>
+      <button class="btn opt" id="oCopy" type="button">Copiar correo y asunto</button>
+    </div>
+    <p class="manual" id="manual"></p>
+    <button class="close" id="sClose" type="button">Cerrar</button>
+  </div>
+</div>
+
 <script>
 /* ===== Edita aquí: contactos y vacantes ===== */
 var EMAIL = "tugente@intrarhecursos.com";
@@ -61,7 +85,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 
 function build(v){
   var subject = v.title + " - " + v.zone + " - ";
-  var body = "Hola, me postulo a la vacante " + v.title + " (" + v.zone + ").\n\nMi nombre: \nTeléfono: \n\nAdjunto mi CV en PDF.";
+  var body = "Hola, me postulo a la vacante " + v.title + " (" + v.zone + ").\n\nMi nombre: \nTeléfono: \n\nAdjunto mi CV.";
   var s = encodeURIComponent(subject), b = encodeURIComponent(body), t = encodeURIComponent(EMAIL);
   var wa = "Hola, me postulo a la vacante " + v.title + " (" + v.zone + "). Mi nombre es: ";
   return {
@@ -73,26 +97,20 @@ function build(v){
   };
 }
 
-function card(v){
+function card(v, i){
   var l = build(v);
   return '<section class="card">' +
     '<h2>' + esc(v.title) + '</h2>' +
     '<span class="chip">' + esc(v.zone) + '</span>' +
     '<div class="row">' +
-      '<a class="btn btn-main" href="' + esc(l.mailto) + '">Postularme</a>' +
+      '<button class="btn btn-main" type="button" data-i="' + i + '">Postularme</button>' +
       '<a class="btn btn-wa" href="' + esc(l.wa) + '" target="_blank" rel="noopener">WhatsApp</a>' +
     '</div>' +
-    '<details><summary>¿No se abre tu correo?</summary>' +
-      '<div class="alts">' +
-        '<a class="btn btn-alt" href="' + esc(l.gmail) + '" target="_blank" rel="noopener">Gmail</a>' +
-        '<a class="btn btn-alt" href="' + esc(l.outlook) + '" target="_blank" rel="noopener">Outlook / Hotmail</a>' +
-      '</div>' +
-      '<p class="manual">O escribe a <b>' + esc(EMAIL) + '</b><br>Asunto: <b>' + esc(l.subject) + 'Tu Nombre</b></p>' +
-    '</details>' +
   '</section>';
 }
 
 var fCat = document.getElementById("fCat"), fZone = document.getElementById("fZone"), box = document.getElementById("filters");
+var shown = [];
 
 function uniq(key){
   var seen = {}, out = [];
@@ -104,9 +122,62 @@ function fill(sel, label, values){
 }
 function render(){
   var c = fCat.value, z = fZone.value;
-  var items = VACANTES.filter(function(v){ return (!c || v.cat === c) && (!z || v.zone === z); });
-  document.getElementById("list").innerHTML = items.length ? items.map(card).join("") : '<p class="empty">No hay vacantes con ese filtro.</p>';
+  shown = VACANTES.filter(function(v){ return (!c || v.cat === c) && (!z || v.zone === z); });
+  document.getElementById("list").innerHTML = shown.length ? shown.map(card).join("") : '<p class="empty">No hay vacantes con ese filtro.</p>';
 }
+
+/* ---- Ventana "elige tu correo" ---- */
+var sheet = document.getElementById("sheet"), lastBtn = null, cur = null;
+var enApp = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+
+function openSheet(v, btn){
+  var l = build(v); cur = l; lastBtn = btn;
+  document.getElementById("sSub").textContent = v.title + " · " + v.zone;
+  document.getElementById("oGmail").href = l.gmail;
+  document.getElementById("oOutlook").href = l.outlook;
+  document.getElementById("oMail").href = l.mailto;
+  document.getElementById("oCopy").textContent = "Copiar correo y asunto";
+  document.getElementById("tip").hidden = !enApp;
+  var m = document.getElementById("manual");
+  m.innerHTML = 'Escribe a <b>' + esc(EMAIL) + '</b><br>Asunto: <b>' + esc(l.subject) + 'Tu Nombre</b><br>Adjunta tu CV en PDF, Word, JPG o PNG.';
+  sheet.hidden = false;
+  document.getElementById("sClose").focus();
+}
+function closeSheet(){
+  sheet.hidden = true;
+  if(lastBtn){ lastBtn.focus(); }
+}
+function copyText(txt){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ return navigator.clipboard.writeText(txt); }
+  }catch(e){}
+  return new Promise(function(ok, fail){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var r = document.execCommand("copy");
+      document.body.removeChild(ta);
+      r ? ok() : fail();
+    }catch(e){ fail(e); }
+  });
+}
+
+document.getElementById("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-i]");
+  if(b){ openSheet(shown[Number(b.getAttribute("data-i"))], b); }
+});
+document.getElementById("sClose").addEventListener("click", closeSheet);
+sheet.addEventListener("click", function(e){ if(e.target === sheet){ closeSheet(); } });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !sheet.hidden){ closeSheet(); } });
+document.getElementById("oCopy").addEventListener("click", function(){
+  var btn = this;
+  copyText("Para: " + EMAIL + "\nAsunto: " + cur.subject + "Tu Nombre").then(function(){
+    btn.textContent = "¡Copiado!";
+  }, function(){
+    btn.textContent = "No se pudo copiar: usa los datos de abajo";
+  });
+});
 
 if(VACANTES.length >= MOSTRAR_FILTROS_DESDE){
   box.hidden = false;
