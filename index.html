@@ -112,6 +112,37 @@
   .soc-tx b{font-size:14px;color:var(--p-dark);white-space:nowrap}
   .soc-tx small{display:none}
 
+  .apply .btn-form{background:var(--p);color:#fff;border-color:var(--p);font-weight:700}
+  .fsub{margin:0 0 12px;color:var(--mute);font-size:14px}
+  .frm label{display:block;font-size:13.5px;font-weight:600;color:var(--p-dark);margin:0 0 4px}
+  .frm label small{font-weight:500;color:var(--mute)}
+  .frm .row2{display:flex;gap:10px}.frm .row2>div{flex:1;min-width:0}
+  .frm .fld{margin:0 0 12px;position:relative}
+  .frm input[type=text],.frm input[type=tel],.frm input[type=email]{display:block;width:100%;height:46px;border:1.5px solid #D2C7E6;border-radius:12px;padding:0 12px;font-size:16px;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
+  .frm input:focus{outline:3px solid #9B7BD8;outline-offset:1px}
+  .frm .bad input,.frm .bad .filebtn{border-color:#C62828}
+  .frm .err{display:none;color:#C62828;font-size:13px;margin-top:4px}
+  .frm .bad .err{display:block}
+  .zl{position:absolute;left:0;right:0;top:100%;z-index:3;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid #D2C7E6;border-radius:12px;max-height:210px;overflow:auto;box-shadow:0 10px 24px rgba(46,26,85,.14)}
+  .zl[hidden]{display:none}
+  .zl li{padding:10px 12px;border-radius:8px;font-size:15px;cursor:pointer}
+  .zl li:hover,.zl li.on{background:var(--p-soft)}
+  .zl li.none{color:var(--mute);cursor:default;background:none}
+  .filebtn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:1.5px dashed #B9A6DE;border-radius:12px;background:#FBFAFD;padding:8px 12px;cursor:pointer;color:var(--p);font-weight:600;font-size:15px;text-align:left}
+  .filebtn svg{width:22px;height:22px;flex:none}
+  .filebtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .filebtn.ok{border-style:solid;border-color:var(--green);color:var(--green-dark);background:#F1FAF4}
+  .fhint{font-size:12.5px;color:var(--mute);margin-top:4px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .fsend{margin-top:4px;background:var(--green);color:#fff;border-color:var(--green);font-weight:700;min-height:50px;font-size:16px}
+  .fsend[disabled]{opacity:.7;cursor:wait}
+  .fmsg{margin:10px 0 0;font-size:14px;color:#C62828}
+  .fmsg[hidden]{display:none}
+  .done{text-align:center;padding:8px 0 4px}
+  .done .ok{width:60px;height:60px;border-radius:50%;background:#E3F5EA;color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .done .ok svg{width:32px;height:32px}
+  .done h3{margin:0 0 6px}
+  .done p{margin:0 0 6px;font-size:15px;color:var(--mute)}
   @media (min-width:860px){
     .fcols{display:flex;align-items:center;justify-content:space-between;gap:32px;text-align:left}
     .fc1{flex:none;text-align:center}
@@ -160,7 +191,7 @@
     <p class="sub">Elige el puesto que va contigo y envía tu currículum en pocos pasos.</p>
     <ol class="steps">
       <li><span class="n">1</span>Elige la vacante</li>
-      <li><span class="n">2</span>Postúlate por WhatsApp o correo</li>
+      <li><span class="n">2</span><span id="paso2">Postúlate por WhatsApp o correo</span></li>
       <li><span class="n">3</span>Envía tu currículum</li>
     </ol>
     <span class="fmt">Formatos: <b>PDF, Word o imagen (JPG, PNG)</b></span>
@@ -209,9 +240,43 @@
   </div>
 </div>
 
+<div class="sheet" id="fsheet" hidden>
+  <div class="panel2" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+    <div id="fbody">
+      <h3 id="fTitle">Envía tu currículum</h3>
+      <p class="fsub" id="fSub"></p>
+      <form class="frm" id="frm" novalidate>
+        <div class="row2">
+          <div class="fld" data-f="nombre"><label for="fNom">Nombre</label><input type="text" id="fNom" autocomplete="given-name" autocapitalize="words"><div class="err">Escribe tu nombre</div></div>
+          <div class="fld" data-f="apellido"><label for="fApe">Apellido</label><input type="text" id="fApe" autocomplete="family-name" autocapitalize="words"><div class="err">Escribe tu apellido</div></div>
+        </div>
+        <div class="fld" data-f="telefono"><label for="fTel">Teléfono o WhatsApp</label><input type="tel" id="fTel" inputmode="tel" autocomplete="tel" placeholder="Ej. 809 555 1234"><div class="err">Escribe un teléfono válido</div></div>
+        <div class="fld" data-f="correo"><label for="fMail">Correo <small>(opcional)</small></label><input type="email" id="fMail" inputmode="email" autocomplete="email" autocapitalize="off"><div class="err">Revisa el correo</div></div>
+        <div class="fld" data-f="vive"><label for="fViv">¿Dónde vives?</label><input type="text" id="fViv" autocomplete="off" placeholder="Escribe o elige tu zona" role="combobox" aria-expanded="false" aria-controls="zl"><ul class="zl" id="zl" role="listbox" hidden></ul><div class="err">Elige dónde vives</div></div>
+        <div class="fld" data-f="cv"><label>Tu currículum</label>
+          <label class="filebtn" id="fileBtn" for="fCv"><span id="fileIc"></span><span id="fileTx">Elegir archivo o tomar foto</span></label>
+          <input type="file" id="fCv" accept=".pdf,.doc,.docx,image/*" hidden>
+          <div class="fhint">PDF, Word o imagen (JPG, PNG). Si lo tienes en papel, tómale una foto.</div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
+        <div class="hp" aria-hidden="true"><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
+        <button class="btn fsend" id="fSend" type="submit">Enviar</button>
+        <p class="fmsg" id="fMsg" hidden></p>
+      </form>
+    </div>
+    <div class="done" id="fDone" hidden>
+      <div class="ok" id="okIc"></div>
+      <h3>¡Recibimos tu currículum!</h3>
+      <p id="fDoneTx"></p>
+      <p>Si tu perfil encaja, te contactaremos.</p>
+    </div>
+    <button class="close" id="fClose" type="button">Cerrar</button>
+  </div>
+</div>
+
 <script>
 /* ===== Edita aquí: contactos y vacantes ===== */
 var EMAIL = "tugente@intrarhecursos.com";
+/* Dirección del programa de Google (Apps Script). Vacía = sin formulario, solo WhatsApp y correo. */
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAkyrMWD5lFWU-amFg5rXlZgPi_fc-LFTt_wKgEL1n2wpi-s8-yMwhNQrSqJ8qekEO/exec";
 var WHATSAPP = "18494524751"; /* con código de país, sin + ni espacios */
 /* Cada vacante: title, zone, cat (tipo de trabajo), req (lista opcional) y wa (opcional: otro número de WhatsApp) */
 var P = "Punta Cana", S = "Santo Domingo";
@@ -286,6 +351,7 @@ function norm(t){ t = String(t).toLowerCase(); try{ t = t.normalize("NFD").repla
 
 function svg(inner, cls){ return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>'; }
 function catIcon(cat){ return svg(ICONOS[cat] || ICONOS["Gerencia y supervisión"]); }
+var ICON_CLIP = svg(ICX.clip), ICON_CHECK = svg('<path d="M20 6 9 17l-5-5"/>');
 var ICON_PIN = svg(ICX.pin), ICON_MAIL = svg(ICX.mail), ICON_HELP = svg(ICX.help);
 var ICON_WA = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="' + WA_PATH + '"/></svg>';
 
@@ -322,8 +388,8 @@ function card(v, i, abierto){
     '<p class="meta">' + ICON_PIN + esc(v.zone) + '</p><p class="area">' + esc(v.cat) + '</p></div></div>' +
     reqBlock(v, abierto) +
     '<p class="por">Aplicar por:</p><div class="apply">' +
-      '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' +
-      '<button class="btn btn-mail" type="button" data-i="' + i + '" aria-label="Aplicar por correo: ' + esc(v.title) + '">' + ICON_MAIL + 'Correo</button>' +
+      (SCRIPT_URL ? '<button class="btn btn-form" type="button" data-f="' + i + '" aria-label="Aplicar aquí: ' + esc(v.title) + '">' + ICON_CLIP + 'Aplicar aquí</button>' + '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' : '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' +
+      '<button class="btn btn-mail" type="button" data-i="' + i + '" aria-label="Aplicar por correo: ' + esc(v.title) + '">' + ICON_MAIL + 'Correo</button>') +
     '</div>' +
   '</section>';
 }
@@ -392,6 +458,125 @@ function render(){
   document.getElementById("list").innerHTML = html || '<div class="empty">No encontramos vacantes con eso.<button type="button" data-clear="1">Ver todas las vacantes</button></div>';
 }
 
+/* ---- Formulario propio (guarda en Drive/Hoja vía Apps Script) ---- */
+var ZONAS = "Punta Cana|Bávaro|Verón|Friusa|El Cortecito|Cabeza de Toro|Cap Cana|Uvero Alto|Macao|Juanillo|Higüey|San Rafael del Yuma|Boca de Yuma|Otra zona de La Altagracia|Bayahíbe|Dominicus|La Romana|Guaymate|Villa Hermosa|El Seibo|Miches|Hato Mayor|Sabana de la Mar|San Pedro de Macorís|Juan Dolio|Guayacanes|Consuelo|Santo Domingo Este|Santo Domingo Norte|Santo Domingo Oeste|Distrito Nacional|Boca Chica|Los Alcarrizos|Pedro Brand|San Antonio de Guerra|Monte Plata|San Cristóbal|Haina|Baní|Azua|San José de Ocoa|Santiago|Moca|La Vega|Jarabacoa|Constanza|Bonao|Cotuí|San Francisco de Macorís|Salcedo|Nagua|Samaná|Las Terrenas|Puerto Plata|Sosúa|Cabarete|Mao|Montecristi|Dajabón|Santiago Rodríguez|San Juan de la Maguana|Elías Piña|Barahona|Neiba|Jimaní|Pedernales|Fuera del país".split("|");
+var fsheet = document.getElementById("fsheet"), fv = null, fBtnOrigen = null, fFile = null;
+var fIds = { nombre: "fNom", apellido: "fApe", telefono: "fTel", correo: "fMail", vive: "fViv" };
+function fEl(id){ return document.getElementById(id); }
+function fGuardado(){ try{ return JSON.parse(localStorage.getItem("intra_cand") || "{}"); }catch(e){ return {}; } }
+function openForm(v, btn){
+  fv = v; fBtnOrigen = btn; fFile = null;
+  fEl("fSub").textContent = v.title + " · " + v.zone;
+  fEl("fbody").hidden = false; fEl("fDone").hidden = true;
+  fEl("fMsg").hidden = true; fEl("fSend").disabled = false; fEl("fSend").textContent = "Enviar";
+  var g = fGuardado();
+  for(var k in fIds){ fEl(fIds[k]).value = g[k] || ""; }
+  fEl("fCv").value = ""; fEl("fileTx").textContent = "Elegir archivo o tomar foto"; fEl("fileBtn").className = "filebtn";
+  [].forEach.call(document.querySelectorAll("#frm .fld"), function(x){ x.classList.remove("bad"); });
+  fsheet.hidden = false; document.body.style.overflow = "hidden";
+}
+function closeForm(){ fsheet.hidden = true; document.body.style.overflow = ""; fEl("zl").hidden = true; if(fBtnOrigen){ try{ fBtnOrigen.focus(); }catch(e){} } }
+
+/* buscador de zonas */
+var zl = fEl("zl"), zIn = fEl("fViv"), zSel = -1;
+function zPintar(){
+  var q = norm(zIn.value.replace(/^\s+|\s+$/g, "")), out = [];
+  for(var i = 0; i < ZONAS.length; i++){ if(!q || norm(ZONAS[i]).indexOf(q) > -1){ out.push(ZONAS[i]); } }
+  zSel = -1;
+  zl.innerHTML = out.length ? out.map(function(z){ return '<li role="option">' + esc(z) + '</li>'; }).join("") : '<li class="none">No está en la lista: se enviará como lo escribiste</li>';
+  zl.hidden = false; zIn.setAttribute("aria-expanded", "true");
+}
+function zCerrar(){ zl.hidden = true; zIn.setAttribute("aria-expanded", "false"); }
+zIn.addEventListener("focus", zPintar);
+zIn.addEventListener("input", zPintar);
+zIn.addEventListener("keydown", function(e){
+  var items = zl.querySelectorAll("li:not(.none)");
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault(); if(!items.length){ return; }
+    zSel = (zSel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    [].forEach.call(items, function(li, j){ li.className = j === zSel ? "on" : ""; });
+    items[zSel].scrollIntoView({ block: "nearest" });
+  } else if(e.key === "Enter" && !zl.hidden && zSel > -1){ e.preventDefault(); zIn.value = items[zSel].textContent; zCerrar(); }
+  else if(e.key === "Escape"){ e.stopPropagation(); zCerrar(); }
+});
+zl.addEventListener("mousedown", function(e){ e.preventDefault(); });
+zl.addEventListener("click", function(e){ var li = e.target.closest ? e.target.closest("li") : e.target; if(li && li.className !== "none"){ zIn.value = li.textContent; zCerrar(); zIn.parentNode.classList.remove("bad"); } });
+zIn.addEventListener("blur", function(){ setTimeout(zCerrar, 120); });
+
+/* archivo */
+fEl("fCv").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  fFile = null;
+  if(!f){ return; }
+  var ok = /\.(pdf|docx?|jpe?g|png|heic|heif|webp)$/i.test(f.name) || /^image\//.test(f.type) || /pdf|word/.test(f.type);
+  var box = fEl("fileBtn").parentNode;
+  if(!ok){ fEl("cvErr").textContent = "Ese formato no sirve. Usa PDF, Word o una foto."; box.classList.add("bad"); return; }
+  if(f.size > 25 * 1024 * 1024 || (!/^image\//.test(f.type) && f.size > 10 * 1024 * 1024)){ fEl("cvErr").textContent = "El archivo pesa demasiado (máximo 10 MB)."; box.classList.add("bad"); return; }
+  fFile = f; box.classList.remove("bad");
+  fEl("fileBtn").className = "filebtn ok"; fEl("fileTx").textContent = f.name;
+});
+
+function leerArchivo(f, cb){
+  var esFoto = /^image\/(jpeg|png|webp)$/.test(f.type);
+  var r = new FileReader();
+  r.onerror = function(){ cb(null); };
+  r.onload = function(){
+    var url = r.result;
+    if(!esFoto || f.size < 1.5 * 1024 * 1024){ return cb({ b64: url.split(",")[1], tipo: f.type || "", nombre: f.name }); }
+    var img = new Image();
+    img.onerror = function(){ cb({ b64: url.split(",")[1], tipo: f.type, nombre: f.name }); };
+    img.onload = function(){
+      var max = 2000, w = img.width, h = img.height, s = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      cb({ b64: c.toDataURL("image/jpeg", 0.85).split(",")[1], tipo: "image/jpeg", nombre: f.name.replace(/\.\w+$/, "") + ".jpg" });
+    };
+    img.src = url;
+  };
+  r.readAsDataURL(f);
+}
+
+fEl("frm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var d = {}, malo = null;
+  for(var k in fIds){ d[k] = fEl(fIds[k]).value.replace(/^\s+|\s+$/g, ""); }
+  function marca(k, bad){ var box = document.querySelector('#frm .fld[data-f="' + k + '"]'); box.classList[bad ? "add" : "remove"]("bad"); if(bad && !malo){ malo = box; } }
+  marca("nombre", !d.nombre); marca("apellido", !d.apellido);
+  marca("telefono", d.telefono.replace(/\D/g, "").length < 7);
+  marca("correo", d.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo));
+  marca("vive", !d.vive);
+  if(!fFile){ fEl("cvErr").textContent = "Adjunta tu currículum"; } marca("cv", !fFile);
+  if(malo){ var i = malo.querySelector("input"); if(i && i.type !== "file"){ i.focus(); } else { malo.scrollIntoView({ block: "center" }); } return; }
+  try{ localStorage.setItem("intra_cand", JSON.stringify(d)); }catch(x){}
+  var btn = fEl("fSend"); btn.disabled = true; btn.textContent = "Enviando… no cierres esta ventana"; fEl("fMsg").hidden = true;
+  leerArchivo(fFile, function(a){
+    if(!a){ return fError("No pudimos leer el archivo. Prueba con otro."); }
+    d.puesto = fv.title; d.zona = fv.zone; d.archivo = a.b64; d.tipo = a.tipo; d.nombreArchivo = a.nombre; d.web = fEl("fWeb").value;
+    var x = new XMLHttpRequest();
+    x.open("POST", SCRIPT_URL, true);
+    x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+    x.timeout = 120000;
+    x.onload = function(){
+      var r = {}; try{ r = JSON.parse(x.responseText); }catch(err){}
+      if(r.ok){ fEl("fbody").hidden = true; fEl("fDone").hidden = false; fEl("fDoneTx").textContent = "Vacante: " + fv.title + " (" + fv.zone + ")."; }
+      else if(r.error === "muy_grande"){ fError("El archivo pesa demasiado. Prueba con una foto o un PDF más liviano."); }
+      else if(r.error === "formato"){ fError("Ese formato no sirve. Usa PDF, Word o una foto."); }
+      else { fError(); }
+    };
+    x.onerror = x.ontimeout = function(){ fError(); };
+    x.send(JSON.stringify(d));
+  });
+});
+function fError(t){
+  var b = fEl("fSend"); b.disabled = false; b.textContent = "Intentar de nuevo";
+  var m = fEl("fMsg"); m.hidden = false;
+  m.innerHTML = esc(t || "No se pudo enviar. Revisa tu internet e intenta de nuevo.") + ' O envíalo por <a href="' + esc(build(fv).wa) + '">WhatsApp</a>.';
+}
+fEl("frm").addEventListener("input", function(e){ var b = e.target.parentNode; if(b && b.classList){ b.classList.remove("bad"); } });
+fEl("fClose").addEventListener("click", closeForm);
+fsheet.addEventListener("click", function(e){ if(e.target === fsheet){ closeForm(); } });
+document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.keyCode === 27) && !fsheet.hidden){ closeForm(); } });
+
 /* ---- Ventana "elige tu correo" ---- */
 var sheet = document.getElementById("sheet"), lastBtn = null, cur = null;
 var ua = navigator.userAgent || "";
@@ -453,6 +638,8 @@ function paramPuesto(){
 function showTools(){ tools.hidden = VACANTES.length < MOSTRAR_FILTROS_DESDE; }
 
 function init(){
+  if(SCRIPT_URL){ document.getElementById("paso2").textContent = "Llena el formulario o escríbenos por WhatsApp"; }
+  document.getElementById("fileIc").innerHTML = ICON_CLIP; document.getElementById("okIc").innerHTML = ICON_CHECK;
   var dudas = waLink(null, "Hola, tengo una duda sobre las vacantes.");
   document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
   document.getElementById("footWa").href = dudas;
@@ -460,7 +647,9 @@ function init(){
   document.getElementById("list").addEventListener("click", function(e){
     if(up(e.target, this, "data-clear")){ st.cat = ""; st.zone = ""; st.q = ""; st.exact = ""; qEl.value = ""; render(); return; }
     var n = up(e.target, this, "data-i");
-    if(n){ openSheet(shown[Number(n.getAttribute("data-i"))], n); }
+    if(n){ openSheet(shown[Number(n.getAttribute("data-i"))], n); return; }
+    var f = up(e.target, this, "data-f");
+    if(f){ openForm(shown[Number(f.getAttribute("data-f"))], f); }
   });
   document.getElementById("sClose").addEventListener("click", closeSheet);
   sheet.addEventListener("click", function(e){ if(e.target === sheet){ closeSheet(); } });
