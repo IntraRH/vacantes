@@ -347,7 +347,7 @@ var VACANTES = [
   { title: "Utility de Mantenimiento de Villa", zone: P, cat: "Hotelería y villas", req: ["Experiencia previa en mantenimiento general o como Utility, Handyman o Conserje en villas.", "Conocimientos básicos de electricidad, plomería, carpintería y pintura.", "Licencia de conducir vigente.", "Disponibilidad con alojamiento."] },
   { title: "Camarero", zone: P, cat: "Restaurantes y alimentos", req: ["Experiencia previa como camarero de bares y restaurantes.", "Disponibilidad de horario y facilidad para trabajar en equipo.", "Preferible tener motor o carro.", "Residir en Verón, Bávaro o Punta Cana."] },
   { title: "Ingeniero/a de Control y Presupuesto", zone: P, cat: "Ingeniería y arquitectura", req: ["Ingeniero(a) Civil o Arquitecto(a), colegiado(a) en CODIA.", "Mínimo 3 años de experiencia en presupuestos y cubicaciones de obras.", "Manejo avanzado de Excel y conocimientos de AutoCAD o Presto.", "Conocimiento de costos y precios de materiales de construcción en República Dominicana.", "Licencia de conducir y vehículo propio.", RES] },
-  { title: "Analista FP&A", zone: S, cat: "Finanzas y contabilidad", req: ["Grado universitario en Economía, Administración, Ingeniería Industrial o áreas afines.", "Maestría o especialidad en Finanzas o Dirección de Empresas (deseable).", "Mínimo 3 años de experiencia en presupuestos, análisis financiero y modelos financieros.", "Manejo avanzado de Excel, proyecciones financieras y evaluación de proyectos.", "Residir en la zona de Santo Domingo."] },
+  { title: "Analista FP&A", zone: P, cat: "Finanzas y contabilidad", req: ["Grado universitario en Economía, Administración, Ingeniería Industrial o áreas afines.", "Maestría o especialidad en Finanzas o Dirección de Empresas (deseable).", "Mínimo 3 años de experiencia en presupuestos, análisis financiero y modelos financieros.", "Manejo avanzado de Excel, proyecciones financieras y evaluación de proyectos.", "Residir en la zona de Santo Domingo."] },
   { title: "Gerente de Showroom y Diseño de Interiores", zone: S, cat: "Gerencia y supervisión", req: ["Mínimo 5 años de experiencia en la industria del mobiliario.", "Graduado de Diseño de Interiores o Arquitectura.", "Conocimientos en diseño de interiores y asesoría comercial.", "Experiencia en supervisión de personal y gestión de proyectos.", "Capacidad para gestionar exhibiciones y dar seguimiento a cotizaciones y metas comerciales.", "Residir en la zona de Santo Domingo."] },
   { title: "Coordinadora de Operaciones", zone: P, cat: "Gerencia y supervisión", req: ["Estudiante de término o recién graduada de Ingeniería Civil, Industrial o áreas afines.", "Manejo avanzado de Excel y elaboración de reportes.", "Facilidad de comunicación y atención a clientes.", "Experiencia en soporte administrativo y seguimiento operativo (deseable).", RES] },
   { title: "Agente de Ventas Telefónico / Closer", zone: P, cat: "Ventas", req: VENTA_REQ },
@@ -470,7 +470,7 @@ var KW = [
  [/Villa/i,"villa hotel hoteleria"]
 ];
 function kwOf(v){
-  var t = v.title + " " + v.cat + " " + v.zone + " " + (v.lugar || "");
+  var t = v.title + " " + v.cat + " " + v.zone + " " + (v.lugar || "") + " " + (v.kw || "");
   KW.forEach(function(r){ if(r[0].test(v.title)){ t += " " + r[1]; } });
   return norm(t);
 }
@@ -730,13 +730,27 @@ function init(){
   render();
 }
 
-try{ init(); }catch(err){
+function arrancar(){ try{ init(); }catch(err){
   /* Plan B: si algo falla, siempre queda un botón de WhatsApp y el correo en texto */
   document.getElementById("list").innerHTML =
     '<section class="card"><h2>Aplica aquí</h2>' +
     '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '">Escribir por WhatsApp</a>' +
     '<p>O escribe a <b>' + esc(EMAIL) + '</b> indicando la vacante y la zona en el asunto.</p></section>';
-}
+} }
+/* Las vacantes se leen de la hoja "Vacantes" (portal publicar). Si no responde, se usa la lista de respaldo de arriba. */
+if(SCRIPT_URL){
+  document.getElementById("list").innerHTML = '<div class="empty">Cargando vacantes…</div>';
+  var xr = new XMLHttpRequest(), listo = false;
+  function seguir(){ if(!listo){ listo = true; arrancar(); } }
+  xr.open("GET", SCRIPT_URL + "?accion=vacantes", true);
+  xr.timeout = 15000;
+  xr.onload = function(){
+    try{ var r = JSON.parse(xr.responseText); if(r.ok && Object.prototype.toString.call(r.vacantes) === "[object Array]"){ VACANTES = r.vacantes; } }catch(e){}
+    seguir();
+  };
+  xr.onerror = xr.ontimeout = seguir;
+  xr.send();
+} else { arrancar(); }
 </script>
 </body>
 </html>

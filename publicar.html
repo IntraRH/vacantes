@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Publicar vacantes | intraRHecursos</title>
+<link rel="icon" href="logo.svg">
+<style>
+  @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(poppins-400.woff2) format("woff2")}
+  @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(poppins-500.woff2) format("woff2")}
+  @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(poppins-600.woff2) format("woff2")}
+  @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(poppins-700.woff2) format("woff2")}
+  :root{--p:#503086;--p-dark:#2E1A55;--p-soft:#EFE9F8;--blue:#157BB5;--green:#0F8A47;--ink:#231C3A;--mute:#5E5775;--line:#E4DDF0;--bg:#F7F5FB;--red:#C62828}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.5}
+  button,input,select,textarea{font-family:inherit;font-size:15px}
+  .bar{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .bar .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+  .bar img{width:150px;height:auto;display:block}
+  .bar .tag{font-size:13px;font-weight:600;color:var(--p);background:var(--p-soft);border-radius:999px;padding:4px 10px}
+  .bar .sp{flex:1}
+  .bar a,.bar button.lnk{font-size:13.5px;color:var(--p);font-weight:600;text-decoration:none;background:none;border:0;cursor:pointer;padding:6px}
+  h1{font-size:22px;color:var(--p-dark);margin:22px 0 4px}
+  a{color:var(--p)}
+  .sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:10px;border:1.5px solid var(--p);background:var(--p);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn.sec{background:#fff;color:var(--p)}
+  .btn.ok{background:var(--green);border-color:var(--green)}
+  .btn.del{background:#fff;color:var(--red);border-color:#F0C6C6}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  label{display:block;font-weight:600;font-size:13.5px;color:var(--p-dark);margin:0 0 4px}
+  label small{font-weight:500;color:var(--mute)}
+  input[type=text],input[type=password],select,textarea{width:100%;border:1.5px solid #D2C7E6;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+  textarea{min-height:130px;resize:vertical}
+  input:focus,select:focus,textarea:focus,.btn:focus{outline:3px solid #9B7BD8;outline-offset:1px}
+  .fld{margin:0 0 14px}
+  .row{display:flex;gap:12px;flex-wrap:wrap}.row>.fld{flex:1 1 220px}
+  .hint{font-size:12.5px;color:var(--mute);margin-top:4px}
+  .msg{margin:10px 0 0;font-size:14px}
+  .msg.err{color:var(--red)} .msg.okm{color:var(--green)}
+  #login{max-width:380px;margin:60px auto}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  .tools input{flex:1 1 220px}
+  .tools select{flex:0 0 200px}
+  .stats{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+  .item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+  .item.off{opacity:.62;background:#FAF9FC}
+  .item .tx{flex:1;min-width:0}
+  .item .tx>b{display:block;color:var(--p-dark);font-size:15.5px}
+  .item .tx>span{font-size:13px;color:var(--mute)}
+  .badge{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+  .badge.on{background:#E3F5EA;color:var(--green)} .badge.no{background:#EEE;color:#666}
+  .acts{display:flex;gap:6px;flex:none}
+  .acts .btn{min-height:36px;padding:0 12px;font-size:13.5px}
+  .sw{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--p-dark)}
+  .sw input{width:20px;height:20px}
+  .modal{position:fixed;inset:0;background:rgba(27,21,48,.6);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:10}
+  .modal[hidden],[hidden]{display:none!important}
+  .modal .card{width:100%;max-width:640px}
+  .modal h2{margin:0 0 14px;color:var(--p-dark);font-size:19px}
+  .end{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+  .confirm{background:#FFF6F6;border:1.5px solid #F0C6C6;border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:14px}
+  @media (max-width:600px){.item{flex-wrap:wrap}.acts{width:100%}.acts .btn{flex:1}.tools select{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos"><span class="tag">Portal para publicar</span><span class="sp"></span>
+  <a href="./" target="_blank" rel="noopener" id="verPag" hidden>Ver página de candidatos</a>
+  <button class="lnk" id="salir" type="button" hidden>Salir</button></div></header>
+
+<main class="wrap">
+  <section id="login" class="card">
+    <h1 style="margin-top:0">Entrar</h1>
+    <p class="sub">Escribe la clave del portal para publicar vacantes.</p>
+    <form id="fLogin">
+      <div class="fld"><label for="clave">Clave</label><input type="password" id="clave" autocomplete="current-password"></div>
+      <button class="btn" id="bEntrar" type="submit" style="width:100%">Entrar</button>
+      <p class="msg err" id="mLogin" hidden></p>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <h1>Vacantes</h1>
+    <p class="sub">Lo que publiques aquí aparece en la página de candidatos en unos 2 minutos.</p>
+    <div class="tools">
+      <button class="btn ok" id="bNueva" type="button">+ Nueva vacante</button>
+      <input type="text" id="buscar" placeholder="Buscar puesto">
+      <select id="fZona"><option value="">Todas las zonas</option></select>
+    </div>
+    <p class="stats" id="stats"></p>
+    <div id="lista"></div>
+    <p class="sub" style="margin-top:18px">
+      <a id="lPost" href="#" target="_blank" rel="noopener">Ver postulaciones (hoja)</a> ·
+      <a id="lCarp" href="#" target="_blank" rel="noopener">Carpeta de currículums</a> ·
+      <a href="#" id="lClave">Cambiar clave</a>
+    </p>
+  </section>
+</main>
+
+<div class="modal" id="mVac" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="tVac">
+    <h2 id="tVac">Nueva vacante</h2>
+    <form id="fVac" novalidate>
+      <div class="fld"><label for="vTit">Puesto</label><input type="text" id="vTit" maxlength="120" placeholder="Ej. Cajera"></div>
+      <div class="row">
+        <div class="fld"><label for="vZona">Zona</label><select id="vZona"></select>
+          <input type="text" id="vZonaOtra" placeholder="Escribe la zona" style="margin-top:6px" hidden></div>
+        <div class="fld"><label for="vLug">Lugar <small>(opcional)</small></label><input type="text" id="vLug" maxlength="60" placeholder="Ej. Cap Cana"></div>
+      </div>
+      <div class="fld"><label for="vTipo">Tipo de trabajo</label><select id="vTipo"></select></div>
+      <div class="fld"><label for="vReq">Requisitos <small>(opcional, uno por línea)</small></label>
+        <textarea id="vReq" placeholder="Bachiller.&#10;Experiencia en caja.&#10;Residir en Verón, Bávaro o Punta Cana."></textarea></div>
+      <div class="fld"><label for="vKw">Palabras clave <small>(opcional, no se muestran)</small></label>
+        <input type="text" id="vKw" maxlength="300" placeholder="Ej. chofer, transporte, conductor">
+        <div class="hint">Ayudan a que la vacante aparezca cuando el candidato busca con otras palabras.</div></div>
+      <div class="fld"><label class="sw"><input type="checkbox" id="vPub" checked> Publicada (visible para candidatos)</label></div>
+      <p class="msg err" id="mVacErr" hidden></p>
+      <div class="end">
+        <button class="btn sec" type="button" id="bCancelar">Cancelar</button>
+        <button class="btn" type="submit" id="bGuardar">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="mClave" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="tClave" style="max-width:420px">
+    <h2 id="tClave">Cambiar clave</h2>
+    <form id="fClave">
+      <div class="fld"><label for="cNueva">Clave nueva <small>(mínimo 6 caracteres)</small></label><input type="password" id="cNueva" autocomplete="new-password"></div>
+      <div class="fld"><label for="cRep">Repite la clave nueva</label><input type="password" id="cRep" autocomplete="new-password"></div>
+      <p class="msg err" id="mClaveErr" hidden></p>
+      <div class="end"><button class="btn sec" type="button" id="cCancelar">Cancelar</button><button class="btn" type="submit" id="cGuardar">Guardar clave</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAkyrMWD5lFWU-amFg5rXlZgPi_fc-LFTt_wKgEL1n2wpi-s8-yMwhNQrSqJ8qekEO/exec";
+var CLAVE = "", DATA = { vacantes: [], zonas: [], tipos: [] }, editId = null, borrarId = null;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function norm(t){ t = String(t).toLowerCase(); try{ t = t.normalize("NFD").replace(/[̀-ͯ]/g, ""); }catch(e){} return t; }
+var ERR = { clave: "Clave incorrecta.", bloqueado: "Demasiados intentos. Espera 10 minutos.", faltan_datos: "Escribe el puesto y la zona.",
+            clave_corta: "La clave debe tener al menos 6 caracteres.", no_existe: "Esa vacante ya no existe. Recarga la página." };
+
+function api(datos, cb){
+  datos.clave = CLAVE;
+  var x = new XMLHttpRequest();
+  x.open("POST", SCRIPT_URL, true);
+  x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+  x.timeout = 60000;
+  x.onload = function(){ var r = {}; try{ r = JSON.parse(x.responseText); }catch(e){ r = { ok: false, error: "red" }; } cb(r); };
+  x.onerror = x.ontimeout = function(){ cb({ ok: false, error: "red" }); };
+  x.send(JSON.stringify(datos));
+}
+function errTxt(r){ return ERR[r.error] || "No se pudo completar. Revisa tu internet e intenta de nuevo."; }
+
+/* ---- Entrar ---- */
+$("fLogin").addEventListener("submit", function(e){
+  e.preventDefault();
+  CLAVE = $("clave").value;
+  if(!CLAVE){ return; }
+  var b = $("bEntrar"); b.disabled = true; b.textContent = "Entrando…"; $("mLogin").hidden = true;
+  api({ accion: "admin_entrar" }, function(r){
+    b.disabled = false; b.textContent = "Entrar";
+    if(!r.ok){ $("mLogin").textContent = errTxt(r); $("mLogin").hidden = false; return; }
+    try{ sessionStorage.setItem("intra_admin", CLAVE); }catch(x){}
+    mostrarPanel(r);
+  });
+});
+function mostrarPanel(r){
+  DATA = r;
+  $("login").hidden = true; $("panel").hidden = false; $("salir").hidden = false; $("verPag").hidden = false;
+  $("lPost").href = r.postulaciones; $("lCarp").href = r.carpeta;
+  var zonas = zonasTodas(), zs = $("fZona"), sel = zs.value;
+  zs.innerHTML = '<option value="">Todas las zonas</option>' + zonas.map(function(z){ return '<option>' + esc(z) + '</option>'; }).join("");
+  zs.value = sel;
+  pintar();
+}
+function zonasTodas(){
+  var z = (DATA.zonas || []).slice();
+  DATA.vacantes.forEach(function(v){ if(v.zone && z.indexOf(v.zone) < 0){ z.push(v.zone); } });
+  return z;
+}
+function recargar(){ api({ accion: "admin_listar" }, function(r){ if(r.ok){ mostrarPanel(r); } }); }
+$("salir").addEventListener("click", function(){ try{ sessionStorage.removeItem("intra_admin"); }catch(x){} location.reload(); });
+
+/* ---- Lista ---- */
+function pintar(){
+  var q = norm($("buscar").value.trim()), z = $("fZona").value;
+  var vs = DATA.vacantes.filter(function(v){ return (!z || v.zone === z) && (!q || norm(v.title + " " + v.lugar + " " + v.cat).indexOf(q) > -1); });
+  var pub = DATA.vacantes.filter(function(v){ return v.publicada; }).length;
+  $("stats").textContent = DATA.vacantes.length + " vacantes · " + pub + " publicadas · " + (DATA.vacantes.length - pub) + " ocultas";
+  $("lista").innerHTML = vs.length ? vs.map(function(v){
+    var conf = borrarId === v.id ? '<div class="confirm">¿Eliminar "' + esc(v.title) + '"? No se puede deshacer. Si solo quieres quitarla un tiempo, usa <b>Ocultar</b>.<div class="end"><button class="btn sec" data-a="noborrar" type="button">No</button><button class="btn del" data-a="siborrar" data-id="' + esc(v.id) + '" type="button">Sí, eliminar</button></div></div>' : "";
+    return '<div class="item' + (v.publicada ? "" : " off") + '"><div class="tx"><b>' + esc(v.title) +
+      '<span class="badge ' + (v.publicada ? "on" : "no") + '">' + (v.publicada ? "Publicada" : "Oculta") + '</span></b>' +
+      '<span>' + esc(v.zone) + (v.lugar ? " · " + esc(v.lugar) : "") + " · " + esc(v.cat || "Sin tipo") + (v.req.length ? " · " + v.req.length + " requisitos" : " · sin requisitos") + '</span>' + conf + '</div>' +
+      '<div class="acts"><button class="btn sec" data-a="editar" data-id="' + esc(v.id) + '" type="button">Editar</button>' +
+      '<button class="btn sec" data-a="pub" data-id="' + esc(v.id) + '" type="button">' + (v.publicada ? "Ocultar" : "Publicar") + '</button>' +
+      '<button class="btn del" data-a="borrar" data-id="' + esc(v.id) + '" type="button">Eliminar</button></div></div>';
+  }).join("") : '<p class="sub">No hay vacantes con esa búsqueda.</p>';
+}
+$("buscar").addEventListener("input", pintar);
+$("fZona").addEventListener("change", pintar);
+$("lista").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("button[data-a]") : null;
+  if(!b){ return; }
+  var a = b.getAttribute("data-a"), id = b.getAttribute("data-id");
+  var v = DATA.vacantes.filter(function(x){ return x.id === id; })[0];
+  if(a === "editar"){ abrir(v); }
+  else if(a === "borrar"){ borrarId = id; pintar(); }
+  else if(a === "noborrar"){ borrarId = null; pintar(); }
+  else if(a === "siborrar"){ b.disabled = true; b.textContent = "Eliminando…"; api({ accion: "admin_borrar", id: id }, function(r){ borrarId = null; if(!r.ok){ window.status = errTxt(r); } recargar(); }); }
+  else if(a === "pub"){ b.disabled = true; b.textContent = "Guardando…"; api({ accion: "admin_publicar", id: id, publicada: !v.publicada }, function(){ recargar(); }); }
+});
+
+/* ---- Formulario de vacante ---- */
+function abrir(v){
+  editId = v ? v.id : null;
+  $("tVac").textContent = v ? "Editar vacante" : "Nueva vacante";
+  var zonas = zonasTodas();
+  $("vZona").innerHTML = zonas.map(function(z){ return '<option>' + esc(z) + '</option>'; }).join("") + '<option value="__otra">Otra zona…</option>';
+  var tipos = (DATA.tipos || []).slice();
+  if(v && v.cat && tipos.indexOf(v.cat) < 0){ tipos.push(v.cat); }
+  $("vTipo").innerHTML = tipos.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join("");
+  $("vTit").value = v ? v.title : ""; $("vZona").value = v ? v.zone : zonas[0]; $("vZonaOtra").hidden = true; $("vZonaOtra").value = "";
+  $("vLug").value = v ? v.lugar : ""; $("vTipo").value = v ? (v.cat || tipos[0]) : tipos[0];
+  $("vReq").value = v ? v.req.join("\n") : ""; $("vKw").value = v ? v.kw : ""; $("vPub").checked = v ? v.publicada : true;
+  $("mVacErr").hidden = true; $("bGuardar").disabled = false; $("bGuardar").textContent = "Guardar";
+  $("mVac").hidden = false; setTimeout(function(){ $("vTit").focus(); }, 50);
+}
+function cerrar(){ $("mVac").hidden = true; }
+$("bNueva").addEventListener("click", function(){ abrir(null); });
+$("bCancelar").addEventListener("click", cerrar);
+$("vZona").addEventListener("change", function(){ $("vZonaOtra").hidden = this.value !== "__otra"; if(this.value === "__otra"){ $("vZonaOtra").focus(); } });
+$("fVac").addEventListener("submit", function(e){
+  e.preventDefault();
+  var zona = $("vZona").value === "__otra" ? $("vZonaOtra").value.trim() : $("vZona").value;
+  var v = { id: editId, title: $("vTit").value.trim(), zone: zona, lugar: $("vLug").value.trim(), cat: $("vTipo").value,
+            req: $("vReq").value, kw: $("vKw").value.trim(), publicada: $("vPub").checked };
+  var m = $("mVacErr");
+  if(!v.title || !v.zone){ m.textContent = ERR.faltan_datos; m.hidden = false; return; }
+  var dup = DATA.vacantes.filter(function(x){ return x.id !== editId && norm(x.title) === norm(v.title) && x.zone === v.zone; })[0];
+  if(dup && !$("fVac").getAttribute("data-dup")){ m.textContent = "Ya existe \"" + dup.title + "\" en " + dup.zone + ". Toca Guardar otra vez si de verdad es otra vacante."; m.hidden = false; $("fVac").setAttribute("data-dup", "1"); return; }
+  $("fVac").removeAttribute("data-dup");
+  var b = $("bGuardar"); b.disabled = true; b.textContent = "Guardando…"; m.hidden = true;
+  api({ accion: "admin_guardar", vacante: v }, function(r){
+    b.disabled = false; b.textContent = "Guardar";
+    if(!r.ok){ m.textContent = errTxt(r); m.hidden = false; return; }
+    cerrar(); recargar();
+  });
+});
+
+/* ---- Clave ---- */
+$("lClave").addEventListener("click", function(e){ e.preventDefault(); $("cNueva").value = ""; $("cRep").value = ""; $("mClaveErr").hidden = true; $("mClave").hidden = false; $("cNueva").focus(); });
+$("cCancelar").addEventListener("click", function(){ $("mClave").hidden = true; });
+$("fClave").addEventListener("submit", function(e){
+  e.preventDefault();
+  var n = $("cNueva").value, m = $("mClaveErr");
+  if(n.length < 6){ m.textContent = ERR.clave_corta; m.hidden = false; return; }
+  if(n !== $("cRep").value){ m.textContent = "Las dos claves no coinciden."; m.hidden = false; return; }
+  api({ accion: "admin_clave", nueva: n }, function(r){
+    if(!r.ok){ m.textContent = errTxt(r); m.hidden = false; return; }
+    CLAVE = n; try{ sessionStorage.setItem("intra_admin", n); }catch(x){}
+    $("mClave").hidden = true;
+  });
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ $("mVac").hidden = true; $("mClave").hidden = true; } });
+
+/* Sesión guardada en esta pestaña */
+try{ var g = sessionStorage.getItem("intra_admin"); if(g){ $("clave").value = g; $("fLogin").dispatchEvent(new Event("submit", { cancelable: true })); } }catch(e){}
+</script>
+</body>
+</html>
