@@ -63,12 +63,26 @@
   .modal h2{margin:0 0 14px;color:var(--p-dark);font-size:19px}
   .end{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
   .confirm{background:#FFF6F6;border:1.5px solid #F0C6C6;border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:14px}
-  @media (max-width:600px){.item{flex-wrap:wrap}.acts{width:100%}.acts .btn{flex:1}.tools select{flex:1 1 100%}}
+  .badge.warn{background:#FFF1DB;color:#9A5B00;font-size:11.5px;font-weight:500;border-radius:6px;padding:2px 8px}
+  .cnt{flex:none;text-align:center;min-width:86px;font-size:12.5px;color:var(--mute);line-height:1.2}
+  .cnt b{display:block;font-size:18px;color:var(--p-dark)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--p-dark);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .toast.err{background:var(--red)}
+  .sync{font-size:12.5px;color:var(--mute);margin-left:6px}
+  @media (max-width:600px){
+    .bar .tag{display:none}
+    .bar img{width:120px}
+    .item{flex-wrap:wrap;gap:8px}
+    .cnt{order:2;text-align:left;min-width:0}.cnt b{display:inline;font-size:14px;margin-right:4px}
+    .acts{order:3;width:100%}.acts .btn{flex:1}
+    .tools select{flex:1 1 45%}
+    h1{font-size:20px;margin-top:16px}
+  }
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos"><span class="tag">Portal para publicar</span><span class="sp"></span>
-  <a href="./" target="_blank" rel="noopener" id="verPag" hidden>Ver página de candidatos</a>
+  <a href="./" target="_blank" rel="noopener" id="verPag" hidden>Ver página</a>
   <button class="lnk" id="salir" type="button" hidden>Salir</button></div></header>
 
 <main class="wrap">
@@ -89,6 +103,7 @@
       <button class="btn ok" id="bNueva" type="button">+ Nueva vacante</button>
       <input type="text" id="buscar" placeholder="Buscar puesto">
       <select id="fZona"><option value="">Todas las zonas</option></select>
+      <select id="fEst"><option value="">Todas</option><option value="pub">Publicadas</option><option value="oc">Ocultas</option><option value="sinreq">Sin requisitos</option></select>
     </div>
     <p class="stats" id="stats"></p>
     <div id="lista"></div>
@@ -100,6 +115,7 @@
   </section>
 </main>
 
+<div class="toast" id="toast" hidden></div>
 <div class="modal" id="mVac" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="tVac">
     <h2 id="tVac">Nueva vacante</h2>
@@ -157,6 +173,8 @@ function api(datos, cb){
   x.onerror = x.ontimeout = function(){ cb({ ok: false, error: "red" }); };
   x.send(JSON.stringify(datos));
 }
+var tTimer = null;
+function toast(t, err){ var e = $("toast"); e.textContent = t; e.className = "toast" + (err ? " err" : ""); e.hidden = false; clearTimeout(tTimer); tTimer = setTimeout(function(){ e.hidden = true; }, err ? 5000 : 2500); }
 function errTxt(r){ return ERR[r.error] || "No se pudo completar. Revisa tu internet e intenta de nuevo."; }
 
 /* ---- Entrar ---- */
@@ -173,6 +191,7 @@ $("fLogin").addEventListener("submit", function(e){
   });
 });
 function mostrarPanel(r){
+  if(!r || !r.vacantes){ recargar(); return; }
   DATA = r;
   $("login").hidden = true; $("panel").hidden = false; $("salir").hidden = false; $("verPag").hidden = false;
   $("lPost").href = r.postulaciones; $("lCarp").href = r.carpeta;
@@ -191,15 +210,20 @@ $("salir").addEventListener("click", function(){ try{ sessionStorage.removeItem(
 
 /* ---- Lista ---- */
 function pintar(){
-  var q = norm($("buscar").value.trim()), z = $("fZona").value;
-  var vs = DATA.vacantes.filter(function(v){ return (!z || v.zone === z) && (!q || norm(v.title + " " + v.lugar + " " + v.cat).indexOf(q) > -1); });
+  var q = norm($("buscar").value.trim()), z = $("fZona").value, es = $("fEst").value, cn = DATA.conteos || {};
+  var vs = DATA.vacantes.filter(function(v){
+    var okE = !es || (es === "pub" && v.publicada) || (es === "oc" && !v.publicada) || (es === "sinreq" && !v.req.length);
+    return okE && (!z || v.zone === z) && (!q || norm(v.title + " " + v.lugar + " " + v.cat + " " + v.kw).indexOf(q) > -1);
+  });
   var pub = DATA.vacantes.filter(function(v){ return v.publicada; }).length;
-  $("stats").textContent = DATA.vacantes.length + " vacantes · " + pub + " publicadas · " + (DATA.vacantes.length - pub) + " ocultas";
+  var sinr = DATA.vacantes.filter(function(v){ return !v.req.length; }).length;
+  $("stats").textContent = DATA.vacantes.length + " vacantes · " + pub + " publicadas · " + (DATA.vacantes.length - pub) + " ocultas · " + sinr + " sin requisitos" + (vs.length !== DATA.vacantes.length ? " · mostrando " + vs.length : "");
   $("lista").innerHTML = vs.length ? vs.map(function(v){
-    var conf = borrarId === v.id ? '<div class="confirm">¿Eliminar "' + esc(v.title) + '"? No se puede deshacer. Si solo quieres quitarla un tiempo, usa <b>Ocultar</b>.<div class="end"><button class="btn sec" data-a="noborrar" type="button">No</button><button class="btn del" data-a="siborrar" data-id="' + esc(v.id) + '" type="button">Sí, eliminar</button></div></div>' : "";
+    var conf = borrarId === v.id ? '<div class="confirm">¿Eliminar "' + esc(v.title) + '"? Se quitará del portal y se guardará una copia en la pestaña <b>Vacantes eliminadas</b> de la hoja. Si solo quieres quitarla un tiempo, usa <b>Ocultar</b>.<div class="end"><button class="btn sec" data-a="noborrar" type="button">No</button><button class="btn del" data-a="siborrar" data-id="' + esc(v.id) + '" type="button">Sí, eliminar</button></div></div>' : "";
     return '<div class="item' + (v.publicada ? "" : " off") + '"><div class="tx"><b>' + esc(v.title) +
       '<span class="badge ' + (v.publicada ? "on" : "no") + '">' + (v.publicada ? "Publicada" : "Oculta") + '</span></b>' +
-      '<span>' + esc(v.zone) + (v.lugar ? " · " + esc(v.lugar) : "") + " · " + esc(v.cat || "Sin tipo") + (v.req.length ? " · " + v.req.length + " requisitos" : " · sin requisitos") + '</span>' + conf + '</div>' +
+      '<span>' + esc(v.zone) + (v.lugar ? " · " + esc(v.lugar) : "") + " · " + esc(v.cat || "Sin tipo") + (v.req.length ? " · " + v.req.length + " requisitos" : "") + '</span>' + (v.req.length ? "" : '<span class="badge warn" style="margin:4px 0 0;display:inline-block">Sin requisitos: toca Editar para agregarlos</span>') + conf + '</div>' +
+      '<div class="cnt"><b>' + (cn[v.title] || 0) + '</b>' + ((cn[v.title] || 0) === 1 ? "postulación" : "postulaciones") + '</div>' +
       '<div class="acts"><button class="btn sec" data-a="editar" data-id="' + esc(v.id) + '" type="button">Editar</button>' +
       '<button class="btn sec" data-a="pub" data-id="' + esc(v.id) + '" type="button">' + (v.publicada ? "Ocultar" : "Publicar") + '</button>' +
       '<button class="btn del" data-a="borrar" data-id="' + esc(v.id) + '" type="button">Eliminar</button></div></div>';
@@ -207,6 +231,7 @@ function pintar(){
 }
 $("buscar").addEventListener("input", pintar);
 $("fZona").addEventListener("change", pintar);
+$("fEst").addEventListener("change", pintar);
 $("lista").addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest("button[data-a]") : null;
   if(!b){ return; }
@@ -215,8 +240,16 @@ $("lista").addEventListener("click", function(e){
   if(a === "editar"){ abrir(v); }
   else if(a === "borrar"){ borrarId = id; pintar(); }
   else if(a === "noborrar"){ borrarId = null; pintar(); }
-  else if(a === "siborrar"){ b.disabled = true; b.textContent = "Eliminando…"; api({ accion: "admin_borrar", id: id }, function(r){ borrarId = null; if(!r.ok){ window.status = errTxt(r); } recargar(); }); }
-  else if(a === "pub"){ b.disabled = true; b.textContent = "Guardando…"; api({ accion: "admin_publicar", id: id, publicada: !v.publicada }, function(){ recargar(); }); }
+  else if(a === "siborrar"){
+    b.disabled = true; b.textContent = "Eliminando…";
+    api({ accion: "admin_borrar", id: id }, function(r){ borrarId = null; if(r.ok){ mostrarPanel(r); toast("Vacante eliminada (copia en la hoja)"); } else { toast(errTxt(r), true); recargar(); } });
+  }
+  else if(a === "pub"){
+    var antes = v.publicada; v.publicada = !antes; pintar();
+    api({ accion: "admin_publicar", id: id, publicada: v.publicada }, function(r){
+      if(r.ok){ mostrarPanel(r); toast(v.publicada ? "Publicada" : "Oculta"); } else { v.publicada = antes; pintar(); toast(errTxt(r), true); }
+    });
+  }
 });
 
 /* ---- Formulario de vacante ---- */
@@ -231,12 +264,18 @@ function abrir(v){
   $("vTit").value = v ? v.title : ""; $("vZona").value = v ? v.zone : zonas[0]; $("vZonaOtra").hidden = true; $("vZonaOtra").value = "";
   $("vLug").value = v ? v.lugar : ""; $("vTipo").value = v ? (v.cat || tipos[0]) : tipos[0];
   $("vReq").value = v ? v.req.join("\n") : ""; $("vKw").value = v ? v.kw : ""; $("vPub").checked = v ? v.publicada : true;
-  $("mVacErr").hidden = true; $("bGuardar").disabled = false; $("bGuardar").textContent = "Guardar";
+  $("mVacErr").hidden = true; $("bGuardar").disabled = false; $("bGuardar").textContent = "Guardar"; sucio = false; $("bCancelar").textContent = "Cancelar"; $("fVac").removeAttribute("data-dup");
   $("mVac").hidden = false; setTimeout(function(){ $("vTit").focus(); }, 50);
 }
-function cerrar(){ $("mVac").hidden = true; }
+var sucio = false;
+$("fVac").addEventListener("input", function(){ sucio = true; $("bCancelar").textContent = "Cancelar"; });
+function cerrar(){ $("mVac").hidden = true; sucio = false; $("bCancelar").textContent = "Cancelar"; }
+function intentarCerrar(){
+  if(sucio && $("bCancelar").textContent !== "Salir sin guardar"){ $("bCancelar").textContent = "Salir sin guardar"; $("mVacErr").textContent = "Tienes cambios sin guardar. Toca Guardar, o Salir sin guardar."; $("mVacErr").hidden = false; return; }
+  cerrar();
+}
 $("bNueva").addEventListener("click", function(){ abrir(null); });
-$("bCancelar").addEventListener("click", cerrar);
+$("bCancelar").addEventListener("click", intentarCerrar);
 $("vZona").addEventListener("change", function(){ $("vZonaOtra").hidden = this.value !== "__otra"; if(this.value === "__otra"){ $("vZonaOtra").focus(); } });
 $("fVac").addEventListener("submit", function(e){
   e.preventDefault();
@@ -252,7 +291,7 @@ $("fVac").addEventListener("submit", function(e){
   api({ accion: "admin_guardar", vacante: v }, function(r){
     b.disabled = false; b.textContent = "Guardar";
     if(!r.ok){ m.textContent = errTxt(r); m.hidden = false; return; }
-    cerrar(); recargar();
+    sucio = false; cerrar(); mostrarPanel(r); toast("Guardado");
   });
 });
 
@@ -267,10 +306,11 @@ $("fClave").addEventListener("submit", function(e){
   api({ accion: "admin_clave", nueva: n }, function(r){
     if(!r.ok){ m.textContent = errTxt(r); m.hidden = false; return; }
     CLAVE = n; try{ sessionStorage.setItem("intra_admin", n); }catch(x){}
-    $("mClave").hidden = true;
+    $("mClave").hidden = true; toast("Clave cambiada");
   });
 });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ $("mVac").hidden = true; $("mClave").hidden = true; } });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ if(!$("mVac").hidden){ intentarCerrar(); } $("mClave").hidden = true; } });
+window.addEventListener("beforeunload", function(e){ if(sucio && !$("mVac").hidden){ e.preventDefault(); e.returnValue = ""; } });
 
 /* Sesión guardada en esta pestaña */
 try{ var g = sessionStorage.getItem("intra_admin"); if(g){ $("clave").value = g; $("fLogin").dispatchEvent(new Event("submit", { cancelable: true })); } }catch(e){}
