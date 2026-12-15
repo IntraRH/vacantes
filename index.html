@@ -277,8 +277,8 @@ function init(){
   document.getElementById("cSubj").addEventListener("click", function(){ copyText(cur.subject, this, "¡Copiado!"); });
   if(VACANTES.length >= MOSTRAR_FILTROS_DESDE){
     box.hidden = false;
-    fill(fCat, "Todas las profesiones", uniq("cat"));
-    fill(fZone, "Todas las ubicaciones", uniq("zone"));
+    fill(fCat, "Todas las áreas", uniq("cat"));
+    fill(fZone, "Todas las zonas", uniq("zone"));
     fCat.addEventListener("change", render);
     fZone.addEventListener("change", render);
     qEl.addEventListener("input", render);
