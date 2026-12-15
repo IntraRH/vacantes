@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacantes disponibles | intraRHecursos</title>
+<meta name="description" content="Elige una vacante y postúlate en un toque: se abre tu correo con el mensaje listo.">
+<style>
+  :root{--purple:#503086;--purple-dark:#3a2063;--lav:#F3EFF9;--line:#d9d0ea;--ink:#241a3a;--mute:#5d5278}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--lav);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+  main{max-width:520px;margin:0 auto;padding:24px 16px 40px}
+  .brand{font-weight:700;font-size:18px;color:var(--purple);margin:0 0 6px}
+  .brand span{font-weight:400}
+  h1{font-size:28px;line-height:1.1;margin:0 0 6px;color:var(--purple);letter-spacing:-.02em;text-transform:uppercase}
+  .lead{color:var(--mute);margin:0 0 18px;font-size:16px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .filters[hidden]{display:none}
+  select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;padding:0 10px}
+  .card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+  h2{font-size:19px;line-height:1.2;margin:0 0 6px;color:var(--purple-dark);text-transform:uppercase}
+  .chip{display:inline-block;border:2px solid var(--purple);color:var(--purple);font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:14px}
+  .row{display:flex;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;text-align:center}
+  .btn-main{flex:1;background:var(--purple);color:#fff}
+  .btn-wa{border:2px solid var(--purple);color:var(--purple);background:#fff}
+  .btn-alt{flex:1;border:2px solid var(--line);color:var(--ink);background:#fff;font-size:15px;min-height:44px}
+  .btn:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8a63d2;outline-offset:3px}
+  details{margin-top:12px}
+  summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}
+  .alts{display:flex;gap:10px;margin-top:8px}
+  .manual{font-size:13px;color:var(--mute);margin:10px 0 0;overflow-wrap:anywhere}
+  .manual b{color:var(--ink)}
+  .empty{color:var(--mute);text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">intraRH<span>ecursos</span></p>
+  <h1>Vacantes disponibles</h1>
+  <p class="lead">Elige una vacante y toca “Postularme”. Solo adjunta tu CV en PDF.</p>
+  <div class="filters" id="filters" hidden>
+    <select id="fCat" aria-label="Filtrar por profesión"></select>
+    <select id="fZone" aria-label="Filtrar por ubicación"></select>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+/* ===== Edita aquí: contactos y vacantes ===== */
+var EMAIL = "tugente@intrarhecursos.com";
+var WHATSAPP = "18494524751"; /* con código de país, sin + ni espacios */
+var VACANTES = [
+  { title: "Asesor Inmobiliario", zone: "Zona Este", cat: "Inmobiliaria" },
+  { title: "Agente de Ventas Telefónico", zone: "Punta Cana", cat: "Ventas" }
+];
+/* ============================================= */
+
+var MOSTRAR_FILTROS_DESDE = 4; /* los filtros aparecen cuando hay al menos estas vacantes */
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function build(v){
+  var subject = v.title + " - " + v.zone + " - ";
+  var body = "Hola, me postulo a la vacante " + v.title + " (" + v.zone + ").\n\nMi nombre: \nTeléfono: \n\nAdjunto mi CV en PDF.";
+  var s = encodeURIComponent(subject), b = encodeURIComponent(body), t = encodeURIComponent(EMAIL);
+  var wa = "Hola, me postulo a la vacante " + v.title + " (" + v.zone + "). Mi nombre es: ";
+  return {
+    subject: subject,
+    mailto: "mailto:" + EMAIL + "?subject=" + s + "&body=" + b,
+    gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + t + "&su=" + s + "&body=" + b,
+    outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=" + t + "&subject=" + s + "&body=" + b,
+    wa: "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(wa)
+  };
+}
+
+function card(v){
+  var l = build(v);
+  return '<section class="card">' +
+    '<h2>' + esc(v.title) + '</h2>' +
+    '<span class="chip">' + esc(v.zone) + '</span>' +
+    '<div class="row">' +
+      '<a class="btn btn-main" href="' + esc(l.mailto) + '">Postularme</a>' +
+      '<a class="btn btn-wa" href="' + esc(l.wa) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+    '</div>' +
+    '<details><summary>¿No se abre tu correo?</summary>' +
+      '<div class="alts">' +
+        '<a class="btn btn-alt" href="' + esc(l.gmail) + '" target="_blank" rel="noopener">Gmail</a>' +
+        '<a class="btn btn-alt" href="' + esc(l.outlook) + '" target="_blank" rel="noopener">Outlook / Hotmail</a>' +
+      '</div>' +
+      '<p class="manual">O escribe a <b>' + esc(EMAIL) + '</b><br>Asunto: <b>' + esc(l.subject) + 'Tu Nombre</b></p>' +
+    '</details>' +
+  '</section>';
+}
+
+var fCat = document.getElementById("fCat"), fZone = document.getElementById("fZone"), box = document.getElementById("filters");
+
+function uniq(key){
+  var seen = {}, out = [];
+  VACANTES.forEach(function(v){ if(!seen[v[key]]){ seen[v[key]] = 1; out.push(v[key]); } });
+  return out.sort();
+}
+function fill(sel, label, values){
+  sel.innerHTML = '<option value="">' + label + '</option>' + values.map(function(x){ return '<option>' + esc(x) + '</option>'; }).join("");
+}
+function render(){
+  var c = fCat.value, z = fZone.value;
+  var items = VACANTES.filter(function(v){ return (!c || v.cat === c) && (!z || v.zone === z); });
+  document.getElementById("list").innerHTML = items.length ? items.map(card).join("") : '<p class="empty">No hay vacantes con ese filtro.</p>';
+}
+
+if(VACANTES.length >= MOSTRAR_FILTROS_DESDE){
+  box.hidden = false;
+  fill(fCat, "Todas las profesiones", uniq("cat"));
+  fill(fZone, "Todas las ubicaciones", uniq("zone"));
+  fCat.addEventListener("change", render);
+  fZone.addEventListener("change", render);
+}
+render();
+</script>
+</body>
+</html>
