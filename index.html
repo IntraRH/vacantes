@@ -27,8 +27,15 @@
   .bar img{display:block;width:172px;height:auto}
 
   .hero{background:#F7F5FB;background-image:radial-gradient(circle at 92% 0%,rgba(21,123,181,.16),rgba(21,123,181,0) 42%),radial-gradient(circle at 0% 100%,rgba(80,48,134,.14),rgba(80,48,134,0) 48%);padding:26px 0 8px;text-align:center}
-  .hero h1{margin:0 0 8px;font-size:29px;line-height:1.15;font-weight:700;color:var(--p-dark);letter-spacing:-.01em}
-  .hero .sub{margin:0 auto 18px;max-width:480px;color:var(--mute);font-size:16.5px;line-height:1.5}
+  .kicker{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em}
+  .steps{list-style:none;margin:0 auto;padding:0;display:flex;max-width:560px}
+  .steps li{flex:1;position:relative;text-align:center;font-size:12.5px;line-height:1.35;color:var(--ink);padding:0 4px;font-weight:500}
+  .steps li:not(:last-child):after{content:"";position:absolute;top:17px;left:calc(50% + 26px);right:calc(-50% + 26px);border-top:2px dashed #CBBDE5}
+  .steps .n{display:block;width:36px;height:36px;line-height:36px;margin:0 auto 8px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 10px rgba(80,48,134,.28)}
+  .fmt{display:inline-block;margin:22px 0 0;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mute);font-size:12.5px}
+  .fmt b{color:var(--p-dark);font-weight:600}
+  .hero h1{margin:0 0 8px;font-size:26px;line-height:1.15;font-weight:700;color:var(--p-dark);letter-spacing:-.01em}
+  .hero .sub{margin:0 auto 18px;max-width:480px;color:var(--mute);font-size:15px;line-height:1.5}
   .hero .sub b{color:var(--green-dark);font-weight:600}
 
   .help{max-width:640px;margin:0 auto;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(46,26,85,.07)}
@@ -50,11 +57,11 @@
 
   .tools{padding-top:18px}
   .tools[hidden]{display:none}
-  .search{display:block;width:100%;height:56px;border:1.5px solid #D2C7E6;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F70' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 16px center;background-size:22px;padding:0 16px 0 50px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .search{display:block;width:100%;height:48px;border:1.5px solid #D2C7E6;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F70' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 16px center;background-size:22px;padding:0 16px 0 50px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
   .search::placeholder{color:#7d7595}
   .search:focus,.chip:focus,.seg button:focus,.btn:focus,.req summary:focus,.help summary:focus{outline:3px solid #9B7BD8;outline-offset:2px}
   .seg{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px;margin:12px 0}
-  .seg button{flex:1;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--mute);min-height:46px;padding:0 4px;cursor:pointer;white-space:nowrap}
+  .seg button{flex:1;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute);min-height:40px;padding:0 4px;cursor:pointer;white-space:nowrap}
   .seg button[aria-pressed="true"]{background:var(--p);color:#fff}
   .chips{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
@@ -66,30 +73,31 @@
   .count b{color:var(--p-dark);font-weight:700}
 
   #list{display:block}
-  .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(46,26,85,.06)}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 8px 20px rgba(46,26,85,.06)}
   .head{display:flex;align-items:flex-start}
-  .tile{flex:none;width:52px;height:52px;border-radius:14px;background:var(--p-soft);color:var(--p);display:flex;align-items:center;justify-content:center;margin-right:13px}
-  .tile svg{width:28px;height:28px}
+  .tile{flex:none;width:44px;height:44px;border-radius:12px;background:var(--p-soft);color:var(--p);display:flex;align-items:center;justify-content:center;margin-right:13px}
+  .tile svg{width:24px;height:24px}
   .ttl{flex:1;min-width:0}
-  .card h2{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;color:var(--p-dark)}
-  .meta{display:flex;flex-wrap:wrap;align-items:center;margin:0;font-size:14.5px;color:var(--mute)}
+  .card h2{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:700;color:var(--p-dark)}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;margin:0;font-size:14px;color:var(--mute)}
   .meta svg{width:16px;height:16px;margin-right:5px;color:var(--blue);flex:none}
-  .area{margin:2px 0 0;font-size:14px;color:var(--mute)}
+  .area{margin:1px 0 0;font-size:13px;color:var(--mute)}
   .req{margin:12px 0 0;border:1.5px solid var(--line);border-radius:12px;background:#FBFAFD}
-  .req summary{cursor:pointer;list-style:none;color:var(--p);font-weight:600;font-size:15.5px;padding:0 14px;min-height:48px;display:flex;align-items:center;justify-content:space-between}
+  .req summary{cursor:pointer;list-style:none;color:var(--p);font-weight:600;font-size:15.5px;padding:0 12px;min-height:42px;display:flex;align-items:center;justify-content:space-between}
   .req summary::-webkit-details-marker{display:none}
   .req summary:after{content:"";width:9px;height:9px;margin:-4px 2px 0 10px;border-right:2.5px solid var(--p);border-bottom:2.5px solid var(--p);-webkit-transform:rotate(45deg);transform:rotate(45deg);flex:none}
   .req[open] summary:after{margin-top:4px;-webkit-transform:rotate(225deg);transform:rotate(225deg)}
   .req ul{list-style:none;margin:0;padding:2px 14px 6px}
-  .req li{position:relative;padding:0 0 9px 22px;font-size:15.5px;line-height:1.5;color:#2E2745}
+  .req li{position:relative;padding:0 0 8px 22px;font-size:14.5px;line-height:1.5;color:#2E2745}
   .req li:before{content:"";position:absolute;left:3px;top:.58em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
-  .apply{margin-top:14px}
-  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 14px;border-radius:14px;font-weight:600;font-size:16.5px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;border:2px solid transparent;-webkit-tap-highlight-color:transparent}
+  .por{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+  .apply{display:flex;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:0 12px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;border:2px solid transparent;-webkit-tap-highlight-color:transparent}
   .btn:active{-webkit-transform:scale(.98);transform:scale(.98)}
-  .btn svg{width:22px;height:22px;margin-right:10px;flex:none}
-  .btn-wa{min-height:60px;font-size:18px;font-weight:700;background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 6px 14px rgba(15,138,71,.28)}
-  .btn-wa svg{width:28px;height:28px}
-  .btn-mail{margin-top:10px;background:#fff;color:var(--p);border-color:#C9BBE6;font-size:15.5px}
+  .btn svg{width:20px;height:20px;margin-right:8px;flex:none}
+  .btn-wa{min-height:48px;font-size:15.5px;font-weight:700;background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 6px 14px rgba(15,138,71,.28)}
+  .btn-wa svg{width:22px;height:22px}
+  .btn-mail{margin-top:0;background:#fff;color:var(--p);border-color:#C9BBE6;font-size:15.5px}
   .empty{color:var(--mute);text-align:center;padding:28px 0;font-size:16px}
   .empty button{display:block;margin:14px auto 0;border:2px solid var(--p);background:#fff;color:var(--p);font-weight:600;font-size:15.5px;border-radius:12px;min-height:50px;padding:0 22px;cursor:pointer}
   .foot{margin-top:20px;padding:24px 0 38px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line);background:#fff}
@@ -106,10 +114,8 @@
 
   @media (min-width:860px){
     .hero{padding:40px 0 14px}
-    .hero h1{font-size:38px}
-    .hero .sub{font-size:17.5px;max-width:640px}
-    .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 0}
-    .chip{margin:0 8px 8px 0}
+    .hero h1{font-size:32px}
+    .hero .sub{font-size:16px;max-width:640px}
     .seg{max-width:440px}
     .search{max-width:640px}
     #list{display:grid;grid-template-columns:1fr 1fr;grid-gap:16px;align-items:start}
@@ -141,28 +147,15 @@
 <header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos" width="172" height="47"></div></header>
 <section class="hero">
   <div class="wrap">
+    <span class="kicker">OPORTUNIDADES DE EMPLEO</span>
     <h1>Vacantes disponibles</h1>
-    <p class="sub">Busca tu puesto, toca el botón <b>verde</b> y envía tu currículum por WhatsApp.</p>
-    <details class="help" id="help">
-      <summary><span id="helpIc"></span>¿Cómo aplico?<span class="tap">Toca aquí</span></summary>
-      <div class="helpbody">
-        <h3>Por WhatsApp (lo más fácil)</h3>
-        <ol>
-          <li>Toca el botón verde <b>Aplicar por WhatsApp</b> en la vacante que te interesa.</li>
-          <li>Se abre WhatsApp con un mensaje ya escrito. Agrega tu nombre y dónde vives.</li>
-          <li>Toca la flechita verde para enviar.</li>
-          <li>Luego toca el <b>clip</b> (o el signo <b>+</b>), elige <b>Documento</b> o <b>Galería</b>, escoge tu currículum y envíalo.</li>
-        </ol>
-        <h3>Por correo</h3>
-        <ol>
-          <li>Toca <b>Aplicar por correo</b> y elige tu tipo de correo (Gmail, Hotmail u Outlook).</li>
-          <li>Se abre un correo ya escrito. Toca el <b>clip</b> y adjunta tu currículum.</li>
-          <li>Escribe tu nombre y teléfono, y toca enviar.</li>
-        </ol>
-        <p>Aceptamos currículum en <b>PDF, Word o foto</b> (JPG o PNG). Si lo tienes en papel, tómale una foto clara y envíala.</p>
-        <a class="btn btn-wa" id="helpWa" href="#">Tengo dudas: escribir por WhatsApp</a>
-      </div>
-    </details>
+    <p class="sub">Elige el puesto que va contigo y envía tu currículum en pocos pasos.</p>
+    <ol class="steps">
+      <li><span class="n">1</span>Elige la vacante</li>
+      <li><span class="n">2</span>Postúlate por WhatsApp o correo</li>
+      <li><span class="n">3</span>Envía tu currículum</li>
+    </ol>
+    <span class="fmt">Formatos: <b>PDF, Word o imagen (JPG, PNG)</b></span>
   </div>
 </section>
 <main class="wrap">
@@ -170,7 +163,6 @@
   <div class="tools" id="tools" hidden>
     <input class="search" id="q" type="search" placeholder="Escribe el puesto (ej. chófer)" aria-label="Buscar puesto" autocomplete="off">
     <div class="seg" id="seg" role="group" aria-label="Zona"></div>
-    <div class="chips" id="chips" role="group" aria-label="Tipo de trabajo"></div>
   </div>
   <p class="count" id="count"></p>
   <div id="list"></div>
@@ -321,9 +313,9 @@ function card(v, i, abierto){
     '<div class="ttl"><h2>' + esc(v.title) + '</h2>' +
     '<p class="meta">' + ICON_PIN + esc(v.zone) + '</p><p class="area">' + esc(v.cat) + '</p></div></div>' +
     reqBlock(v, abierto) +
-    '<div class="apply">' +
-      '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'Aplicar por WhatsApp</a>' +
-      '<button class="btn btn-mail" type="button" data-i="' + i + '" aria-label="Aplicar por correo: ' + esc(v.title) + '">' + ICON_MAIL + 'Aplicar por correo</button>' +
+    '<p class="por">Aplicar por:</p><div class="apply">' +
+      '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' +
+      '<button class="btn btn-mail" type="button" data-i="' + i + '" aria-label="Aplicar por correo: ' + esc(v.title) + '">' + ICON_MAIL + 'Correo</button>' +
     '</div>' +
   '</section>';
 }
@@ -342,28 +334,52 @@ function buildTools(){
   var z = '<button type="button" data-zone="">Todas</button>';
   uniq("zone").sort().forEach(function(x){ z += '<button type="button" data-zone="' + esc(x) + '">' + esc(x) + '</button>'; });
   document.getElementById("seg").innerHTML = z;
-  var cats = uniq("cat");
-  var c = '<button class="chip" type="button" data-cat="">Todos los trabajos</button>';
-  Object.keys(ICONOS).forEach(function(k){
-    if(cats.indexOf(k) > -1){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + catIcon(k) + esc(k) + '</button>'; }
-  });
-  cats.forEach(function(k){ if(!ICONOS[k]){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + esc(k) + '</button>'; } });
-  document.getElementById("chips").innerHTML = c;
+}
+var KW = [
+ [/Ch[oó]fer/i,"chofer conductor camion camionero transporte transportista logistica reparto delivery almacen"],
+ [/Almac/i,"almacen inventario bodega despachador"],
+ [/Servicio al Cliente/i,"atencion al cliente call center cafeteria restaurante tienda"],
+ [/Cajer/i,"servicio al cliente atencion al cliente caja cobro cobrar tienda supermercado cafeteria"],
+ [/Barista/i,"cafe cafeteria bebidas restaurante"],
+ [/Camarer|Camarista/i,"mesero mesera hotel villa limpieza housekeeping restaurante"],
+ [/Cociner|Carnicer/i,"cocina chef carne restaurante alimentos"],
+ [/C[aá]rnic/i,"carne carniceria ventas"],
+ [/Piscin/i,"piscina mantenimiento villa hotel"],
+ [/Conserje|Asistente de Hogar|Utility/i,"hotel villa mantenimiento limpieza hogar domestica"],
+ [/Recepcion/i,"servicio al cliente atencion al cliente recepcion oficina administrativa secretaria"],
+ [/Asistente Administrativ/i,"oficina secretaria auxiliar administracion"],
+ [/Ventas|Vendedor|Closer|Asesor/i,"servicio al cliente ventas vendedor comercial tienda"],
+ [/Inmobiliario/i,"bienes raices inmobiliaria propiedades"],
+ [/Abogad|Legal/i,"abogado legal derecho leyes"],
+ [/Marketing/i,"redes sociales mercadeo publicidad contenido instagram"],
+ [/Recursos Humanos|Gesti[oó]n Humana/i,"rrhh recursos humanos reclutamiento personal"],
+ [/FP&A|Contador|Commercial/i,"finanzas contabilidad contador cuentas"],
+ [/Arquitect|Ingenier/i,"construccion obra proyecto dibujo planos ingenieria arquitectura"],
+ [/Gerente|Encargad|Coordinador|Supervisor/i,"gerencia encargado supervisor jefe coordinador"],
+ [/Villa/i,"villa hotel hoteleria"]
+];
+function kwOf(v){
+  var t = v.title + " " + v.cat + " " + v.zone;
+  KW.forEach(function(r){ if(r[0].test(v.title)){ t += " " + r[1]; } });
+  return norm(t);
 }
 function render(){
   var q = norm(st.q.replace(/^\s+|\s+$/g, ""));
   shown = VACANTES.filter(function(v){
     var t = norm(v.title);
-    return (!st.cat || v.cat === st.cat) && (!st.zone || v.zone === st.zone) && (!q || (st.exact ? t === st.exact : t.indexOf(q) > -1));
+    if(!v._k){ v._k = kwOf(v); }
+    var okq = true;
+    if(q){ if(st.exact){ okq = (t === st.exact); } else { q.split(/\s+/).forEach(function(w){ if(w && v._k.indexOf(w) < 0){ okq = false; } }); } }
+    return (!st.zone || v.zone === st.zone) && okq;
   });
   [].forEach.call(tools.querySelectorAll("button"), function(b){
-    var on = b.hasAttribute("data-zone") ? b.getAttribute("data-zone") === st.zone : b.getAttribute("data-cat") === st.cat;
+    var on = b.getAttribute("data-zone") === st.zone;
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
   var cnt = document.getElementById("count");
   cnt.hidden = solo;
   cnt.innerHTML = "<b>" + shown.length + "</b> " + (shown.length === 1 ? "vacante" : "vacantes");
-  var abierto = shown.length <= 3, html = "";
+  var abierto = false, html = "";
   for(var i = 0; i < shown.length; i++){ html += card(shown[i], i, abierto); }
   document.getElementById("list").innerHTML = html || '<div class="empty">No encontramos vacantes con eso.<button type="button" data-clear="1">Ver todas las vacantes</button></div>';
 }
@@ -429,9 +445,7 @@ function paramPuesto(){
 function showTools(){ tools.hidden = VACANTES.length < MOSTRAR_FILTROS_DESDE; }
 
 function init(){
-  document.getElementById("helpIc").innerHTML = ICON_HELP;
   var dudas = waLink(null, "Hola, tengo una duda sobre las vacantes.");
-  document.getElementById("helpWa").href = dudas;
   document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
   document.getElementById("footWa").href = dudas;
 
