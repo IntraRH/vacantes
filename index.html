@@ -112,6 +112,7 @@
   .soc-tx b{font-size:14px;color:var(--p-dark);white-space:nowrap}
   .soc-tx small{display:none}
 
+  .apply.solo{margin-top:12px}
   .apply .btn-form{background:var(--p);color:#fff;border-color:var(--p);font-weight:700}
   .fsub{margin:0 0 12px;color:var(--mute);font-size:14px}
   .frm label{display:block;font-size:13.5px;font-weight:600;color:var(--p-dark);margin:0 0 4px}
@@ -387,8 +388,8 @@ function card(v, i, abierto){
     '<div class="ttl"><h2>' + esc(v.title) + '</h2>' +
     '<p class="meta">' + ICON_PIN + esc(v.zone) + '</p><p class="area">' + esc(v.cat) + '</p></div></div>' +
     reqBlock(v, abierto) +
-    '<p class="por">Aplicar por:</p><div class="apply">' +
-      (SCRIPT_URL ? '<button class="btn btn-form" type="button" data-f="' + i + '" aria-label="Aplicar aquí: ' + esc(v.title) + '">' + ICON_CLIP + 'Aplicar aquí</button>' + '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' : '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' +
+    (SCRIPT_URL ? '<div class="apply solo">' : '<p class="por">Aplicar por:</p><div class="apply">') +
+      (SCRIPT_URL ? '<button class="btn btn-form" type="button" data-f="' + i + '" aria-label="Aplicar a: ' + esc(v.title) + '">' + ICON_CLIP + 'Aplicar aquí</button>' : '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' +
       '<button class="btn btn-mail" type="button" data-i="' + i + '" aria-label="Aplicar por correo: ' + esc(v.title) + '">' + ICON_MAIL + 'Correo</button>') +
     '</div>' +
   '</section>';
@@ -570,7 +571,7 @@ fEl("frm").addEventListener("submit", function(e){
 function fError(t){
   var b = fEl("fSend"); b.disabled = false; b.textContent = "Intentar de nuevo";
   var m = fEl("fMsg"); m.hidden = false;
-  m.innerHTML = esc(t || "No se pudo enviar. Revisa tu internet e intenta de nuevo.") + ' O envíalo por <a href="' + esc(build(fv).wa) + '">WhatsApp</a>.';
+  m.textContent = t || "No se pudo enviar. Revisa tu internet e intenta de nuevo.";
 }
 fEl("frm").addEventListener("input", function(e){ var b = e.target.parentNode; if(b && b.classList){ b.classList.remove("bad"); } });
 fEl("fClose").addEventListener("click", closeForm);
@@ -638,7 +639,7 @@ function paramPuesto(){
 function showTools(){ tools.hidden = VACANTES.length < MOSTRAR_FILTROS_DESDE; }
 
 function init(){
-  if(SCRIPT_URL){ document.getElementById("paso2").textContent = "Llena el formulario o escríbenos por WhatsApp"; }
+  if(SCRIPT_URL){ document.getElementById("paso2").textContent = "Toca Aplicar aquí y llena tus datos"; }
   document.getElementById("fileIc").innerHTML = ICON_CLIP; document.getElementById("okIc").innerHTML = ICON_CHECK;
   var dudas = waLink(null, "Hola, tengo una duda sobre las vacantes.");
   document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
