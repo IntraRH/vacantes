@@ -129,6 +129,14 @@
   .zl li{padding:10px 12px;border-radius:8px;font-size:15px;cursor:pointer}
   .zl li:hover,.zl li.on{background:var(--p-soft)}
   .zl li.none{color:var(--mute);cursor:default;background:none}
+  .fopts{display:flex;gap:8px}
+  .frm .fopt{flex:1;display:flex;margin:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;border:1.5px dashed #B9A6DE;border-radius:12px;background:#FBFAFD;color:var(--p);font-weight:600;font-size:13.5px;cursor:pointer;text-align:center;padding:6px 4px}
+  .fopt span{display:block;line-height:0}
+  .fopt svg{width:26px;height:26px}
+  .fopt:active{background:var(--p-soft)}
+  .bad .fopt{border-color:#C62828}
+  .filebtn[hidden],.fopts[hidden]{display:none}
+  .fchg{margin-left:auto;flex:none;border:0;background:transparent;color:var(--p);font-weight:600;font-size:13.5px;cursor:pointer;padding:6px 2px;text-decoration:underline}
   .filebtn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:1.5px dashed #B9A6DE;border-radius:12px;background:#FBFAFD;padding:8px 12px;cursor:pointer;color:var(--p);font-weight:600;font-size:15px;text-align:left}
   .filebtn svg{width:22px;height:22px;flex:none}
   .filebtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -255,9 +263,16 @@
         <div class="fld" data-f="correo"><label for="fMail">Correo <small>(opcional)</small></label><input type="email" id="fMail" inputmode="email" autocomplete="email" autocapitalize="off"><div class="err">Revisa el correo</div></div>
         <div class="fld" data-f="vive"><label for="fViv">¿Dónde vives?</label><input type="text" id="fViv" autocomplete="off" placeholder="Escribe o elige tu zona" role="combobox" aria-expanded="false" aria-controls="zl"><ul class="zl" id="zl" role="listbox" hidden></ul><div class="err">Elige dónde vives</div></div>
         <div class="fld" data-f="cv"><label>Tu currículum</label>
-          <label class="filebtn" id="fileBtn" for="fCv"><span id="fileIc"></span><span id="fileTx">Elegir archivo o tomar foto</span></label>
-          <input type="file" id="fCv" accept=".pdf,.doc,.docx,image/*" hidden>
-          <div class="fhint">PDF, Word o imagen (JPG, PNG). Si lo tienes en papel, tómale una foto.</div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
+          <div class="fopts" id="fOpts">
+            <label class="fopt" for="fGal"><span id="icGal"></span>Galería</label>
+            <label class="fopt" for="fCam"><span id="icCam"></span>Tomar foto</label>
+            <label class="fopt" for="fDoc"><span id="icDoc"></span>Archivo</label>
+          </div>
+          <input type="file" id="fGal" accept="image/*" hidden>
+          <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+          <input type="file" id="fDoc" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" hidden>
+          <div class="filebtn ok" id="fileBtn" hidden><span id="fileIc"></span><span id="fileTx"></span><button type="button" class="fchg" id="fChg">Cambiar</button></div>
+          <div class="fhint">PDF, Word o foto (JPG, PNG). Si lo tienes en papel, toca <b>Tomar foto</b>.</div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
         <div class="hp" aria-hidden="true"><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
         <button class="btn fsend" id="fSend" type="submit">Enviar</button>
         <p class="fmsg" id="fMsg" hidden></p>
@@ -472,7 +487,7 @@ function openForm(v, btn){
   fEl("fMsg").hidden = true; fEl("fSend").disabled = false; fEl("fSend").textContent = "Enviar";
   var g = fGuardado();
   for(var k in fIds){ fEl(fIds[k]).value = g[k] || ""; }
-  fEl("fCv").value = ""; fEl("fileTx").textContent = "Elegir archivo o tomar foto"; fEl("fileBtn").className = "filebtn";
+  fLimpiarArchivo();
   [].forEach.call(document.querySelectorAll("#frm .fld"), function(x){ x.classList.remove("bad"); });
   fsheet.hidden = false; document.body.style.overflow = "hidden";
 }
@@ -505,17 +520,25 @@ zl.addEventListener("click", function(e){ var li = e.target.closest ? e.target.c
 zIn.addEventListener("blur", function(){ setTimeout(zCerrar, 120); });
 
 /* archivo */
-fEl("fCv").addEventListener("change", function(){
+function fLimpiarArchivo(){
+  fFile = null;
+  ["fGal","fCam","fDoc"].forEach(function(id){ fEl(id).value = ""; });
+  fEl("fileBtn").hidden = true; fEl("fOpts").hidden = false;
+}
+function fElegido(){
   var f = this.files && this.files[0];
   fFile = null;
   if(!f){ return; }
   var ok = /\.(pdf|docx?|jpe?g|png|heic|heif|webp)$/i.test(f.name) || /^image\//.test(f.type) || /pdf|word/.test(f.type);
-  var box = fEl("fileBtn").parentNode;
-  if(!ok){ fEl("cvErr").textContent = "Ese formato no sirve. Usa PDF, Word o una foto."; box.classList.add("bad"); return; }
-  if(f.size > 25 * 1024 * 1024 || (!/^image\//.test(f.type) && f.size > 10 * 1024 * 1024)){ fEl("cvErr").textContent = "El archivo pesa demasiado (máximo 10 MB)."; box.classList.add("bad"); return; }
+  var box = fEl("fOpts").parentNode;
+  if(!ok){ fEl("cvErr").textContent = "Ese formato no sirve. Usa PDF, Word o una foto."; box.classList.add("bad"); this.value = ""; return; }
+  if(f.size > 25 * 1024 * 1024 || (!/^image\//.test(f.type) && f.size > 10 * 1024 * 1024)){ fEl("cvErr").textContent = "El archivo pesa demasiado (máximo 10 MB)."; box.classList.add("bad"); this.value = ""; return; }
   fFile = f; box.classList.remove("bad");
-  fEl("fileBtn").className = "filebtn ok"; fEl("fileTx").textContent = f.name;
-});
+  fEl("fileTx").textContent = /^image\//.test(f.type) && /^image\.|^IMG|^\d/.test(f.name) ? "Foto lista" : f.name;
+  fEl("fileBtn").hidden = false; fEl("fOpts").hidden = true;
+}
+["fGal","fCam","fDoc"].forEach(function(id){ fEl(id).addEventListener("change", fElegido); });
+fEl("fChg").addEventListener("click", fLimpiarArchivo);
 
 function leerArchivo(f, cb){
   var esFoto = /^image\/(jpeg|png|webp)$/.test(f.type);
@@ -640,7 +663,7 @@ function showTools(){ tools.hidden = VACANTES.length < MOSTRAR_FILTROS_DESDE; }
 
 function init(){
   if(SCRIPT_URL){ document.getElementById("paso2").textContent = "Toca Aplicar aquí y llena tus datos"; }
-  document.getElementById("fileIc").innerHTML = ICON_CLIP; document.getElementById("okIc").innerHTML = ICON_CHECK;
+  document.getElementById("fileIc").innerHTML = ICON_CHECK; document.getElementById("icGal").innerHTML = svg('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>'); document.getElementById("icCam").innerHTML = svg('<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>'); document.getElementById("icDoc").innerHTML = svg('<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M16 13H8"/><path d="M16 17H8"/>'); document.getElementById("okIc").innerHTML = ICON_CHECK;
   var dudas = waLink(null, "Hola, tengo una duda sobre las vacantes.");
   document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
   document.getElementById("footWa").href = dudas;
