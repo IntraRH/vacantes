@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vacantes disponibles | intraRHecursos</title>
-<meta name="description" content="Consulta las vacantes de intraRHecursos y postúlate por WhatsApp o por correo.">
+<meta name="description" content="Consulta las vacantes de intraRHecursos y aplica por WhatsApp o por correo.">
 <meta name="theme-color" content="#503086">
 <link rel="preload" href="poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="poppins-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,151 +13,175 @@
   @font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url(poppins-500.woff2) format("woff2")}
   @font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(poppins-600.woff2) format("woff2")}
   @font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(poppins-700.woff2) format("woff2")}
-  :root{--p:#503086;--p-dark:#2E1A55;--p-soft:#F0EAFA;--blue:#157BB5;--bg:#F7F5FB;--ink:#1B1530;--mute:#6A6382;--line:#E8E2F3;--green:#0F8A47}
+  :root{--p:#503086;--p-dark:#2E1A55;--p-soft:#EFE8FA;--blue:#157BB5;--bg:#F7F5FB;--ink:#1B1530;--mute:#574F70;--line:#E4DDF0;--green:#0F8A47;--green-dark:#0B6B38}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
   button,input{font-family:inherit}
+  svg.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  svg.wa{fill:currentColor;stroke:none}
   .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 
   .bar{background:#fff;border-bottom:1px solid var(--line)}
   .bar .wrap{display:flex;align-items:center;min-height:64px}
-  .bar img{display:block;width:168px;height:auto}
+  .bar img{display:block;width:172px;height:auto}
 
-  .hero{background:#F7F5FB;background-image:radial-gradient(circle at 92% 0%,rgba(21,123,181,.16),rgba(21,123,181,0) 42%),radial-gradient(circle at 0% 100%,rgba(80,48,134,.14),rgba(80,48,134,0) 48%);padding:30px 0 26px;text-align:center}
-  .kicker{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em}
-  .hero h1{margin:0 0 10px;font-size:30px;line-height:1.15;font-weight:700;color:var(--p-dark);letter-spacing:-.01em}
-  .hero .sub{margin:0 auto 26px;max-width:460px;color:var(--mute);font-size:15px}
-  .steps{list-style:none;margin:0 auto;padding:0;display:flex;max-width:560px}
-  .steps li{flex:1;position:relative;text-align:center;font-size:12.5px;line-height:1.35;color:var(--ink);padding:0 4px;font-weight:500}
-  .steps li:not(:last-child):after{content:"";position:absolute;top:17px;left:calc(50% + 26px);right:calc(-50% + 26px);border-top:2px dashed #CBBDE5}
-  .steps .n{display:block;width:36px;height:36px;line-height:36px;margin:0 auto 8px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 10px rgba(80,48,134,.28)}
-  .fmt{display:inline-block;margin:22px 0 0;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mute);font-size:12.5px}
-  .fmt b{color:var(--p-dark);font-weight:600}
+  .hero{background:#F7F5FB;background-image:radial-gradient(circle at 92% 0%,rgba(21,123,181,.16),rgba(21,123,181,0) 42%),radial-gradient(circle at 0% 100%,rgba(80,48,134,.14),rgba(80,48,134,0) 48%);padding:26px 0 8px;text-align:center}
+  .hero h1{margin:0 0 8px;font-size:29px;line-height:1.15;font-weight:700;color:var(--p-dark);letter-spacing:-.01em}
+  .hero .sub{margin:0 auto 18px;max-width:480px;color:var(--mute);font-size:16.5px;line-height:1.5}
+  .hero .sub b{color:var(--green-dark);font-weight:600}
+
+  .help{max-width:640px;margin:0 auto;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(46,26,85,.07)}
+  .help summary{display:flex;align-items:center;min-height:58px;padding:8px 16px;cursor:pointer;list-style:none;font-weight:600;font-size:16.5px;color:var(--p-dark)}
+  .help summary::-webkit-details-marker{display:none}
+  .help summary svg{width:26px;height:26px;margin-right:12px;color:var(--blue);flex:none}
+  .help summary .tap{margin-left:auto;font-size:13.5px;font-weight:500;color:var(--p)}
+  .help[open] summary .tap{display:none}
+  .helpbody{padding:2px 18px 18px;font-size:15.5px}
+  .helpbody h3{margin:14px 0 6px;font-size:15.5px;font-weight:700;color:var(--p-dark)}
+  .helpbody ol{margin:0;padding-left:22px}
+  .helpbody li{margin:0 0 7px;padding-left:2px}
+  .helpbody p{margin:12px 0}
+  .helpbody .btn{margin-top:6px}
+
+  .only{margin:16px 0 14px;padding:14px 16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;text-align:center;font-size:15.5px}
+  .only[hidden]{display:none}
+  .only button{display:block;width:100%;margin-top:10px;min-height:48px;border:1.5px solid var(--p);background:#fff;color:var(--p);font-weight:600;font-size:15.5px;border-radius:12px;cursor:pointer}
 
   .tools{padding-top:18px}
-  .search{display:block;width:100%;height:52px;border:1px solid #D9D0EA;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236A6382' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 16px center;background-size:20px;padding:0 16px 0 46px;font-size:15px;color:var(--ink);box-shadow:0 2px 8px rgba(46,26,85,.06);-webkit-appearance:none;appearance:none}
-  .search::placeholder{color:#8d86a3}
-  .search:focus,.chip:focus,.seg button:focus,.btn:focus,.req summary:focus{outline:3px solid #9B7BD8;outline-offset:2px}
-  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;margin:12px 0}
-  .seg button{flex:1;border:0;background:transparent;border-radius:9px;font-weight:600;font-size:13px;color:var(--mute);min-height:40px;padding:0 4px;cursor:pointer;white-space:nowrap}
-  .seg button[aria-pressed="true"]{background:var(--p);color:#fff;box-shadow:0 2px 6px rgba(80,48,134,.3)}
+  .tools[hidden]{display:none}
+  .search{display:block;width:100%;height:56px;border:1.5px solid #D2C7E6;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F70' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 16px center;background-size:22px;padding:0 16px 0 50px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .search::placeholder{color:#7d7595}
+  .search:focus,.chip:focus,.seg button:focus,.btn:focus,.req summary:focus,.help summary:focus{outline:3px solid #9B7BD8;outline-offset:2px}
+  .seg{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px;margin:12px 0}
+  .seg button{flex:1;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--mute);min-height:46px;padding:0 4px;cursor:pointer;white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:var(--p);color:#fff}
   .chips{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{display:flex;align-items:center;flex:none;border:1px solid var(--line);background:#fff;color:var(--p-dark);font-weight:500;font-size:13.5px;line-height:1;white-space:nowrap;padding:0 14px;min-height:40px;border-radius:999px;margin-right:8px;cursor:pointer}
-  .chip svg{width:16px;height:16px;margin-right:7px;stroke:currentColor;flex:none}
+  .chip{display:flex;align-items:center;flex:none;border:1.5px solid var(--line);background:#fff;color:var(--p-dark);font-weight:500;font-size:15px;line-height:1;white-space:nowrap;padding:0 16px;min-height:46px;border-radius:999px;margin-right:8px;cursor:pointer}
+  .chip svg{width:19px;height:19px;margin-right:8px;flex:none}
   .chip[aria-pressed="true"]{background:var(--p-dark);border-color:var(--p-dark);color:#fff}
-  .count{margin:10px 2px 12px;color:var(--mute);font-size:13.5px;font-weight:500}
+  .count{margin:10px 2px 12px;color:var(--mute);font-size:14.5px;font-weight:500}
+  .count[hidden]{display:none}
   .count b{color:var(--p-dark);font-weight:700}
 
   #list{display:block}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(46,26,85,.04),0 8px 20px rgba(46,26,85,.05)}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(46,26,85,.06)}
   .head{display:flex;align-items:flex-start}
-  .tile{flex:none;width:46px;height:46px;border-radius:13px;background:var(--p-soft);display:flex;align-items:center;justify-content:center;margin-right:12px}
-  .tile svg{width:24px;height:24px;stroke:var(--p)}
+  .tile{flex:none;width:52px;height:52px;border-radius:14px;background:var(--p-soft);color:var(--p);display:flex;align-items:center;justify-content:center;margin-right:13px}
+  .tile svg{width:28px;height:28px}
   .ttl{flex:1;min-width:0}
-  .card h2{margin:0 0 3px;font-size:16.5px;line-height:1.3;font-weight:600;color:var(--p-dark)}
-  .meta{display:flex;flex-wrap:wrap;align-items:center;margin:0;font-size:13px;color:var(--mute)}
-  .meta svg{width:14px;height:14px;margin-right:4px;stroke:var(--blue)}
-  .meta .dot{width:3px;height:3px;border-radius:50%;background:#B9B0CD;margin:0 8px}
-  .ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .req{margin:10px 0 0;border-top:1px solid var(--line)}
-  .req summary{cursor:pointer;list-style:none;color:var(--p);font-weight:600;font-size:13.5px;padding:11px 0;min-height:44px}
+  .card h2{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;color:var(--p-dark)}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;margin:0;font-size:14.5px;color:var(--mute)}
+  .meta svg{width:16px;height:16px;margin-right:5px;color:var(--blue);flex:none}
+  .area{margin:2px 0 0;font-size:14px;color:var(--mute)}
+  .req{margin:12px 0 0;border:1.5px solid var(--line);border-radius:12px;background:#FBFAFD}
+  .req summary{cursor:pointer;list-style:none;color:var(--p);font-weight:600;font-size:15.5px;padding:0 14px;min-height:48px;display:flex;align-items:center;justify-content:space-between}
   .req summary::-webkit-details-marker{display:none}
-  .req summary:after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 9px;border-right:2px solid var(--p);border-bottom:2px solid var(--p);-webkit-transform:rotate(45deg);transform:rotate(45deg)}
-  .req[open] summary:after{margin-bottom:-2px;-webkit-transform:rotate(225deg);transform:rotate(225deg)}
-  .req ul{list-style:none;margin:0;padding:0 0 6px}
-  .req li{position:relative;padding:0 0 8px 20px;font-size:14px;line-height:1.5;color:#3a3350}
-  .req li:before{content:"";position:absolute;left:3px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-  .apply{margin-top:12px}
-  .lbl{display:block;margin:0 0 8px;font-size:12.5px;font-weight:500;color:var(--mute)}
-  .btns{display:flex}
-  .btn{display:flex;align-items:center;justify-content:center;flex:1;min-height:48px;padding:0 12px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;border:1.5px solid transparent;-webkit-tap-highlight-color:transparent}
+  .req summary:after{content:"";width:9px;height:9px;margin:-4px 2px 0 10px;border-right:2.5px solid var(--p);border-bottom:2.5px solid var(--p);-webkit-transform:rotate(45deg);transform:rotate(45deg);flex:none}
+  .req[open] summary:after{margin-top:4px;-webkit-transform:rotate(225deg);transform:rotate(225deg)}
+  .req ul{list-style:none;margin:0;padding:2px 14px 6px}
+  .req li{position:relative;padding:0 0 9px 22px;font-size:15.5px;line-height:1.5;color:#2E2745}
+  .req li:before{content:"";position:absolute;left:3px;top:.58em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  .apply{margin-top:14px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 14px;border-radius:14px;font-weight:600;font-size:16.5px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;border:2px solid transparent;-webkit-tap-highlight-color:transparent}
   .btn:active{-webkit-transform:scale(.98);transform:scale(.98)}
-  .btn svg{width:19px;height:19px;margin-right:8px;stroke:currentColor;flex:none}
-  .btns .btn+.btn{margin-left:10px}
-  .btn-wa{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 4px 10px rgba(15,138,71,.25)}
-  .btn-mail{background:#fff;color:var(--p);border-color:#CDBFE8}
-  .empty{color:var(--mute);text-align:center;padding:28px 0}
-  .empty button{display:block;margin:12px auto 0;border:1.5px solid var(--p);background:#fff;color:var(--p);font-weight:600;font-size:14px;border-radius:12px;min-height:44px;padding:0 20px;cursor:pointer}
-  .foot{margin-top:18px;padding:22px 0 36px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line);background:#fff}
+  .btn svg{width:22px;height:22px;margin-right:10px;flex:none}
+  .btn-wa{min-height:60px;font-size:18px;font-weight:700;background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 6px 14px rgba(15,138,71,.28)}
+  .btn-wa svg{width:28px;height:28px}
+  .btn-mail{margin-top:10px;background:#fff;color:var(--p);border-color:#C9BBE6;font-size:15.5px}
+  .empty{color:var(--mute);text-align:center;padding:28px 0;font-size:16px}
+  .empty button{display:block;margin:14px auto 0;border:2px solid var(--p);background:#fff;color:var(--p);font-weight:600;font-size:15.5px;border-radius:12px;min-height:50px;padding:0 22px;cursor:pointer}
+  .foot{margin-top:20px;padding:24px 0 38px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line);background:#fff}
   .foot b{color:var(--p-dark)}
-  .foot a{color:var(--p);font-weight:600}
+  .foot a.mail{color:var(--p);font-weight:600}
+  .foot .btn{max-width:360px;margin:12px auto 14px}
 
   @media (min-width:860px){
-    .hero{padding:44px 0 36px}
-    .hero h1{font-size:40px}
-    .hero .sub{font-size:16.5px;max-width:640px}
-    .steps li{font-size:14px}
+    .hero{padding:40px 0 14px}
+    .hero h1{font-size:38px}
+    .hero .sub{font-size:17.5px;max-width:640px}
     .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 0}
     .chip{margin:0 8px 8px 0}
-    .seg{max-width:420px}
-    .search{max-width:620px}
+    .seg{max-width:440px}
+    .search{max-width:640px}
     #list{display:grid;grid-template-columns:1fr 1fr;grid-gap:16px;align-items:start}
     .card{margin-bottom:0}
-    .card:hover{box-shadow:0 2px 4px rgba(46,26,85,.06),0 14px 30px rgba(46,26,85,.1)}
   }
 
   .sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(27,21,48,.62);display:flex;align-items:flex-end;justify-content:center;z-index:10}
   .sheet[hidden]{display:none}
   .panel2{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;padding:24px 20px 20px}
   @media (min-width:600px){.sheet{align-items:center}.panel2{border-radius:24px}}
-  .panel2 h3{font-size:19px;line-height:1.3;margin:0 0 4px;color:var(--p-dark);font-weight:700}
-  .panel2 .sub2{margin:0 0 14px;color:var(--mute);font-size:13.5px}
-  .how{margin:0 0 14px;font-size:13.5px;background:var(--p-soft);border-radius:12px;padding:11px 14px;color:var(--p-dark)}
-  #opts .btn{margin-bottom:10px;min-height:52px}
-  .opt{background:#fff;color:var(--p-dark);border-color:#CDBFE8;justify-content:space-between;padding:0 18px}
-  .opt .chev{color:var(--p);font-size:20px;line-height:1;font-weight:500}
-  .tip{background:#FFF6D6;border:1px solid #E6C34D;color:#4a3b00;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 14px}
+  .panel2 h3{font-size:20px;line-height:1.3;margin:0 0 4px;color:var(--p-dark);font-weight:700}
+  .panel2 .sub2{margin:0 0 14px;color:var(--mute);font-size:14.5px}
+  .how{margin:0 0 14px;font-size:15px;background:var(--p-soft);border-radius:12px;padding:12px 14px;color:var(--p-dark)}
+  #opts .btn{margin-bottom:10px;min-height:56px}
+  .opt{background:#fff;color:var(--p-dark);border-color:#C9BBE6;justify-content:space-between;padding:0 18px}
+  .opt .chev{color:var(--p);font-size:22px;line-height:1;font-weight:500}
+  .tip{background:#FFF6D6;border:1.5px solid #E6C34D;color:#4a3b00;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 14px}
   .tip[hidden]{display:none}
-  .alt{margin-top:2px}
-  .alt summary{cursor:pointer;color:var(--mute);font-weight:600;font-size:13.5px;min-height:48px;padding:13px 0}
+  .alt summary{cursor:pointer;color:var(--mute);font-weight:600;font-size:14.5px;min-height:52px;padding:14px 0}
   .copyrow{display:flex}
-  .copyrow .btn{min-height:46px;font-size:14px;justify-content:center;padding:0 10px}
+  .copyrow .btn{min-height:48px;font-size:14.5px;justify-content:center;padding:0 10px;width:auto;flex:1}
   .copyrow .btn+.btn{margin-left:10px}
-  .manual{font-size:13px;color:var(--mute);margin:14px 0 0;word-wrap:break-word;overflow-wrap:anywhere}
+  .manual{font-size:14px;color:var(--mute);margin:14px 0 0;word-wrap:break-word;overflow-wrap:anywhere}
   .manual b{color:var(--ink);font-weight:600}
-  .close{display:block;width:100%;margin:6px 0 0;border:0;background:transparent;color:var(--mute);font-size:15px;min-height:48px;font-weight:600;cursor:pointer}
+  .close{display:block;width:100%;margin:6px 0 0;border:0;background:transparent;color:var(--mute);font-size:16px;min-height:52px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos" width="168" height="46"></div></header>
+<header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos" width="172" height="47"></div></header>
 <section class="hero">
   <div class="wrap">
-    <span class="kicker">OPORTUNIDADES DE EMPLEO</span>
     <h1>Vacantes disponibles</h1>
-    <p class="sub">Elige el puesto que va contigo y envía tu currículum en pocos pasos.</p>
-    <ol class="steps">
-      <li><span class="n">1</span>Elige la vacante</li>
-      <li><span class="n">2</span>Postúlate por WhatsApp o correo</li>
-      <li><span class="n">3</span>Envía tu currículum</li>
-    </ol>
-    <span class="fmt">Formatos: <b>PDF, Word o imagen (JPG, PNG)</b></span>
+    <p class="sub">Busca tu puesto, toca el botón <b>verde</b> y envía tu currículum por WhatsApp.</p>
+    <details class="help" id="help">
+      <summary><span id="helpIc"></span>¿Cómo aplico?<span class="tap">Toca aquí</span></summary>
+      <div class="helpbody">
+        <h3>Por WhatsApp (lo más fácil)</h3>
+        <ol>
+          <li>Toca el botón verde <b>Aplicar por WhatsApp</b> en la vacante que te interesa.</li>
+          <li>Se abre WhatsApp con un mensaje ya escrito. Agrega tu nombre y dónde vives.</li>
+          <li>Toca la flechita verde para enviar.</li>
+          <li>Luego toca el <b>clip</b> (o el signo <b>+</b>), elige <b>Documento</b> o <b>Galería</b>, escoge tu currículum y envíalo.</li>
+        </ol>
+        <h3>Por correo</h3>
+        <ol>
+          <li>Toca <b>Aplicar por correo</b> y elige tu tipo de correo (Gmail, Hotmail u Outlook).</li>
+          <li>Se abre un correo ya escrito. Toca el <b>clip</b> y adjunta tu currículum.</li>
+          <li>Escribe tu nombre y teléfono, y toca enviar.</li>
+        </ol>
+        <p>Aceptamos currículum en <b>PDF, Word o foto</b> (JPG o PNG). Si lo tienes en papel, tómale una foto clara y envíala.</p>
+        <a class="btn btn-wa" id="helpWa" href="#">Tengo dudas: escribir por WhatsApp</a>
+      </div>
+    </details>
   </div>
 </section>
 <main class="wrap">
+  <div class="only" id="only" hidden>Estás viendo una sola vacante.<button type="button" id="onlyBtn">Ver todas las vacantes</button></div>
   <div class="tools" id="tools" hidden>
-    <input class="search" id="q" type="search" placeholder="Buscar puesto (ej. chófer, cajera)" aria-label="Buscar puesto" autocomplete="off">
+    <input class="search" id="q" type="search" placeholder="Escribe el puesto (ej. chófer)" aria-label="Buscar puesto" autocomplete="off">
     <div class="seg" id="seg" role="group" aria-label="Zona"></div>
-    <div class="chips" id="chips" role="group" aria-label="Área"></div>
+    <div class="chips" id="chips" role="group" aria-label="Tipo de trabajo"></div>
   </div>
   <p class="count" id="count"></p>
   <div id="list"></div>
   <noscript>
     <div class="card">
-      <h2>Postúlate por WhatsApp</h2>
+      <h2>Aplica por WhatsApp</h2>
       <p><a class="btn btn-wa" href="https://wa.me/18494524751">Escribir por WhatsApp</a></p>
       <p>O escribe a <b>tugente@intrarhecursos.com</b> indicando la vacante y la zona en el asunto.</p>
     </div>
   </noscript>
 </main>
-<footer class="foot"><div class="wrap"><b>intraRHecursos</b><br>¿Dudas? Escríbenos a <a href="mailto:tugente@intrarhecursos.com">tugente@intrarhecursos.com</a></div></footer>
+<footer class="foot"><div class="wrap"><b>intraRHecursos</b><br>¿Tienes dudas?<a class="btn btn-wa" id="footWa" href="#">Escríbenos por WhatsApp</a>También por correo: <a class="mail" href="mailto:tugente@intrarhecursos.com">tugente@intrarhecursos.com</a></div></footer>
 
 <div class="sheet" id="sheet" hidden>
   <div class="panel2" role="dialog" aria-modal="true" aria-labelledby="sTitle">
-    <h3 id="sTitle">¿Con qué correo enviarás tu currículum?</h3>
+    <h3 id="sTitle">¿Qué correo usas?</h3>
     <p class="sub2" id="sSub"></p>
-    <p class="how">Se abrirá un correo ya redactado. Solo <b>adjunta tu currículum</b> (ícono del clip), escribe tu nombre y teléfono, y envíalo.</p>
+    <p class="how">Elige tu correo. Se abrirá un mensaje ya escrito. Toca el <b>clip</b> para adjuntar tu currículum, escribe tu nombre y teléfono, y toca enviar.</p>
     <p class="tip" id="tip" hidden>Estás dentro de Instagram o Facebook. Si tu correo no se abre, toca ⋯ (arriba a la derecha) y elige “Abrir en el navegador”.</p>
     <div id="opts"></div>
     <details class="alt" id="alt"><summary>¿No se abre? Escríbelo tú</summary>
@@ -175,7 +199,7 @@
 /* ===== Edita aquí: contactos y vacantes ===== */
 var EMAIL = "tugente@intrarhecursos.com";
 var WHATSAPP = "18494524751"; /* con código de país, sin + ni espacios */
-/* Cada vacante: title, zone, cat (área), req (lista opcional) y wa (opcional: otro número de WhatsApp) */
+/* Cada vacante: title, zone, cat (tipo de trabajo), req (lista opcional) y wa (opcional: otro número de WhatsApp) */
 var P = "Punta Cana", S = "Santo Domingo";
 var RES = "Residir en la zona de Verón, Bávaro o Punta Cana.";
 var C3 = "Indispensable contar con licencia de conducir categoría 3 vigente.";
@@ -224,20 +248,21 @@ var VACANTES = [
   { title: "Supervisor de Operaciones", zone: S, cat: "Gerencia y supervisión", req: ["Graduado de Administración de Empresas o Ingeniería Industrial.", "Mínimo 2 años de experiencia en supervisión de operaciones, sucursales o instalaciones.", "Experiencia coordinando personal administrativo y operativo.", "Conocimientos de inventarios, caja chica, compras y control de gastos.", "Manejo de Excel y elaboración de reportes.", "Vehículo propio y disponibilidad para trasladarse entre diferentes localidades."] }
 ];
 var ICONOS = {
-  "Ventas": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
-  "Tiendas y atención al cliente": '<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
-  "Restaurantes y alimentos": '<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9"/><path d="M17 21V3c-2.4 1.5-3.5 4-3.5 7 0 2 1.2 3 3.5 3"/>',
-  "Hotelería y villas": '<path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.6"/>',
-  "Administración y oficina": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/>',
-  "Gerencia y supervisión": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
-  "Finanzas y contabilidad": '<path d="M5 20v-8M12 20V5M19 20v-5"/>',
-  "Legal": '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
-  "Recursos humanos": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.2A5 5 0 0 1 21.5 19"/>',
-  "Marketing": '<path d="M3 11v3a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/>',
-  "Ingeniería y arquitectura": '<path d="M3 17L17 3l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/>',
-  "Transporte y logística": '<path d="M2 6h11v10H2zM13 9h4l4 3v4h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
+ "Ventas": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/><path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/><path d=\"m21 3 1 11h-2\"/><path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/><path d=\"M3 4h8\"/>",
+ "Tiendas y atención al cliente": "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>",
+ "Restaurantes y alimentos": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>",
+ "Hotelería y villas": "<path d=\"M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z\"/><path d=\"M20 16a8 8 0 1 0-16 0\"/><path d=\"M12 4v4\"/><path d=\"M10 4h4\"/>",
+ "Administración y oficina": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>",
+ "Gerencia y supervisión": "<path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>",
+ "Finanzas y contabilidad": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>",
+ "Legal": "<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>",
+ "Recursos humanos": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>",
+ "Marketing": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>",
+ "Ingeniería y arquitectura": "<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\"/><path d=\"M14 6a6 6 0 0 1 6 6v3\"/><path d=\"M4 15v-3a6 6 0 0 1 6-6\"/><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\"/>",
+ "Transporte y logística": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>"
 };
-function catIcon(cat){ return IC + (ICONOS[cat] || ICONOS["Gerencia y supervisión"]) + '</svg>'; }
+var ICX = {"pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>", "clip": "<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>"};
+var WA_PATH = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
 /* ============================================= */
 
 var MOSTRAR_FILTROS_DESDE = 4; /* buscador y filtros aparecen desde esta cantidad de vacantes */
@@ -245,51 +270,53 @@ var MOSTRAR_FILTROS_DESDE = 4; /* buscador y filtros aparecen desde esta cantida
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function norm(t){ t = String(t).toLowerCase(); try{ t = t.normalize("NFD").replace(/[̀-ͯ]/g, ""); }catch(e){} return t; }
 
-var IC = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">';
-var ICON_PIN = IC + '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-var ICON_CHAT = IC + '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
-var ICON_MAIL = IC + '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+function svg(inner, cls){ return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>'; }
+function catIcon(cat){ return svg(ICONOS[cat] || ICONOS["Gerencia y supervisión"]); }
+var ICON_PIN = svg(ICX.pin), ICON_MAIL = svg(ICX.mail), ICON_HELP = svg(ICX.help);
+var ICON_WA = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="' + WA_PATH + '"/></svg>';
+
+function waLink(v, text){ return "https://wa.me/" + ((v && v.wa) || WHATSAPP) + "?text=" + encodeURIComponent(text); }
 
 /* Mensajes: mismo formato en WhatsApp y correo para poder filtrar a mano o con script */
 function build(v){
   var subject = v.title + " - " + v.zone;
-  var head = "Hola, quiero postularme a esta vacante:\nVacante: " + v.title + "\nZona: " + v.zone;
-  var waText = head + "\nMi nombre: ";
-  var body = head + "\n\nMi nombre: \nMi teléfono: \n\nAdjunto mi currículum.";
+  var head = "Hola, quiero aplicar a esta vacante:\nVacante: " + v.title + "\nZona: " + v.zone;
+  var waText = head + "\nMi nombre: \nVivo en: ";
+  var body = head + "\n\nMi nombre: \nVivo en: \nMi teléfono: \n\nAdjunto mi currículum.";
   var s = encodeURIComponent(subject), b = encodeURIComponent(body), t = encodeURIComponent(EMAIL);
   return {
     subject: subject,
-    wa: "https://wa.me/" + (v.wa || WHATSAPP) + "?text=" + encodeURIComponent(waText),
+    wa: waLink(v, waText),
     mailto: "mailto:" + EMAIL + "?subject=" + s + "&body=" + encodeURIComponent(body.replace(/\n/g, "\r\n")),
     gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + t + "&su=" + s + "&body=" + b,
     outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=" + t + "&subject=" + s + "&body=" + b
   };
 }
 
-function reqBlock(v){
+function reqBlock(v, abierto){
   if(!v.req || !v.req.length){ return ""; }
-  var abierto = VACANTES.length < MOSTRAR_FILTROS_DESDE ? " open" : ""; /* con pocas vacantes se ven abiertos */
   var li = "";
   for(var k = 0; k < v.req.length; k++){ li += "<li>" + esc(v.req[k]) + "</li>"; }
-  return '<details class="req"' + abierto + '><summary>Ver requisitos</summary><ul>' + li + '</ul></details>';
+  return '<details class="req"' + (abierto ? " open" : "") + '><summary>Ver requisitos</summary><ul>' + li + '</ul></details>';
 }
 
-function card(v, i){
+function card(v, i, abierto){
   var l = build(v);
   return '<section class="card">' +
     '<div class="head"><span class="tile" aria-hidden="true">' + catIcon(v.cat) + '</span>' +
     '<div class="ttl"><h2>' + esc(v.title) + '</h2>' +
-    '<p class="meta">' + ICON_PIN + esc(v.zone) + '<span class="dot"></span>' + esc(v.cat) + '</p></div></div>' +
-    reqBlock(v) +
-    '<div class="apply"><span class="lbl">Postularme por:</span><div class="btns">' +
-      '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Postularme por WhatsApp: ' + esc(v.title) + '">' + ICON_CHAT + 'WhatsApp</a>' +
-      '<button class="btn btn-mail" type="button" data-i="' + i + '" aria-label="Postularme por correo: ' + esc(v.title) + '">' + ICON_MAIL + 'Correo</button>' +
-    '</div></div>' +
+    '<p class="meta">' + ICON_PIN + esc(v.zone) + '</p><p class="area">' + esc(v.cat) + '</p></div></div>' +
+    reqBlock(v, abierto) +
+    '<div class="apply">' +
+      '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'Aplicar por WhatsApp</a>' +
+      '<button class="btn btn-mail" type="button" data-i="' + i + '" aria-label="Aplicar por correo: ' + esc(v.title) + '">' + ICON_MAIL + 'Aplicar por correo</button>' +
+    '</div>' +
   '</section>';
 }
 
-var qEl = document.getElementById("q"), tools = document.getElementById("tools");
-var st = { cat: "", zone: "", q: "" };
+var qEl = document.getElementById("q"), tools = document.getElementById("tools"), only = document.getElementById("only");
+var st = { cat: "", zone: "", q: "", exact: "" };
+var solo = false;
 var shown = [];
 
 function uniq(key){
@@ -301,24 +328,30 @@ function buildTools(){
   var z = '<button type="button" data-zone="">Todas</button>';
   uniq("zone").sort().forEach(function(x){ z += '<button type="button" data-zone="' + esc(x) + '">' + esc(x) + '</button>'; });
   document.getElementById("seg").innerHTML = z;
-  var c = '<button class="chip" type="button" data-cat="">Todas las áreas</button>';
+  var cats = uniq("cat");
+  var c = '<button class="chip" type="button" data-cat="">Todos los trabajos</button>';
   Object.keys(ICONOS).forEach(function(k){
-    if(uniq("cat").indexOf(k) > -1){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + catIcon(k) + esc(k) + '</button>'; }
+    if(cats.indexOf(k) > -1){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + catIcon(k) + esc(k) + '</button>'; }
   });
-  uniq("cat").forEach(function(k){ if(!ICONOS[k]){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + esc(k) + '</button>'; } });
+  cats.forEach(function(k){ if(!ICONOS[k]){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + esc(k) + '</button>'; } });
   document.getElementById("chips").innerHTML = c;
 }
 function render(){
   var q = norm(st.q.replace(/^\s+|\s+$/g, ""));
-  shown = VACANTES.filter(function(v){ return (!st.cat || v.cat === st.cat) && (!st.zone || v.zone === st.zone) && (!q || norm(v.title).indexOf(q) > -1); });
+  shown = VACANTES.filter(function(v){
+    var t = norm(v.title);
+    return (!st.cat || v.cat === st.cat) && (!st.zone || v.zone === st.zone) && (!q || (st.exact ? t === st.exact : t.indexOf(q) > -1));
+  });
   [].forEach.call(tools.querySelectorAll("button"), function(b){
     var on = b.hasAttribute("data-zone") ? b.getAttribute("data-zone") === st.zone : b.getAttribute("data-cat") === st.cat;
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
-  document.getElementById("count").innerHTML = "<b>" + shown.length + "</b> " + (shown.length === 1 ? "vacante" : "vacantes");
-  var html = "";
-  for(var i = 0; i < shown.length; i++){ html += card(shown[i], i); }
-  document.getElementById("list").innerHTML = html || '<div class="empty">No encontramos vacantes con ese filtro.<button type="button" data-clear="1">Ver todas las vacantes</button></div>';
+  var cnt = document.getElementById("count");
+  cnt.hidden = solo;
+  cnt.innerHTML = "<b>" + shown.length + "</b> " + (shown.length === 1 ? "vacante" : "vacantes");
+  var abierto = shown.length <= 3, html = "";
+  for(var i = 0; i < shown.length; i++){ html += card(shown[i], i, abierto); }
+  document.getElementById("list").innerHTML = html || '<div class="empty">No encontramos vacantes con eso.<button type="button" data-clear="1">Ver todas las vacantes</button></div>';
 }
 
 /* ---- Ventana "elige tu correo" ---- */
@@ -333,14 +366,14 @@ function openSheet(v, btn){
   var l = build(v); cur = l; lastBtn = btn;
   document.getElementById("sSub").textContent = v.title + " · " + v.zone;
   var html = esMovil
-    ? opt(l.mailto, "Correo de mi celular") + opt(l.gmail, "Gmail") + opt(l.outlook, "Outlook / Hotmail")
-    : opt(l.gmail, "Gmail") + opt(l.outlook, "Outlook / Hotmail") + opt(l.mailto, "Programa de correo de mi computadora");
+    ? opt(l.gmail, "Gmail") + opt(l.outlook, "Hotmail / Outlook") + opt(l.mailto, "El correo de mi celular")
+    : opt(l.gmail, "Gmail") + opt(l.outlook, "Hotmail / Outlook") + opt(l.mailto, "El programa de correo de mi computadora");
   document.getElementById("opts").innerHTML = html;
   document.getElementById("cMail").textContent = "Copiar correo";
   document.getElementById("cSubj").textContent = "Copiar asunto";
   document.getElementById("tip").hidden = !enApp;
   document.getElementById("alt").open = false;
-  document.getElementById("manual").innerHTML = 'Correo: <b>' + esc(EMAIL) + '</b><br>Asunto: <b>' + esc(l.subject) + '</b><br>Adjunta tu currículum en PDF, Word o imagen (JPG o PNG).';
+  document.getElementById("manual").innerHTML = 'Correo: <b>' + esc(EMAIL) + '</b><br>Asunto: <b>' + esc(l.subject) + '</b><br>Adjunta tu currículum en PDF, Word o foto (JPG o PNG).';
   sheet.hidden = false;
   document.body.style.overflow = "hidden";
   document.getElementById("sClose").focus();
@@ -376,11 +409,20 @@ function up(n, stop, attr){
   while(n && n !== stop && !(n.getAttribute && n.getAttribute(attr) !== null)){ n = n.parentNode; }
   return (n && n !== stop) ? n : null;
 }
+function paramPuesto(){
+  try{ var m = /[?&]puesto=([^&#]*)/.exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""; }catch(e){ return ""; }
+}
+function showTools(){ tools.hidden = VACANTES.length < MOSTRAR_FILTROS_DESDE; }
 
 function init(){
+  document.getElementById("helpIc").innerHTML = ICON_HELP;
+  var dudas = waLink(null, "Hola, tengo una duda sobre las vacantes.");
+  document.getElementById("helpWa").href = dudas;
+  document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
+  document.getElementById("footWa").href = dudas;
+
   document.getElementById("list").addEventListener("click", function(e){
-    var c = up(e.target, this, "data-clear");
-    if(c){ st.cat = ""; st.zone = ""; st.q = ""; qEl.value = ""; render(); return; }
+    if(up(e.target, this, "data-clear")){ st.cat = ""; st.zone = ""; st.q = ""; st.exact = ""; qEl.value = ""; render(); return; }
     var n = up(e.target, this, "data-i");
     if(n){ openSheet(shown[Number(n.getAttribute("data-i"))], n); }
   });
@@ -389,23 +431,39 @@ function init(){
   document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.keyCode === 27) && !sheet.hidden){ closeSheet(); } });
   document.getElementById("cMail").addEventListener("click", function(){ copyText(EMAIL, this, "¡Copiado!"); });
   document.getElementById("cSubj").addEventListener("click", function(){ copyText(cur.subject, this, "¡Copiado!"); });
+
   if(VACANTES.length >= MOSTRAR_FILTROS_DESDE){
-    tools.hidden = false;
     buildTools();
     tools.addEventListener("click", function(e){
       var z = up(e.target, this, "data-zone"), c = up(e.target, this, "data-cat");
       if(z){ st.zone = z.getAttribute("data-zone"); render(); }
       else if(c){ st.cat = c.getAttribute("data-cat"); render(); }
     });
-    qEl.addEventListener("input", function(){ st.q = qEl.value; render(); });
+    qEl.addEventListener("input", function(){ st.q = qEl.value; st.exact = ""; render(); });
   }
+
+  /* Enlace directo a una vacante: ?puesto=Cajera  (muestra solo esa vacante) */
+  var pz = paramPuesto();
+  if(pz){
+    var nz = norm(pz);
+    var ex = VACANTES.filter(function(v){ return norm(v.title) === nz; });
+    var par = VACANTES.filter(function(v){ return norm(v.title).indexOf(nz) > -1; });
+    if(ex.length || par.length){ st.q = pz; st.exact = ex.length ? nz : ""; solo = true; }
+  }
+  if(solo){
+    tools.hidden = true; only.hidden = false;
+    document.getElementById("onlyBtn").addEventListener("click", function(){
+      solo = false; st.q = ""; st.exact = ""; qEl.value = ""; only.hidden = true; showTools(); render();
+      try{ window.scrollTo(0, 0); }catch(e){}
+    });
+  } else { showTools(); }
   render();
 }
 
 try{ init(); }catch(err){
   /* Plan B: si algo falla, siempre queda un botón de WhatsApp y el correo en texto */
   document.getElementById("list").innerHTML =
-    '<section class="card"><h2>Postúlate</h2>' +
+    '<section class="card"><h2>Aplica aquí</h2>' +
     '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '">Escribir por WhatsApp</a>' +
     '<p>O escribe a <b>' + esc(EMAIL) + '</b> indicando la vacante y la zona en el asunto.</p></section>';
 }
