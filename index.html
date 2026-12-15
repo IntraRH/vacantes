@@ -60,8 +60,8 @@
   .search{display:block;width:100%;height:48px;border:1.5px solid #D2C7E6;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F70' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 16px center;background-size:22px;padding:0 16px 0 50px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
   .search::placeholder{color:#7d7595}
   .search:focus,.chip:focus,.seg button:focus,.btn:focus,.req summary:focus,.help summary:focus{outline:3px solid #9B7BD8;outline-offset:2px}
-  .seg{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px;margin:12px 0}
-  .seg button{flex:1;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute);min-height:40px;padding:0 4px;cursor:pointer;white-space:nowrap}
+  .seg{display:flex;flex-wrap:wrap;gap:2px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px;margin:12px 0}
+  .seg button{flex:1 1 40%;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute);min-height:40px;padding:0 4px;cursor:pointer;white-space:nowrap}
   .seg button[aria-pressed="true"]{background:var(--p);color:#fff}
   .chips{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
@@ -164,7 +164,8 @@
     .hero{padding:40px 0 14px}
     .hero h1{font-size:32px}
     .hero .sub{font-size:16px;max-width:640px}
-    .seg{max-width:440px}
+    .seg{max-width:760px;flex-wrap:nowrap}
+    .seg button{flex:1 1 auto;padding:0 14px}
     .search{max-width:640px}
     #list{display:grid;grid-template-columns:1fr 1fr;grid-gap:16px;align-items:start}
     .card{margin-bottom:0}
@@ -295,11 +296,25 @@ var EMAIL = "tugente@intrarhecursos.com";
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAkyrMWD5lFWU-amFg5rXlZgPi_fc-LFTt_wKgEL1n2wpi-s8-yMwhNQrSqJ8qekEO/exec";
 var WHATSAPP = "18494524751"; /* con código de país, sin + ni espacios */
 /* Cada vacante: title, zone, cat (tipo de trabajo), req (lista opcional) y wa (opcional: otro número de WhatsApp) */
-var P = "Punta Cana", S = "Santo Domingo";
+var P = "Punta Cana", S = "Santo Domingo", SPM = "San Pedro de Macorís";
 var RES = "Residir en la zona de Verón, Bávaro o Punta Cana.";
 var C3 = "Indispensable contar con licencia de conducir categoría 3 vigente.";
 var VENTA_REQ = ["Estudiante de término o graduado de Mercadeo o Administración de Empresas.", "Experiencia comprobable en ventas, preferiblemente consultivas, por llamadas o videollamadas.", "Experiencia en cierre de ventas de alto valor.", "Manejo de CRM y seguimiento de prospectos.", RES];
 var VACANTES = [
+  { title: "Coordinador/a de Cuentas Clave", zone: P, lugar: "Punta Cana Village", cat: "Ventas" },
+  { title: "Asesor/a de Negocios Volumen", zone: P, cat: "Ventas" },
+  { title: "Gerente de Costo y Presupuesto", zone: P, cat: "Ingeniería y arquitectura" },
+  { title: "Director/a de Proyecto y Operaciones", zone: P, cat: "Gerencia y supervisión" },
+  { title: "Supervisor/a de Obras e Instalaciones", zone: P, cat: "Ingeniería y arquitectura" },
+  { title: "Jefe/a de Producción", zone: P, cat: "Gerencia y supervisión" },
+  { title: "Asistente Ejecutivo/a", zone: P, lugar: "Cap Cana", cat: "Administración y oficina" },
+  { title: "Asistente Administrativo/a Contable", zone: P, cat: "Finanzas y contabilidad" },
+  { title: "Encargado/a de Activos Fijos", zone: P, lugar: "Cap Cana", cat: "Finanzas y contabilidad" },
+  { title: "Analista de Activos Fijos", zone: P, lugar: "Cap Cana", cat: "Finanzas y contabilidad" },
+  { title: "Encargado/a de Archivo", zone: P, lugar: "Cap Cana", cat: "Administración y oficina" },
+  { title: "Auxiliar de Archivo", zone: P, lugar: "Cap Cana", cat: "Administración y oficina" },
+  { title: "Nana / Doméstica", zone: P, cat: "Hotelería y villas" },
+  { title: "Gerente de Auditoría (Audit Manager)", zone: S, cat: "Finanzas y contabilidad" },
   { title: "Encargada de Sucursal", zone: P, cat: "Gerencia y supervisión", req: ["Graduado en Administración de Empresas o áreas afines.", "Experiencia previa supervisando equipos, preferiblemente en mensajería, logística o servicio al cliente.", "Habilidades de comunicación, liderazgo y manejo de personal.", "Orientación a resultados y cumplimiento de metas.", "Manejo de herramientas informáticas y sistemas de gestión.", "Imprescindible residir en la zona de Verón, Bávaro o Punta Cana."] },
   { title: "Abogado/a", zone: P, cat: "Legal", req: ["Grado en Derecho y estar habilitado para ejercer en el país.", "Conocimiento de leyes nacionales.", "Experiencia en redacción de documentos legales.", "Conocimiento en derecho comercial y sociedades.", "Inglés imprescindible."] },
   { title: "Gestor/a de Contenido y Marketing", zone: P, cat: "Marketing", req: ["Profesional graduado o estudiante de término en áreas como marketing, publicidad o afines.", "Experiencia en contenido, redes sociales y creación digital.", "Manejo de herramientas como CapCut, Canva y similares.", "Manejo de Meta Business Suite y programación (deseable).", "Disponibilidad para trabajar presencial en Punta Cana."] },
@@ -310,7 +325,7 @@ var VACANTES = [
   { title: "Gerente de Gestión Humana", zone: P, cat: "Recursos humanos", req: ["Licenciatura en Psicología Industrial, Administración de Empresas, Gestión Humana o carreras afines.", "Mínimo tres (3) años de experiencia en posiciones de supervisión, coordinación o gestión de equipos.", "Dominio de las plataformas y normativas relacionadas con TSS, SISALRIL, IDOPPRIL y el Ministerio de Trabajo.", "Experiencia en gestión de indicadores, auditorías y procesos de cumplimiento.", "Nivel de inglés intermedio."] },
   { title: "Gerente de E-Commerce y OTA", zone: S, cat: "Gerencia y supervisión", req: ["Más de 5 años de experiencia liderando estrategias de E-Commerce, distribución hotelera, ventas online y Revenue Management.", "Conocimiento de OTAs, motores de reservas, channel managers y plataformas de distribución hotelera.", "Experiencia en negociación y gestión de relaciones con socios estratégicos.", "Inglés avanzado y Excel avanzado."] },
   { title: "Coordinador Legal", zone: S, cat: "Legal", req: ["Graduado/a en Derecho.", "Mínimo 5 años de experiencia en Derecho Societario y Derecho Inmobiliario.", "Experiencia liderando y supervisando equipos de trabajo.", "Capacidad para desarrollar e implementar estrategias legales para la gestión y resolución de casos.", "Conocimiento en asesoría corporativa, contratos, procesos societarios y transacciones inmobiliarias.", "Residencia en Santo Domingo."] },
-  { title: "Commercial FP&A", zone: P, cat: "Finanzas y contabilidad", req: ["Licenciatura en Finanzas, Economía, Contabilidad, Administración de Empresas o carreras afines.", "Maestría o especialización en Finanzas Corporativas, Administración de Empresas (MBA) o certificaciones profesionales como CFA, CPA o equivalentes.", "Experiencia mínima de 5 años en áreas de Planeación y Análisis Financiero (FP&A), Control de Gestión Comercial o Finanzas de Ventas.", "Manejo de herramientas de inteligencia de negocios (BI).", "Inglés avanzado (indispensable).", "Vehículo propio y disponibilidad para desplazarse según las necesidades de la posición.", "Residir o disposición de mudarse en Punta Cana."] },
+  { title: "Commercial FP&A Coordinator", zone: SPM, cat: "Finanzas y contabilidad", req: ["Licenciatura en Finanzas, Economía, Contabilidad, Administración de Empresas o carreras afines.", "Maestría o especialización en Finanzas Corporativas, Administración de Empresas (MBA) o certificaciones profesionales como CFA, CPA o equivalentes.", "Experiencia mínima de 5 años en áreas de Planeación y Análisis Financiero (FP&A), Control de Gestión Comercial o Finanzas de Ventas.", "Manejo de herramientas de inteligencia de negocios (BI).", "Inglés avanzado (indispensable).", "Vehículo propio y disponibilidad para desplazarse según las necesidades de la posición.", "Residir o disposición de mudarse en Punta Cana."] },
   { title: "Chófer Almacenista", zone: P, cat: "Transporte y logística", req: ["Experiencia previa en almacén, manejo de inventario, transporte, montaje e instalación de muebles.", C3, "Conocimiento básico de manejo de mercancía y rutas, además de habilidades para el trabajo físico."] },
   { title: "Chófer Categoría 3", zone: P, cat: "Transporte y logística", req: ["Experiencia previa como chófer.", C3, "Conocimiento de rutas Bávaro, Verón, Punta Cana.", "Responsabilidad y compromiso."] },
   { title: "Asistente de Hogar", zone: P, cat: "Hotelería y villas", req: ["Certificación de 8vo o Bachiller.", "Deseable experiencia en limpieza y cocina.", "Vivir en Bávaro, Verón o Punta Cana.", "Capacidad de seguir instrucciones y adaptarse a la rutina."] },
@@ -401,7 +416,7 @@ function card(v, i, abierto){
   return '<section class="card">' +
     '<div class="head"><span class="tile" aria-hidden="true">' + catIcon(v.cat) + '</span>' +
     '<div class="ttl"><h2>' + esc(v.title) + '</h2>' +
-    '<p class="meta">' + ICON_PIN + esc(v.zone) + '</p><p class="area">' + esc(v.cat) + '</p></div></div>' +
+    '<p class="meta">' + ICON_PIN + esc(v.zone) + (v.lugar ? ' · ' + esc(v.lugar) : '') + '</p><p class="area">' + esc(v.cat) + '</p></div></div>' +
     reqBlock(v, abierto) +
     (SCRIPT_URL ? '<div class="apply solo">' : '<p class="por">Aplicar por:</p><div class="apply">') +
       (SCRIPT_URL ? '<button class="btn btn-form" type="button" data-f="' + i + '" aria-label="Aplicar a: ' + esc(v.title) + '">' + ICON_CLIP + 'Aplicar aquí</button>' : '<a class="btn btn-wa" href="' + esc(l.wa) + '" aria-label="Aplicar por WhatsApp: ' + esc(v.title) + '">' + ICON_WA + 'WhatsApp</a>' +
@@ -435,7 +450,13 @@ var KW = [
  [/Cociner|Carnicer/i,"cocina chef carne restaurante alimentos"],
  [/C[aá]rnic/i,"carne carniceria ventas"],
  [/Piscin/i,"piscina mantenimiento villa hotel"],
- [/Conserje|Asistente de Hogar|Utility/i,"hotel villa mantenimiento limpieza hogar domestica"],
+ [/Conserje|Asistente de Hogar|Utility/i,"hotel villa mantenimiento limpieza hogar domestica empleada domestica"],
+ [/Nana/i,"nana niñera cuidado de niños domestica empleada domestica hogar"],
+ [/Archivo/i,"archivo documentos auxiliar oficina"],
+ [/Activos Fijos/i,"activos fijos inventario contabilidad"],
+ [/Obras|Producci/i,"construccion obra mantenimiento instalaciones produccion planta"],
+ [/Auditor/i,"auditoria auditor finanzas"],
+ [/Cuentas Clave|Negocios/i,"ventas cuentas clientes comercial negocios"],
  [/Recepcion/i,"servicio al cliente atencion al cliente recepcion oficina administrativa secretaria"],
  [/Asistente Administrativ/i,"oficina secretaria auxiliar administracion"],
  [/Ventas|Vendedor|Closer|Asesor/i,"servicio al cliente ventas vendedor comercial tienda"],
@@ -445,11 +466,11 @@ var KW = [
  [/Recursos Humanos|Gesti[oó]n Humana/i,"rrhh recursos humanos reclutamiento personal"],
  [/FP&A|Contador|Commercial/i,"finanzas contabilidad contador cuentas"],
  [/Arquitect|Ingenier/i,"construccion obra proyecto dibujo planos ingenieria arquitectura"],
- [/Gerente|Encargad|Coordinador|Supervisor/i,"gerencia encargado supervisor jefe coordinador"],
+ [/Gerente|Encargad|Coordinador|Supervisor|Director|Jefe/i,"gerencia encargado supervisor jefe coordinador"],
  [/Villa/i,"villa hotel hoteleria"]
 ];
 function kwOf(v){
-  var t = v.title + " " + v.cat + " " + v.zone;
+  var t = v.title + " " + v.cat + " " + v.zone + " " + (v.lugar || "");
   KW.forEach(function(r){ if(r[0].test(v.title)){ t += " " + r[1]; } });
   return norm(t);
 }
