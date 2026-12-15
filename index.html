@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vacantes disponibles | intraRHecursos</title>
-<meta name="description" content="Elige una vacante y envía tu CV por WhatsApp o por correo.">
+<meta name="description" content="Lee los requisitos, elige tu vacante y envía tu CV por WhatsApp o por correo.">
 <style>
   :root{--purple:#503086;--purple-dark:#3a2063;--green:#0b7a3e;--lav:#F3EFF9;--line:#d9d0ea;--ink:#241a3a;--mute:#5d5278}
   *{box-sizing:border-box}
@@ -20,6 +20,10 @@
   .card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
   h2{font-size:20px;line-height:1.2;margin:0 0 8px;color:var(--purple-dark);text-transform:uppercase}
   .chip{display:inline-block;border:2px solid var(--purple);color:var(--purple);font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:14px}
+  .req{margin:0 0 14px;border:2px solid var(--line);border-radius:12px;background:#faf8fd}
+  .req summary{cursor:pointer;font-weight:700;color:var(--purple);padding:12px 14px;min-height:48px;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+  .req ul{margin:0;padding:0 14px 12px 34px;font-size:16px;color:var(--ink)}
+  .req li{margin:0 0 6px}
   .btn{display:block;width:100%;min-height:56px;padding:15px 16px;border-radius:14px;font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;text-align:center;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
   .btn+.btn{margin-top:10px}
   .btn-wa{background:var(--green);color:#fff;border:2px solid var(--green)}
@@ -84,9 +88,17 @@
 /* ===== Edita aquí: contactos y vacantes ===== */
 var EMAIL = "tugente@intrarhecursos.com";
 var WHATSAPP = "18494524751"; /* con código de país, sin + ni espacios */
+/* req = lista de requisitos (opcional). Si no pones req, la vacante sale sin ese bloque. */
 var VACANTES = [
   { title: "Asesor Inmobiliario", zone: "Zona Este", cat: "Inmobiliaria" },
-  { title: "Agente de Ventas Telefónico", zone: "Punta Cana", cat: "Ventas" }
+  { title: "Agente de Ventas Telefónico", zone: "Punta Cana", cat: "Ventas",
+    req: [
+      "Estudiante de término o graduado de Mercadeo o Administración de Empresas.",
+      "Experiencia comprobable en ventas, preferiblemente consultivas, por llamadas o videollamadas.",
+      "Experiencia en cierre de ventas de alto valor.",
+      "Manejo de CRM y seguimiento de prospectos.",
+      "Residir en la zona de Verón, Bávaro o Punta Cana."
+    ] }
 ];
 /* ============================================= */
 
@@ -110,11 +122,20 @@ function build(v){
   };
 }
 
+function reqBlock(v){
+  if(!v.req || !v.req.length){ return ""; }
+  var abierto = VACANTES.length < MOSTRAR_FILTROS_DESDE ? " open" : ""; /* con pocas vacantes se ven abiertos */
+  var li = "";
+  for(var k = 0; k < v.req.length; k++){ li += "<li>" + esc(v.req[k]) + "</li>"; }
+  return '<details class="req"' + abierto + '><summary>Requisitos</summary><ul>' + li + '</ul></details>';
+}
+
 function card(v, i){
   var l = build(v);
   return '<section class="card">' +
     '<h2>' + esc(v.title) + '</h2>' +
     '<span class="chip">' + esc(v.zone) + '</span>' +
+    reqBlock(v) +
     '<a class="btn btn-wa" href="' + esc(l.wa) + '">Postularme por WhatsApp</a>' +
     '<button class="btn btn-mail" type="button" data-i="' + i + '">Postularme por correo</button>' +
   '</section>';
