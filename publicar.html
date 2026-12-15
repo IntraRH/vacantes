@@ -223,7 +223,7 @@ function pintar(){
     return '<div class="item' + (v.publicada ? "" : " off") + '"><div class="tx"><b>' + esc(v.title) +
       '<span class="badge ' + (v.publicada ? "on" : "no") + '">' + (v.publicada ? "Publicada" : "Oculta") + '</span></b>' +
       '<span>' + esc(v.zone) + (v.lugar ? " · " + esc(v.lugar) : "") + " · " + esc(v.cat || "Sin tipo") + (v.req.length ? " · " + v.req.length + " requisitos" : "") + '</span>' + (v.req.length ? "" : '<span class="badge warn" style="margin:4px 0 0;display:inline-block">Sin requisitos: toca Editar para agregarlos</span>') + conf + '</div>' +
-      '<div class="cnt"><b>' + (cn[v.title] || 0) + '</b>' + ((cn[v.title] || 0) === 1 ? "postulación" : "postulaciones") + '</div>' +
+      '<div class="cnt"><b>' + (cn[v.id] || 0) + '</b>' + ((cn[v.id] || 0) === 1 ? "postulación" : "postulaciones") + '</div>' +
       '<div class="acts"><button class="btn sec" data-a="editar" data-id="' + esc(v.id) + '" type="button">Editar</button>' +
       '<button class="btn sec" data-a="pub" data-id="' + esc(v.id) + '" type="button">' + (v.publicada ? "Ocultar" : "Publicar") + '</button>' +
       '<button class="btn del" data-a="borrar" data-id="' + esc(v.id) + '" type="button">Eliminar</button></div></div>';

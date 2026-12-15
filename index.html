@@ -646,7 +646,7 @@ fEl("frm").addEventListener("submit", function(e){
   var btn = fEl("fSend"); btn.disabled = true; btn.textContent = "Enviando… no cierres esta ventana"; fEl("fMsg").hidden = true;
   leerArchivo(fFile, function(a){
     if(!a){ return fError("No pudimos leer el archivo. Prueba con otro."); }
-    d.puesto = fv.title; d.zona = fv.zone; d.cat = fv.cat || ""; d.lugar = fv.lugar || ""; d.archivo = a.b64; d.tipo = a.tipo; d.nombreArchivo = a.nombre; d.web = fEl("fWeb").value;
+    d.puesto = fv.title; d.zona = fv.zone; d.cat = fv.cat || ""; d.lugar = fv.lugar || ""; d.id = fv.id || ""; d.archivo = a.b64; d.tipo = a.tipo; d.nombreArchivo = a.nombre; d.web = fEl("fWeb").value;
     var x = new XMLHttpRequest();
     x.open("POST", SCRIPT_URL, true);
     x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
