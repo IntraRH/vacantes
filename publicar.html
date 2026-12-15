@@ -13,7 +13,7 @@
   @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(poppins-500.woff2) format("woff2")}
   @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(poppins-600.woff2) format("woff2")}
   @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(poppins-700.woff2) format("woff2")}
-  :root{--p:#503086;--p-dark:#2E1A55;--p-soft:#EFE9F8;--p-line:#D9CFEC;--blue:#157BB5;--green:#0F8A47;--green-soft:#E3F5EA;--amber:#9A5B00;--amber-soft:#FFF1DB;--red:#C62828;--red-soft:#FDECEC;--ink:#231C3A;--mute:#5E5775;--line:#E7E1F1;--bg:#F6F4FA}
+  :root{--p:#503086;--p-dark:#2E1A55;--p-soft:#EFE9F8;--p-line:#D9CFEC;--blue:#157BB5;--green:#0B7A3E;--green-soft:#E3F5EA;--amber:#9A5B00;--amber-soft:#FFF1DB;--red:#C62828;--red-soft:#FDECEC;--ink:#231C3A;--mute:#5E5775;--line:#E7E1F1;--bg:#F6F4FA}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Segoe UI",system-ui,sans-serif;font-size:14.5px;line-height:1.45}
@@ -236,7 +236,7 @@
 </main>
 
 <div class="velo" id="velo" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="tVac" hidden>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="tVac" hidden>
   <div class="dh"><h2 id="tVac">Nueva vacante</h2><button class="ab" type="button" id="bX" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <form id="fVac" class="db" novalidate>
     <div class="dform">
@@ -264,7 +264,7 @@
   <div class="df"><p class="msg" id="mVac" hidden></p><span class="sp"></span><span class="kbd">Ctrl + Enter para guardar</span>
     <button class="btn sec" type="button" id="bCancelar">Cancelar</button>
     <button class="btn" type="button" id="bGuardar"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Guardar</span></button></div>
-</aside>
+</div>
 
 <div class="dlg" id="dBorrar" hidden><div class="velo" style="position:absolute"></div><div class="box" role="alertdialog" aria-modal="true" aria-labelledby="tB">
   <h2 id="tB">¿Eliminar esta vacante?</h2>

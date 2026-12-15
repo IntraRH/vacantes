@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vacantes disponibles | intraRHecursos</title>
-<meta name="description" content="Consulta las vacantes de intraRHecursos y aplica por WhatsApp o por correo.">
+<meta name="description" content="Vacantes de empleo en Punta Cana, Santo Domingo y San Pedro de Macorís. Elige el puesto y envía tu currículum en minutos desde tu celular.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://intrarh.github.io/vacantes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="intraRHecursos">
+<meta property="og:locale" content="es_DO">
+<meta property="og:title" content="Vacantes disponibles | intraRHecursos">
+<meta property="og:description" content="Elige el puesto que va contigo y envía tu currículum en minutos desde tu celular.">
+<meta property="og:url" content="https://intrarh.github.io/vacantes/">
+<meta property="og:image" content="https://intrarh.github.io/vacantes/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="intraRHecursos: Vacantes disponibles">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#503086">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -15,7 +28,7 @@
   @font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url(poppins-500.woff2) format("woff2")}
   @font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(poppins-600.woff2) format("woff2")}
   @font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(poppins-700.woff2) format("woff2")}
-  :root{--p:#503086;--p-dark:#2E1A55;--p-soft:#EFE8FA;--blue:#157BB5;--bg:#F7F5FB;--ink:#1B1530;--mute:#574F70;--line:#E4DDF0;--green:#0F8A47;--green-dark:#0B6B38}
+  :root{--p:#503086;--p-dark:#2E1A55;--p-soft:#EFE8FA;--blue:#157BB5;--bg:#F7F5FB;--ink:#1B1530;--mute:#574F70;--line:#E4DDF0;--green:#0B7A3E;--green-dark:#0A6334}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -97,7 +110,7 @@
   .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:0 12px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;border:2px solid transparent;-webkit-tap-highlight-color:transparent}
   .btn:active{-webkit-transform:scale(.98);transform:scale(.98)}
   .btn svg{width:20px;height:20px;margin-right:8px;flex:none}
-  .btn-wa{min-height:48px;font-size:15.5px;font-weight:700;background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 6px 14px rgba(15,138,71,.28)}
+  .btn-wa{min-height:48px;font-size:15.5px;font-weight:700;background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 6px 14px rgba(11,122,62,.26)}
   .btn-wa svg{width:22px;height:22px}
   .btn-mail{margin-top:0;background:#fff;color:var(--p);border-color:#C9BBE6;font-size:15.5px}
   .empty{color:var(--mute);text-align:center;padding:28px 0;font-size:16px}
@@ -145,6 +158,7 @@
   .filebtn.ok{border-style:solid;border-color:var(--green);color:var(--green-dark);background:#F1FAF4}
   .fhint{font-size:12.5px;color:var(--mute);margin-top:4px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .priv{margin:8px 0 0;font-size:11.5px;color:var(--mute);text-align:center;line-height:1.4}
   .fsend{margin-top:4px;background:var(--green);color:#fff;border-color:var(--green);font-weight:700;min-height:50px;font-size:16px}
   .fsend[disabled]{opacity:.7;cursor:wait}
   .fmsg{margin:10px 0 0;font-size:14px;color:#C62828}
@@ -239,7 +253,7 @@
 </head>
 <body>
 <header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos" width="172" height="47"></div></header>
-<section class="hero">
+<section class="hero" aria-label="Presentación">
   <div class="wrap hwrap">
     <div class="hl">
     <span class="kicker">OPORTUNIDADES DE EMPLEO</span>
@@ -326,6 +340,7 @@
           <div class="fhint">PDF, Word o foto (JPG, PNG). Si lo tienes en papel, toca <b>Tomar foto</b>.</div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
         <div class="hp" aria-hidden="true"><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
         <button class="btn fsend" id="fSend" type="submit">Enviar</button>
+        <p class="priv">Al enviar, aceptas que intraRHecursos use tus datos solo para procesos de selección de personal.</p>
         <p class="fmsg" id="fMsg" hidden></p>
       </form>
     </div>
