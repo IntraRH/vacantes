@@ -44,7 +44,8 @@
   .seg button[aria-pressed="true"]{background:var(--p);color:#fff;box-shadow:0 2px 6px rgba(80,48,134,.3)}
   .chips{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--p-dark);font-weight:500;font-size:13.5px;line-height:1;white-space:nowrap;padding:0 14px;min-height:40px;border-radius:999px;margin-right:8px;cursor:pointer}
+  .chip{display:flex;align-items:center;flex:none;border:1px solid var(--line);background:#fff;color:var(--p-dark);font-weight:500;font-size:13.5px;line-height:1;white-space:nowrap;padding:0 14px;min-height:40px;border-radius:999px;margin-right:8px;cursor:pointer}
+  .chip svg{width:16px;height:16px;margin-right:7px;stroke:currentColor;flex:none}
   .chip[aria-pressed="true"]{background:var(--p-dark);border-color:var(--p-dark);color:#fff}
   .count{margin:10px 2px 12px;color:var(--mute);font-size:13.5px;font-weight:500}
   .count b{color:var(--p-dark);font-weight:700}
@@ -52,7 +53,8 @@
   #list{display:block}
   .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(46,26,85,.04),0 8px 20px rgba(46,26,85,.05)}
   .head{display:flex;align-items:flex-start}
-  .tile{flex:none;width:46px;height:46px;border-radius:13px;background:var(--p-soft);display:flex;align-items:center;justify-content:center;font-size:22px;margin-right:12px}
+  .tile{flex:none;width:46px;height:46px;border-radius:13px;background:var(--p-soft);display:flex;align-items:center;justify-content:center;margin-right:12px}
+  .tile svg{width:24px;height:24px;stroke:var(--p)}
   .ttl{flex:1;min-width:0}
   .card h2{margin:0 0 3px;font-size:16.5px;line-height:1.3;font-weight:600;color:var(--p-dark)}
   .meta{display:flex;flex-wrap:wrap;align-items:center;margin:0;font-size:13px;color:var(--mute)}
@@ -222,10 +224,20 @@ var VACANTES = [
   { title: "Supervisor de Operaciones", zone: S, cat: "Gerencia y supervisión", req: ["Graduado de Administración de Empresas o Ingeniería Industrial.", "Mínimo 2 años de experiencia en supervisión de operaciones, sucursales o instalaciones.", "Experiencia coordinando personal administrativo y operativo.", "Conocimientos de inventarios, caja chica, compras y control de gastos.", "Manejo de Excel y elaboración de reportes.", "Vehículo propio y disponibilidad para trasladarse entre diferentes localidades."] }
 ];
 var ICONOS = {
-  "Ventas": "💼", "Tiendas y atención al cliente": "🛍️", "Restaurantes y alimentos": "🍽️", "Hotelería y villas": "🏨",
-  "Administración y oficina": "🗂️", "Gerencia y supervisión": "📋", "Finanzas y contabilidad": "📊", "Legal": "⚖️",
-  "Recursos humanos": "👥", "Marketing": "📣", "Ingeniería y arquitectura": "📐", "Transporte y logística": "🚚"
+  "Ventas": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  "Tiendas y atención al cliente": '<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  "Restaurantes y alimentos": '<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9"/><path d="M17 21V3c-2.4 1.5-3.5 4-3.5 7 0 2 1.2 3 3.5 3"/>',
+  "Hotelería y villas": '<path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.6"/>',
+  "Administración y oficina": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/>',
+  "Gerencia y supervisión": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  "Finanzas y contabilidad": '<path d="M5 20v-8M12 20V5M19 20v-5"/>',
+  "Legal": '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+  "Recursos humanos": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.2A5 5 0 0 1 21.5 19"/>',
+  "Marketing": '<path d="M3 11v3a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/>',
+  "Ingeniería y arquitectura": '<path d="M3 17L17 3l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/>',
+  "Transporte y logística": '<path d="M2 6h11v10H2zM13 9h4l4 3v4h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
 };
+function catIcon(cat){ return IC + (ICONOS[cat] || ICONOS["Gerencia y supervisión"]) + '</svg>'; }
 /* ============================================= */
 
 var MOSTRAR_FILTROS_DESDE = 4; /* buscador y filtros aparecen desde esta cantidad de vacantes */
@@ -265,7 +277,7 @@ function reqBlock(v){
 function card(v, i){
   var l = build(v);
   return '<section class="card">' +
-    '<div class="head"><span class="tile" aria-hidden="true">' + (ICONOS[v.cat] || "💼") + '</span>' +
+    '<div class="head"><span class="tile" aria-hidden="true">' + catIcon(v.cat) + '</span>' +
     '<div class="ttl"><h2>' + esc(v.title) + '</h2>' +
     '<p class="meta">' + ICON_PIN + esc(v.zone) + '<span class="dot"></span>' + esc(v.cat) + '</p></div></div>' +
     reqBlock(v) +
@@ -291,7 +303,7 @@ function buildTools(){
   document.getElementById("seg").innerHTML = z;
   var c = '<button class="chip" type="button" data-cat="">Todas las áreas</button>';
   Object.keys(ICONOS).forEach(function(k){
-    if(uniq("cat").indexOf(k) > -1){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + ICONOS[k] + " " + esc(k) + '</button>'; }
+    if(uniq("cat").indexOf(k) > -1){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + catIcon(k) + esc(k) + '</button>'; }
   });
   uniq("cat").forEach(function(k){ if(!ICONOS[k]){ c += '<button class="chip" type="button" data-cat="' + esc(k) + '">' + esc(k) + '</button>'; } });
   document.getElementById("chips").innerHTML = c;
