@@ -649,7 +649,9 @@ function leerArchivo(f, cb){
 fEl("frm").addEventListener("submit", function(e){
   e.preventDefault();
   var d = {}, malo = null;
-  for(var k in fIds){ d[k] = fEl(fIds[k]).value.replace(/^\s+|\s+$/g, ""); }
+  for(var k in fIds){ var t = fEl(fIds[k]).value; try{ t = t.normalize("NFC"); }catch(x){} d[k] = t.replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""); }
+  /* Si escribió la zona sin tilde o en minúscula ("higuey"), se guarda tal como está en la lista ("Higüey") para que el filtro del Excel funcione */
+  for(var zi = 0; zi < ZONAS.length; zi++){ if(norm(ZONAS[zi]) === norm(d.vive)){ d.vive = ZONAS[zi]; break; } }
   function marca(k, bad){ var box = document.querySelector('#frm .fld[data-f="' + k + '"]'); box.classList[bad ? "add" : "remove"]("bad"); if(bad && !malo){ malo = box; } }
   marca("nombre", !d.nombre); marca("apellido", !d.apellido);
   marca("telefono", d.telefono.replace(/\D/g, "").length < 7);
