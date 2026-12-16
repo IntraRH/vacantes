@@ -187,6 +187,88 @@
     .dh,.dform,.dprev{padding:14px 16px}
     .df{flex-wrap:wrap;padding:12px 16px}.df .msg{flex:1 1 100%}.df .kbd{display:none}.df .btn{flex:1}
   }
+
+  /* ===== Vistas: Vacantes / Candidatos ===== */
+  .vistas{display:flex;gap:4px;margin:18px 0 0;border-bottom:1px solid var(--line)}
+  .vistas button{border:0;background:none;padding:10px 14px 11px;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:7px}
+  .vistas button:hover{color:var(--p-dark)}
+  .vistas button[aria-selected="true"]{color:var(--p);border-bottom-color:var(--p)}
+  .vistas .nb{font-size:11.5px;background:var(--p-soft);color:var(--p);border-radius:999px;padding:1px 8px;font-weight:600}
+  .cn.ir{cursor:pointer;border-radius:8px;padding:4px 6px;margin:-4px -6px}
+  .cn.ir:hover{background:var(--p-soft);color:var(--p)}
+
+  /* ===== Tablero de candidatos ===== */
+  .ktools{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}
+  .ktools .search{flex:1 1 240px}
+  .ktools select{flex:0 1 240px;min-width:0}
+  .kb{display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px;align-items:start;scroll-snap-type:x mandatory}
+  .kcol{background:#EEEAF6;border-radius:14px;padding:10px;min-height:200px;scroll-snap-align:start;display:flex;flex-direction:column}
+  .kh{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;font-size:13.5px;color:var(--p-dark)}
+  .kh b{font-weight:600}
+  .kn{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);background:#fff;border-radius:999px;padding:1px 9px}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .e0{background:#2F6FDB}.e1{background:#D08A00}.e2{background:#7A4CC2}.e3{background:#0B7A3E}.e4{background:#8C8799}
+  .kl{display:flex;flex-direction:column;gap:8px;min-height:120px;border-radius:10px;transition:background .15s;flex:1}
+  .kl.over{background:rgba(80,48,134,.10);outline:2px dashed var(--p-line);outline-offset:2px}
+  .kc{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 11px;cursor:pointer;box-shadow:0 1px 2px rgba(46,26,85,.05);transition:box-shadow .15s,border-color .15s}
+  .kc:hover{border-color:var(--p-line);box-shadow:0 6px 16px rgba(46,26,85,.10)}
+  .kc.drag{opacity:.45}
+  .kt{display:flex;align-items:flex-start;gap:6px}
+  .kt b{font-size:13.5px;font-weight:600;color:var(--p-dark);line-height:1.3;flex:1;min-width:0;word-break:break-word}
+  .ka{flex:none;width:18px;height:18px;border-radius:50%;background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .kp{font-size:12.5px;color:var(--p);font-weight:500;margin-top:2px;line-height:1.3}
+  .km{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin-top:5px}
+  .km svg{width:13px;height:13px;color:var(--blue)}
+  .kf{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .kf span{font-size:11px;border-radius:999px;padding:1px 8px;background:#F3F0F8;color:var(--mute);font-weight:500}
+  .kf .kr{background:#E8F0FE;color:#1A4FA0}
+  .kf .kx{background:var(--amber-soft);color:var(--amber)}
+  .kvac{font-size:12.5px;color:var(--mute);text-align:center;padding:18px 6px;margin:0}
+  .kload{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+  @media (max-width:760px){ .kb{grid-template-columns:repeat(5,82%)} .ktools .search{flex:1 1 calc(100% - 56px);order:0} #kRec{order:1} .ktools select{flex:1 1 45%;order:2;font-size:13.5px;padding:9px 8px} }
+
+  /* ===== Ficha del candidato ===== */
+  .ficha{position:fixed;top:0;right:0;bottom:0;width:min(1060px,100%);background:#fff;z-index:11;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(27,21,48,.2)}
+  .fh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .fh h2{margin:0;font-size:18px;color:var(--p-dark);flex:1;min-width:0}
+  .fh h2 small{font-size:12px;font-weight:600;color:var(--p);background:var(--p-soft);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+  .fbody{flex:1;overflow:auto;display:grid;grid-template-columns:400px minmax(0,1fr)}
+  .fizq{padding:16px 18px;border-right:1px solid var(--line);overflow:auto}
+  .fder{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+  .fcont{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .fcont .btn{min-height:36px;padding:0 12px;font-size:13.5px}
+  .btn.wa{background:#0B7A3E;border-color:#0B7A3E}
+  .fd{margin:0 0 14px;display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:13.5px}
+  .fd dt{color:var(--mute)} .fd dd{margin:0;color:var(--ink);word-break:break-word}
+  .fsec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .fsec h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .fpos{display:flex;flex-direction:column;gap:6px}
+  .fpos button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;font-size:13px}
+  .fpos button[aria-current="true"]{border-color:var(--p);background:var(--p-soft)}
+  .fpos .fn{flex:1;min-width:0;font-weight:500;color:var(--p-dark)}
+  .chip{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .c0{background:#E8F0FE;color:#1A4FA0}.c1{background:#FFF1DB;color:#8A5200}.c2{background:#EFE7FA;color:#5B32A0}.c3{background:#E3F5EA;color:#0A6334}.c4{background:#EFEDF3;color:#5E5775}
+  .fet{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .fet button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--mute);cursor:pointer}
+  .fet button[aria-pressed="true"]{border-color:currentColor}
+  .fet button.c0{background:#E8F0FE;color:#1A4FA0;border-color:#9DBAF0}.fet button.c1{background:#FFF1DB;color:#8A5200;border-color:#EBC37E}
+  .fet button.c2{background:#EFE7FA;color:#5B32A0;border-color:#C7B1EC}.fet button.c3{background:#E3F5EA;color:#0A6334;border-color:#93D3AC}
+  .fet button.c4{background:#EFEDF3;color:#5E5775;border-color:#C9C4D4}
+  .falert{background:var(--amber-soft);border:1px solid #F0D29A;border-radius:12px;padding:10px 12px;font-size:13px;color:#5B3A00;margin:12px 0 0}
+  .falert p{margin:0 0 8px}
+  .falert .btns{display:flex;gap:6px;flex-wrap:wrap}
+  .falert .btn{min-height:32px;padding:0 10px;font-size:12.5px}
+  .fizq textarea{min-height:110px}
+  .cvbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+  .cvbar b{font-size:13.5px;color:var(--p-dark);margin-right:auto}
+  .cvbar a{font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .cvbox{flex:1;min-height:420px;display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto}
+  .cvbox.pags{display:block;padding:14px}
+  .cvbox canvas{display:block;width:100%;height:auto;margin:0 auto 12px;background:#fff;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  .cvbox iframe{width:100%;height:100%;min-height:560px;border:0;border-radius:8px;background:#fff}
+  .cvbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.12);background:#fff}
+  .cvmsg{color:var(--mute);text-align:center;font-size:13.5px;max-width:320px}
+  @media (max-width:900px){ .fbody{display:block;overflow:auto} .fizq{overflow:visible;border-right:0;border-bottom:1px solid var(--line)} .fder{min-height:0} .cvbox{min-height:260px} .cvbox iframe{min-height:70vh} }
 </style>
 </head>
 <body>
@@ -209,6 +291,10 @@
     </form>
   </section>
 
+  <nav class="vistas" id="vistas" role="tablist" hidden>
+    <button type="button" role="tab" id="tabVac" data-v="vac" aria-selected="true">Vacantes</button>
+    <button type="button" role="tab" id="tabCrm" data-v="crm" aria-selected="false">Candidatos <span class="nb" id="nbCrm" hidden></span></button>
+  </nav>
   <section id="panel" hidden>
     <div class="head">
       <div><h1>Vacantes</h1><p>Lo que publiques aquí aparece en la página de candidatos en segundos.</p></div>
@@ -220,7 +306,7 @@
       <button class="st" type="button" data-f="pub"><b id="sPub">–</b><span>Publicadas</span></button>
       <button class="st" type="button" data-f="oc"><b id="sOc">–</b><span>Ocultas</span></button>
       <button class="st warn" type="button" data-f="sinreq"><b id="sSin">–</b><span>Sin requisitos</span></button>
-      <a class="st link" id="sPostL" href="#" target="_blank" rel="noopener"><b id="sPost">–</b><span>Postulaciones <svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></a>
+      <a class="st link" id="sPostL" href="#" target="_blank" rel="noopener"><b id="sPost">–</b><span>Postulaciones · ver tablero</span></a>
     </div>
 
     <div class="tools">
@@ -235,6 +321,19 @@
       <div id="lista"></div>
     </div>
     <div class="pie"><span id="cuenta"></span><a id="lCarp" href="#" target="_blank" rel="noopener">Carpeta de currículums</a></div>
+  </section>
+
+  <section id="crm" hidden>
+    <div class="head">
+      <div><h1>Candidatos</h1><p>Arrastra cada tarjeta a su etapa (en el celular, cámbiala desde la ficha). Toca una tarjeta para ver el CV y los datos.</p></div>
+    </div>
+    <div class="ktools">
+      <div class="search"><svg class="i" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" id="kBus" placeholder="Buscar por nombre, teléfono o ID" aria-label="Buscar candidato"></div>
+      <select id="kVac" aria-label="Vacante"><option value="">Todas las vacantes</option></select>
+      <select id="kResp" aria-label="Responsable"><option value="">Todos los responsables</option></select>
+      <button class="ab" id="kRec" type="button" title="Actualizar" aria-label="Actualizar tablero"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
+    </div>
+    <div class="kb" id="kb"><div class="kload">Cargando candidatos…</div></div>
   </section>
 </main>
 
@@ -267,6 +366,18 @@
   <div class="df"><p class="msg" id="mVac" hidden></p><span class="sp"></span><span class="kbd">Ctrl + Enter para guardar</span>
     <button class="btn sec" type="button" id="bCancelar">Cancelar</button>
     <button class="btn" type="button" id="bGuardar"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Guardar</span></button></div>
+</div>
+
+<div class="velo" id="velo2" hidden></div>
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fNom" hidden>
+  <div class="fh"><h2 id="fNom"></h2><button class="ab" type="button" id="fX" aria-label="Cerrar ficha"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="fbody">
+    <div class="fizq" id="fIzq"></div>
+    <div class="fder">
+      <div class="cvbar"><b>Currículum</b><a id="cvDes" href="#" download hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Descargar</a><a id="cvDrive" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Abrir en Drive</a></div>
+      <div class="cvbox" id="cvBox"></div>
+    </div>
+  </div>
 </div>
 
 <div class="dlg" id="dBorrar" hidden><div class="velo" style="position:absolute"></div><div class="box" role="alertdialog" aria-modal="true" aria-labelledby="tB">
@@ -337,7 +448,10 @@ $("fLogin").addEventListener("submit", function(e){
     try{ sessionStorage.setItem("intra_admin", CLAVE); }catch(x){}
     $("login").hidden = true; $("panel").hidden = false;
     [].forEach.call(document.querySelectorAll(".top"), function(el){ el.hidden = false; });
+    $("vistas").hidden = false;
     datos(r);
+    var vg = ""; try{ vg = sessionStorage.getItem("intra_vista") || ""; }catch(x){}
+    if(vg === "crm"){ abrirVista("crm"); }
   });
 });
 $("bSalir").addEventListener("click", function(){ try{ sessionStorage.removeItem("intra_admin"); }catch(x){} location.reload(); });
@@ -394,7 +508,7 @@ function fila(v){
   return '<div class="tr' + (v.publicada ? "" : " off") + '">' +
     '<div class="tt"><b data-a="editar" data-id="' + id + '" title="Editar">' + esc(v.title) + '</b><div class="m">' + meta + '</div></div>' +
     '<div class="zn">' + esc(v.zone) + (v.lugar ? '<small>' + esc(v.lugar) + '</small>' : "") + '</div>' +
-    '<div class="cn' + (n ? "" : " cero") + '" title="Postulaciones recibidas">' + ico(I.users) + n + '</div>' +
+    '<div class="cn' + (n ? " ir" : " cero") + '" title="' + (n ? "Ver candidatos de esta vacante" : "Sin postulaciones") + '"' + (n ? ' data-a="crm" data-id="' + id + '"' : "") + '>' + ico(I.users) + n + '</div>' +
     '<label class="sw" title="' + (v.publicada ? "Visible para candidatos" : "Oculta") + '"><input type="checkbox" data-a="pub" data-id="' + id + '"' + (v.publicada ? " checked" : "") + ' aria-label="Publicada: ' + esc(v.title) + '"><i></i>' + (v.publicada ? "Sí" : "No") + '</label>' +
     '<div class="acts"><button class="ab ed" type="button" data-a="editar" data-id="' + id + '" title="Editar" aria-label="Editar ' + esc(v.title) + '">' + ico(I.edit) + '<span class="tx">Editar</span></button>' +
     '<button class="ab" type="button" data-a="menu" data-id="' + id + '" title="Más opciones" aria-label="Más opciones" aria-haspopup="menu">' + ico(I.more) + '</button></div>' + menu +
@@ -414,6 +528,7 @@ $("lista").addEventListener("click", function(e){
   var b = e.target.closest("[data-a]"); if(!b || b.tagName === "INPUT"){ return; }
   var a = b.getAttribute("data-a"), v = buscarV(b.getAttribute("data-id"));
   if(!v){ return; }
+  if(a === "crm"){ abrirVista("crm", v.id); return; }
   if(a === "editar"){ abrir(v); }
   else if(a === "menu"){ menuId = menuId === v.id ? null : v.id; pintar(); }
   else if(a === "dup"){ menuId = null; pintar(); abrir(v, true); }
@@ -522,11 +637,282 @@ function guardar(){
 
 document.addEventListener("keydown", function(e){
   if(e.key !== "Escape"){ return; }
+  if(!$("ficha").hidden){ cerrarFicha(); return; }
   if(!$("dBorrar").hidden){ $("dBorrar").hidden = true; }
   else if(!$("drawer").hidden){ intentarCerrar(); }
   else if(menuId){ menuId = null; pintar(); }
 });
 window.addEventListener("beforeunload", function(e){ if(sucio && !$("drawer").hidden){ e.preventDefault(); e.returnValue = ""; } });
+
+/* =================== Tablero de candidatos (CRM) =================== */
+var CRM = null, crmT = 0, KB = [], F = null, CVS = {}, fSucio = false, vista = "vac";
+var ETAPAS = ["Nuevo", "En revisión", "Entrevista", "Contratado", "Descartado"];
+function eIdx(e){ var i = ETAPAS.indexOf(e); return i < 0 ? 0 : i; }
+function fechaCorta(ms){
+  if(!ms){ return ""; }
+  var d = new Date(ms), hoy = new Date(), dif = Math.floor((new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  if(dif <= 0){ return "Hoy " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  if(dif === 1){ return "Ayer"; }
+  if(dif < 7){ return "Hace " + dif + " días"; }
+  return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear();
+}
+function fechaLarga(ms){ if(!ms){ return "—"; } var d = new Date(ms); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+function candPor(id){ return CRM ? CRM.candidatos.filter(function(c){ return c.id === id; })[0] : null; }
+function vacPor(id){ return CRM && id ? CRM.vacantes.filter(function(v){ return v.id === id; })[0] : null; }
+function nombreVac(s){ var v = vacPor(s.idVac); return v ? v.title + (v.lugar ? " · " + v.lugar : (v.zone ? " · " + v.zone : "")) : s.puesto; }
+
+function abrirVista(v, vacId){
+  vista = v;
+  $("panel").hidden = v !== "vac"; $("crm").hidden = v !== "crm";
+  $("tabVac").setAttribute("aria-selected", v === "vac" ? "true" : "false"); $("tabCrm").setAttribute("aria-selected", v === "crm" ? "true" : "false");
+  try{ sessionStorage.setItem("intra_vista", v); }catch(x){}
+  if(v === "crm"){
+    if(vacId !== undefined){ $("kVac").setAttribute("data-quiere", vacId); }
+    if(!CRM || Date.now() - crmT > 60000){ cargarCrm(); } else { llenarFiltros(); pintarKb(); }
+  }
+}
+$("vistas").addEventListener("click", function(e){ var b = e.target.closest("[data-v]"); if(b){ abrirVista(b.getAttribute("data-v")); } });
+$("sPostL").addEventListener("click", function(e){ e.preventDefault(); $("kVac").setAttribute("data-quiere", ""); abrirVista("crm"); });
+
+function cargarCrm(aviso){
+  api({ accion: "admin_crm" }, function(r){
+    if(!r.ok){ $("kb").innerHTML = '<div class="kload">No se pudo cargar. <a href="#" id="kReint">Intentar de nuevo</a></div>'; toast(errTxt(r), true); return; }
+    CRM = r; crmT = Date.now(); if(r.etapas){ ETAPAS = r.etapas; }
+    CVS = {};
+    llenarFiltros(); pintarKb();
+    if(F && !$("ficha").hidden){ pintarFicha(); }
+    if(aviso){ toast("Tablero actualizado"); }
+  });
+}
+$("kRec").addEventListener("click", function(){ cargarCrm(true); });
+$("kb").addEventListener("click", function(e){ if(e.target.id === "kReint"){ e.preventDefault(); cargarCrm(); } });
+
+function llenarFiltros(){
+  var sv = $("kVac"), quiere = sv.getAttribute("data-quiere"), sel = quiere !== null ? quiere : sv.value;
+  sv.removeAttribute("data-quiere");
+  var cuenta = {}; CRM.seguimiento.forEach(function(s){ var k = s.idVac || ("p:" + s.puesto); cuenta[k] = (cuenta[k] || 0) + 1; });
+  var ops = CRM.vacantes.map(function(v){ return { k: v.id, t: v.title + (v.lugar ? " · " + v.lugar : " · " + v.zone) + (v.publicada ? "" : " (oculta)"), n: cuenta[v.id] || 0 }; });
+  Object.keys(cuenta).forEach(function(k){ if(k.indexOf("p:") === 0){ ops.push({ k: k, t: k.slice(2) + " (eliminada)", n: cuenta[k] }); } });
+  ops.sort(function(a, b){ return (b.n > 0) - (a.n > 0) || a.t.localeCompare(b.t, "es"); });
+  sv.innerHTML = '<option value="">Todas las vacantes (' + CRM.seguimiento.length + ')</option>' + ops.map(function(o){ return '<option value="' + esc(o.k) + '">' + esc(o.t) + " (" + o.n + ")</option>"; }).join("");
+  sv.value = ops.some(function(o){ return o.k === sel; }) ? sel : "";
+  var sr = $("kResp"), rs = sr.value, nombres = [];
+  CRM.seguimiento.forEach(function(s){ if(s.resp && nombres.indexOf(s.resp) < 0){ nombres.push(s.resp); } });
+  nombres.sort(function(a, b){ return a.localeCompare(b, "es"); });
+  sr.innerHTML = '<option value="">Todos los responsables</option><option value="__sin">Sin responsable</option>' + nombres.map(function(n){ return '<option>' + esc(n) + '</option>'; }).join("");
+  sr.value = (rs === "__sin" || nombres.indexOf(rs) > -1) ? rs : "";
+  var nuevos = CRM.seguimiento.filter(function(s){ return s.etapa === "Nuevo"; }).length;
+  $("nbCrm").textContent = nuevos; $("nbCrm").hidden = !nuevos; $("nbCrm").title = nuevos + " en Nuevo";
+}
+["kVac", "kResp"].forEach(function(id){ $(id).addEventListener("change", pintarKb); });
+$("kBus").addEventListener("input", pintarKb);
+
+function pintarKb(){
+  if(!CRM){ return; }
+  var fv = $("kVac").value, fr = $("kResp").value, q = norm($("kBus").value.trim()), qd = $("kBus").value.replace(/\D/g, "");
+  KB = CRM.seguimiento.map(function(s){ return { s: s, c: candPor(s.idCand) }; }).filter(function(x){
+    if(!x.c){ return false; }
+    if(fv && (fv.indexOf("p:") === 0 ? (x.s.idVac || x.s.puesto !== fv.slice(2)) : x.s.idVac !== fv)){ return false; }
+    if(fr === "__sin" ? x.s.resp : (fr && x.s.resp !== fr)){ return false; }
+    if(q){
+      var txt = norm(x.c.nombre + " " + x.c.apellido + " " + x.c.id + " " + x.c.vive + " " + x.s.puesto + " " + x.s.resp);
+      if(txt.indexOf(q) < 0 && !(qd.length >= 3 && x.c.tel.replace(/\D/g, "").indexOf(qd) > -1)){ return false; }
+    }
+    return true;
+  });
+  KB.sort(function(a, b){ return (b.s.postulo || 0) - (a.s.postulo || 0); });
+  if(!CRM.seguimiento.length){
+    $("kb").innerHTML = '<div class="kload">Todavía no hay candidatos. Cuando alguien aplique desde la página, aparecerá aquí en <b>Nuevo</b>.</div>'; return;
+  }
+  $("kb").innerHTML = ETAPAS.map(function(et, ei){
+    var items = [];
+    KB.forEach(function(x, i){ if(x.s.etapa === et){ items.push(tarjeta(x, i, !fv)); } });
+    return '<div class="kcol"><div class="kh"><i class="dot e' + ei + '"></i><b>' + esc(et) + '</b><span class="kn">' + items.length + '</span></div>' +
+      '<div class="kl" data-etapa="' + esc(et) + '">' + (items.join("") || '<p class="kvac">' + (q || fv || fr ? "Nadie con este filtro" : "Sin candidatos") + '</p>') + '</div></div>';
+  }).join("");
+}
+function tarjeta(x, i, conPuesto){
+  var c = x.c, s = x.s;
+  return '<article class="kc" draggable="true" tabindex="0" data-k="' + i + '" aria-label="' + esc(c.nombre + " " + c.apellido) + '">' +
+    '<div class="kt"><b>' + esc(c.nombre + " " + c.apellido) + '</b>' + (s.alerta ? '<span class="ka" title="Posible duplicado: revisa la ficha">!</span>' : "") + '</div>' +
+    (conPuesto ? '<div class="kp">' + esc(nombreVac(s)) + '</div>' : "") +
+    '<div class="km">' + ico(I.pin) + esc(c.vive || "—") + ' · ' + esc(fechaCorta(s.postulo)) + '</div>' +
+    '<div class="kf">' + (s.resp ? '<span class="kr">' + esc(s.resp) + '</span>' : "") + (s.veces > 1 ? '<span class="kx">Aplicó ' + s.veces + ' veces</span>' : "") + '<span>' + esc(c.id) + '</span></div>' +
+  '</article>';
+}
+
+/* Arrastrar y soltar entre etapas */
+var arrastrando = null;
+$("kb").addEventListener("dragstart", function(e){ var k = e.target.closest(".kc"); if(!k){ return; } arrastrando = Number(k.getAttribute("data-k")); k.classList.add("drag"); try{ e.dataTransfer.setData("text/plain", String(arrastrando)); e.dataTransfer.effectAllowed = "move"; }catch(x){} });
+$("kb").addEventListener("dragend", function(e){ var k = e.target.closest(".kc"); if(k){ k.classList.remove("drag"); } [].forEach.call(document.querySelectorAll(".kl.over"), function(l){ l.classList.remove("over"); }); });
+$("kb").addEventListener("dragover", function(e){ var l = e.target.closest(".kl"); if(l && arrastrando !== null){ e.preventDefault(); l.classList.add("over"); } });
+$("kb").addEventListener("dragleave", function(e){ var l = e.target.closest(".kl"); if(l && !l.contains(e.relatedTarget)){ l.classList.remove("over"); } });
+$("kb").addEventListener("drop", function(e){
+  var l = e.target.closest(".kl"); if(!l || arrastrando === null){ return; }
+  e.preventDefault(); l.classList.remove("over");
+  var x = KB[arrastrando]; arrastrando = null;
+  if(x){ moverEtapa(x.s, l.getAttribute("data-etapa")); }
+});
+$("kb").addEventListener("click", function(e){ var k = e.target.closest(".kc"); if(k){ abrirFicha(KB[Number(k.getAttribute("data-k"))]); } });
+$("kb").addEventListener("keydown", function(e){ var k = e.target.closest(".kc"); if(k && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); abrirFicha(KB[Number(k.getAttribute("data-k"))]); } });
+
+function moverEtapa(s, etapa, silencio){
+  if(!s || s.etapa === etapa){ return; }
+  var antes = s.etapa; s.etapa = etapa; llenarFiltros(); pintarKb(); if(F && !$("ficha").hidden){ pintarFicha(); }
+  api({ accion: "admin_etapa", idCand: s.idCand, idVac: s.idVac, puesto: s.puesto, etapa: etapa }, function(r){
+    if(!r.ok){ s.etapa = antes; llenarFiltros(); pintarKb(); if(F && !$("ficha").hidden){ pintarFicha(); } toast(errTxt(r), true); return; }
+    if(!silencio){ toast("Movido a " + etapa, false, "Deshacer", function(){ moverEtapa(s, antes, true); }); }
+  });
+}
+
+/* ---- Ficha ---- */
+function abrirFicha(x){
+  if(!x){ return; }
+  F = { idCand: x.c.id, idVac: x.s.idVac, puesto: x.s.puesto }; fSucio = false;
+  $("velo2").hidden = false; $("ficha").hidden = false; document.body.style.overflow = "hidden";
+  pintarFicha();
+  if(window.innerWidth >= 900){ cargarCv(); } else { cvBoton(); }
+  setTimeout(function(){ $("fX").focus(); }, 50);
+}
+function segActual(){ return CRM.seguimiento.filter(function(s){ return s.idCand === F.idCand && s.idVac === F.idVac && s.puesto === F.puesto; })[0]; }
+function pintarFicha(){
+  var c = candPor(F.idCand);
+  if(!c){ cerrarFicha(true); return; }
+  var segs = CRM.seguimiento.filter(function(s){ return s.idCand === c.id; });
+  var s = segActual() || segs[0];
+  if(s){ F.idVac = s.idVac; F.puesto = s.puesto; }
+  $("fNom").innerHTML = esc(c.nombre + " " + c.apellido) + '<small>' + esc(c.id) + '</small>';
+  var dig = c.tel.replace(/\D/g, ""), wa = dig.length === 10 ? "1" + dig : dig;
+  var msg = "Hola " + c.nombre.split(" ")[0] + ", te escribimos de intraRHecursos por tu postulación" + (s ? " a " + (vacPor(s.idVac) ? vacPor(s.idVac).title : s.puesto) : "") + ".";
+  var nombres = []; CRM.seguimiento.forEach(function(x){ if(x.resp && nombres.indexOf(x.resp) < 0){ nombres.push(x.resp); } });
+  var h = '<div class="fcont">' +
+    (dig ? '<a class="btn wa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="tel:+' + wa + '">Llamar</a>' : "") +
+    (c.correo ? '<a class="btn sec" href="mailto:' + esc(c.correo) + '">Correo</a>' : "") + '</div>' +
+    '<dl class="fd"><dt>Teléfono</dt><dd>' + esc(c.tel || "—") + '</dd><dt>Correo</dt><dd>' + esc(c.correo || "—") + '</dd><dt>Vive en</dt><dd>' + esc(c.vive || "—") + '</dd>' +
+    '<dt>Primera vez</dt><dd>' + esc(fechaLarga(c.primera)) + '</dd><dt>Última vez</dt><dd>' + esc(fechaLarga(c.ultima)) + '</dd></dl>';
+  h += '<div class="fsec"><h4>Postulaciones (' + segs.length + ')</h4><div class="fpos">' + segs.map(function(x, i){
+    var act = x === s;
+    return '<button type="button" data-pos="' + i + '" aria-current="' + (act ? "true" : "false") + '"><span class="fn">' + esc(nombreVac(x)) + '</span>' +
+      (x.veces > 1 ? '<span class="chip c1">' + x.veces + '×</span>' : "") + '<span class="chip c' + eIdx(x.etapa) + '">' + esc(x.etapa) + '</span></button>';
+  }).join("") + '</div></div>';
+  var alertas = [];
+  segs.forEach(function(x){ (x.alerta.match(/C-\d{5}/g) || []).forEach(function(id){ if(id !== c.id && alertas.indexOf(id) < 0 && candPor(id)){ alertas.push(id); } }); });
+  alertas.forEach(function(id){
+    var o = candPor(id);
+    h += '<div class="falert"><p><b>¿Es la misma persona?</b> Se parece a <b>' + esc(o.nombre + " " + o.apellido) + '</b> (' + esc(id) + ', tel. ' + esc(o.tel) + ').</p>' +
+      '<div class="btns"><button class="btn" type="button" data-unir="' + esc(id) + '">Sí, unir fichas</button><button class="btn sec" type="button" data-nodup="1">No, son distintas</button></div></div>';
+  });
+  if(s){
+    h += '<div class="fsec"><h4>Seguimiento · ' + esc(nombreVac(s)) + '</h4>' +
+      '<div class="fet" role="group" aria-label="Etapa">' + ETAPAS.map(function(et, ei){ return '<button type="button" class="' + (s.etapa === et ? "c" + ei : "") + '" data-et="' + esc(et) + '" aria-pressed="' + (s.etapa === et ? "true" : "false") + '">' + esc(et) + '</button>'; }).join("") + '</div>' +
+      '<div class="fld"><label class="l" for="fResp">Responsable</label><input type="text" id="fResp" list="lResp" maxlength="60" placeholder="¿Quién lo gestiona?" value="' + esc(s.resp) + '" autocomplete="off">' +
+      '<datalist id="lResp">' + nombres.map(function(n){ return '<option value="' + esc(n) + '">'; }).join("") + '</datalist></div>' +
+      '<div class="fld"><label class="l" for="fNotas">Notas</label><textarea id="fNotas" maxlength="3000" placeholder="Ej. Llamado el lunes, entrevista el jueves 10 a.m.">' + esc(s.notas) + '</textarea></div>' +
+      '<button class="btn" type="button" id="fGuardar" disabled>Guardar</button> <span class="hint" id="fEst">' + (s.act ? "Actualizado " + esc(fechaCorta(s.act)) : "") + '</span></div>';
+  }
+  $("fIzq").innerHTML = h; fSucio = false;
+  $("cvDrive").href = c.cv || "#"; $("cvDrive").hidden = !c.cv;
+}
+$("fIzq").addEventListener("click", function(e){
+  var p = e.target.closest("[data-pos]");
+  if(p){ guardarSiHayCambios(); var segs = CRM.seguimiento.filter(function(s){ return s.idCand === F.idCand; }), x = segs[Number(p.getAttribute("data-pos"))]; if(x){ F.idVac = x.idVac; F.puesto = x.puesto; pintarFicha(); } return; }
+  var et = e.target.closest("[data-et]"); if(et){ moverEtapa(segActual(), et.getAttribute("data-et")); return; }
+  var u = e.target.closest("[data-unir]");
+  if(u){
+    if(!u.getAttribute("data-ok")){ u.setAttribute("data-ok", "1"); u.textContent = "Confirmar: unir"; return; }
+    var otro = u.getAttribute("data-unir"), ids = [F.idCand, otro].sort(), a = ids[0], de = ids[1];
+    u.disabled = true; u.textContent = "Uniendo…";
+    api({ accion: "admin_unir", de: de, a: a }, function(r){
+      if(!r.ok){ toast(errTxt(r), true); pintarFicha(); return; }
+      CRM = r; crmT = Date.now(); CVS = {}; F.idCand = a; llenarFiltros(); pintarKb(); pintarFicha(); cargarCv(); toast("Fichas unidas en " + a);
+    });
+    return;
+  }
+  if(e.target.closest("[data-nodup]")){
+    api({ accion: "admin_noduplicado", idCand: F.idCand }, function(r){ if(!r.ok){ toast(errTxt(r), true); return; } CRM = r; llenarFiltros(); pintarKb(); pintarFicha(); toast("Listo, quedan como personas distintas"); });
+    return;
+  }
+  if(e.target.id === "fGuardar"){ guardarFicha(); }
+});
+$("fIzq").addEventListener("input", function(e){ if(e.target.id === "fResp" || e.target.id === "fNotas"){ fSucio = true; $("fGuardar").disabled = false; $("fEst").textContent = "Cambios sin guardar"; } });
+$("fIzq").addEventListener("keydown", function(e){ if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); guardarFicha(); } });
+function guardarFicha(cb){
+  var s = segActual(); if(!s || !fSucio){ if(cb){ cb(); } return; }
+  var resp = $("fResp").value.trim(), notas = $("fNotas").value;
+  var b = $("fGuardar"); b.disabled = true; b.textContent = "Guardando…";
+  api({ accion: "admin_ficha", idCand: s.idCand, idVac: s.idVac, puesto: s.puesto, resp: resp, notas: notas }, function(r){
+    if(!r.ok){ b.disabled = false; b.textContent = "Guardar"; toast(errTxt(r), true); return; }
+    s.resp = resp; s.notas = notas; s.act = Date.now(); fSucio = false;
+    if($("fGuardar")){ $("fGuardar").textContent = "Guardar"; $("fEst").textContent = "Guardado"; }
+    llenarFiltros(); pintarKb(); toast("Guardado");
+    if(cb){ cb(); }
+  });
+}
+function guardarSiHayCambios(){ if(fSucio){ guardarFicha(); } }
+function cerrarFicha(sinGuardar){
+  if(!sinGuardar && fSucio){ guardarFicha(function(){ cerrarFicha(true); }); return; }
+  $("ficha").hidden = true; $("velo2").hidden = true; document.body.style.overflow = ""; F = null;
+}
+$("fX").addEventListener("click", function(){ cerrarFicha(); });
+$("velo2").addEventListener("click", function(){ cerrarFicha(); });
+
+/* ---- Currículum dentro de la ficha ---- */
+/* Los PDF se dibujan página por página (pdf.js): se ven igual en computadora y en cualquier celular */
+var PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/", pdfCarga = null;
+function conPdfJs(ok, fallo){
+  if(window.pdfjsLib){ ok(); return; }
+  if(!pdfCarga){
+    pdfCarga = [];
+    var sc = document.createElement("script"); sc.src = PDFJS + "pdf.min.js";
+    sc.onload = function(){ try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; }catch(e){} var l = pdfCarga; pdfCarga = null; l.forEach(function(f){ f[0](); }); };
+    sc.onerror = function(){ var l = pdfCarga; pdfCarga = null; l.forEach(function(f){ f[1](); }); };
+    document.head.appendChild(sc);
+  }
+  pdfCarga.push([ok, fallo]);
+}
+function verPdf(cv){
+  var caja = $("cvBox"), quien = F && F.idCand;
+  caja.innerHTML = '<p class="cvmsg">Abriendo currículum…</p>';
+  conPdfJs(function(){
+    window.pdfjsLib.getDocument({ data: cv.arr.slice(0) }).promise.then(function(pdf){
+      if(!F || F.idCand !== quien){ return; }
+      caja.className = "cvbox pags"; caja.innerHTML = "";
+      var ancho = Math.max(280, caja.clientWidth - 28), total = Math.min(pdf.numPages, 15), cadena = Promise.resolve();
+      for(var n = 1; n <= total; n++){ (function(n){ cadena = cadena.then(function(){
+        return pdf.getPage(n).then(function(pg){
+          var v1 = pg.getViewport({ scale: 1 }), escala = ancho / v1.width * (window.devicePixelRatio || 1), vp = pg.getViewport({ scale: escala });
+          var cnv = document.createElement("canvas"); cnv.width = vp.width; cnv.height = vp.height; caja.appendChild(cnv);
+          return pg.render({ canvasContext: cnv.getContext("2d"), viewport: vp }).promise;
+        });
+      }); })(n); }
+      cadena.then(function(){ if(pdf.numPages > total){ caja.insertAdjacentHTML("beforeend", '<p class="cvmsg">Se muestran ' + total + ' de ' + pdf.numPages + ' páginas. Descárgalo para verlo completo.</p>'); } });
+    }).catch(function(){ caja.innerHTML = '<iframe src="' + cv.url + '" title="Currículum"></iframe>'; });
+  }, function(){ caja.innerHTML = '<iframe src="' + cv.url + '" title="Currículum"></iframe>'; });
+}
+function cvBoton(){ $("cvDes").hidden = true; $("cvBox").innerHTML = '<button class="btn sec" type="button" id="cvVer">Ver currículum</button>'; }
+$("cvBox").addEventListener("click", function(e){ if(e.target.id === "cvVer"){ cargarCv(); } });
+function cargarCv(){
+  var c = candPor(F.idCand); if(!c){ return; }
+  if(!c.cv){ $("cvBox").innerHTML = '<p class="cvmsg">Este candidato no tiene currículum guardado.</p>'; $("cvDes").hidden = true; return; }
+  if(CVS[c.id]){ mostrarCv(CVS[c.id]); return; }
+  $("cvBox").innerHTML = '<p class="cvmsg">Cargando currículum…</p>'; $("cvDes").hidden = true;
+  var pedido = c.id;
+  api({ accion: "admin_cv", idCand: c.id }, function(r){
+    if(!F || F.idCand !== pedido){ return; }
+    if(!r.ok){ $("cvBox").innerHTML = '<p class="cvmsg">No se pudo mostrar aquí. Usa <b>Abrir en Drive</b>.</p>'; return; }
+    var bin = atob(r.b64), arr = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++){ arr[i] = bin.charCodeAt(i); }
+    var cv = { url: URL.createObjectURL(new Blob([arr], { type: r.mime })), mime: r.mime, nombre: r.nombre, arr: arr };
+    CVS[pedido] = cv; mostrarCv(cv);
+  });
+}
+function mostrarCv(cv){
+  $("cvDes").href = cv.url; $("cvDes").setAttribute("download", cv.nombre); $("cvDes").hidden = false;
+  $("cvBox").className = "cvbox";
+  if(/pdf/.test(cv.mime)){ verPdf(cv); }
+  else if(/^image\//.test(cv.mime) && !/hei[cf]/.test(cv.mime)){ $("cvBox").innerHTML = '<img src="' + cv.url + '" alt="Currículum">'; }
+  else { $("cvBox").innerHTML = '<p class="cvmsg">Este formato (' + esc(cv.nombre.split(".").pop().toUpperCase()) + ') no se puede ver dentro del portal.<br><br>Toca <b>Descargar</b> o <b>Abrir en Drive</b>.</p>'; }
+}
 
 /* Filas de muestra mientras llega la lista */
 $("lista").innerHTML = [1, 2, 3, 4, 5].map(function(){ return '<div class="tr"><div class="tt"><div class="sk" style="width:60%"></div><div class="sk" style="width:35%;margin-top:8px;height:10px"></div></div><div class="sk"></div><div class="sk" style="width:40px"></div><div class="sk" style="width:40px"></div><div></div></div>'; }).join("");
