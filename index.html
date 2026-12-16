@@ -167,6 +167,9 @@
 
   /* Formulario */
   .fsub{margin:0 0 12px;color:var(--mute);font-size:14px}
+  .fprev{margin:0 0 12px;padding:9px 12px;background:#FFF8E1;border:1px solid #F0DC9A;border-radius:10px;font-size:13px;color:#5B4A0E}
+  .fprev[hidden]{display:none}
+  .fprev button{display:inline;border:0;background:none;padding:0;color:var(--p);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
   .frm label{display:block;font-size:13.5px;font-weight:600;color:var(--p-dark);margin:0 0 4px}
   .frm label small{font-weight:500;color:var(--mute)}
   .frm .row2{display:flex;gap:10px}.frm .row2>div{flex:1;min-width:0}
@@ -299,6 +302,7 @@
     <div id="fbody">
       <h3 id="fTitle">Envía tu currículum</h3>
       <p class="fsub" id="fSub"></p>
+      <p class="fprev" id="fPrev" hidden>Usamos los datos que escribiste antes. <button type="button" id="fPrevBtn">¿Es otra persona? Empezar en blanco</button></p>
       <form class="frm" id="frm" novalidate>
         <div class="row2">
           <div class="fld" data-f="nombre"><label for="fNom">Nombre</label><input type="text" id="fNom" autocomplete="given-name" autocapitalize="words"><div class="err">Escribe tu nombre</div></div>
@@ -306,7 +310,7 @@
         </div>
         <div class="fld" data-f="telefono"><label for="fTel">Teléfono o WhatsApp</label><input type="tel" id="fTel" inputmode="tel" autocomplete="tel" placeholder="Ej. 809 555 1234"><div class="err">Escribe un teléfono válido</div></div>
         <div class="fld" data-f="correo"><label for="fMail">Correo <small>(opcional)</small></label><input type="email" id="fMail" inputmode="email" autocomplete="email" autocapitalize="off"><div class="err">Revisa el correo</div></div>
-        <div class="fld" data-f="vive"><label for="fViv">¿Dónde vives?</label><input type="text" id="fViv" autocomplete="off" placeholder="Escribe o elige tu zona" role="combobox" aria-expanded="false" aria-controls="zl"><ul class="zl" id="zl" role="listbox" hidden></ul><div class="err">Elige dónde vives</div></div>
+        <div class="fld" data-f="vive"><label for="fViv">¿Dónde vives?</label><input type="text" id="fViv" autocomplete="off" placeholder="Escribe o elige tu zona" role="combobox" aria-expanded="false" aria-controls="zl"><ul class="zl" id="zl" role="listbox" hidden></ul><div class="err" id="vivErr">Elige dónde vives</div></div>
         <div class="fld" data-f="cv"><label>Tu currículum</label>
           <div class="fopts" id="fOpts">
             <label class="fopt" for="fGal"><span id="icGal"></span>Galería</label>
@@ -547,14 +551,20 @@ var ZONAS = "Punta Cana|Bávaro|Verón|Friusa|El Cortecito|Cabeza de Toro|Cap Ca
 var fsheet = document.getElementById("fsheet"), fv = null, fBtnOrigen = null, fFile = null;
 var fIds = { nombre: "fNom", apellido: "fApe", telefono: "fTel", correo: "fMail", vive: "fViv" };
 function fEl(id){ return document.getElementById(id); }
-function fGuardado(){ try{ return JSON.parse(localStorage.getItem("intra_cand") || "{}"); }catch(e){ return {}; } }
+/* Los datos se recuerdan solo durante esta visita (para aplicar a varias vacantes sin volver a escribir).
+   Así, si varias personas usan el mismo celular, no se mezclan sus datos. */
+try{ localStorage.removeItem("intra_cand"); }catch(e){}
+function fGuardado(){ try{ return JSON.parse(sessionStorage.getItem("intra_cand") || "{}"); }catch(e){ return {}; } }
+function fVaciar(){ for(var k in fIds){ fEl(fIds[k]).value = ""; } try{ sessionStorage.removeItem("intra_cand"); }catch(e){} fEl("fPrev").hidden = true; fEl("fNom").focus(); }
 function openForm(v, btn){
   fv = v; fBtnOrigen = btn; fFile = null;
-  fEl("fSub").textContent = v.title + " · " + v.zone;
+  fEl("fSub").textContent = v.title + " · " + v.zone + (v.lugar ? " (" + v.lugar + ")" : "");
   fEl("fbody").hidden = false; fEl("fDone").hidden = true;
   fEl("fMsg").hidden = true; fEl("fSend").disabled = false; fEl("fSend").textContent = "Enviar";
   var g = fGuardado();
-  for(var k in fIds){ fEl(fIds[k]).value = g[k] || ""; }
+  var hay = false;
+  for(var k in fIds){ fEl(fIds[k]).value = g[k] || ""; if(g[k]){ hay = true; } }
+  fEl("fPrev").hidden = !hay;
   fLimpiarArchivo();
   [].forEach.call(document.querySelectorAll("#frm .fld"), function(x){ x.classList.remove("bad"); });
   fsheet.hidden = false; document.body.style.overflow = "hidden";
@@ -571,6 +581,15 @@ function zPintar(){
   zl.hidden = false; zIn.setAttribute("aria-expanded", "true");
 }
 function zCerrar(){ zl.hidden = true; zIn.setAttribute("aria-expanded", "false"); }
+/* Devuelve la zona tal como está en la lista. Si lo escrito coincide con una sola zona, se usa esa.
+   "" = escribió algo que coincide con varias (debe elegir); texto libre = no está en la lista. */
+function zResolver(t){
+  var q = norm(String(t).replace(/^\s+|\s+$/g, "")), m = [];
+  if(!q){ return ""; }
+  for(var i = 0; i < ZONAS.length; i++){ var n = norm(ZONAS[i]); if(n === q){ return ZONAS[i]; } if(n.indexOf(q) > -1){ m.push(ZONAS[i]); } }
+  if(m.length === 1){ return m[0]; }
+  return m.length ? "" : t;
+}
 zIn.addEventListener("focus", zPintar);
 zIn.addEventListener("input", zPintar);
 zIn.addEventListener("keydown", function(e){
@@ -585,7 +604,7 @@ zIn.addEventListener("keydown", function(e){
 });
 zl.addEventListener("mousedown", function(e){ e.preventDefault(); });
 zl.addEventListener("click", function(e){ var li = e.target.closest ? e.target.closest("li") : e.target; if(li && li.className !== "none"){ zIn.value = li.textContent; zCerrar(); zIn.parentNode.classList.remove("bad"); } });
-zIn.addEventListener("blur", function(){ setTimeout(zCerrar, 120); });
+zIn.addEventListener("blur", function(){ setTimeout(function(){ zCerrar(); var r = zResolver(zIn.value); if(r){ zIn.value = r; } }, 150); });
 
 /* archivo */
 function fLimpiarArchivo(){
@@ -607,6 +626,7 @@ function fElegido(){
 }
 ["fGal","fCam","fDoc"].forEach(function(id){ fEl(id).addEventListener("change", fElegido); });
 fEl("fChg").addEventListener("click", fLimpiarArchivo);
+fEl("fPrevBtn").addEventListener("click", fVaciar);
 
 function leerArchivo(f, cb){
   var esFoto = /^image\/(jpeg|png|webp)$/.test(f.type);
@@ -633,15 +653,16 @@ fEl("frm").addEventListener("submit", function(e){
   var d = {}, malo = null;
   for(var k in fIds){ var t = fEl(fIds[k]).value; try{ t = t.normalize("NFC"); }catch(x){} d[k] = t.replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""); }
   /* Si escribió la zona sin tilde o en minúscula ("higuey"), se guarda tal como está en la lista ("Higüey") para que el filtro del Excel funcione */
-  for(var zi = 0; zi < ZONAS.length; zi++){ if(norm(ZONAS[zi]) === norm(d.vive)){ d.vive = ZONAS[zi]; break; } }
+  var zr = zResolver(d.vive); var zAmbigua = !!d.vive && !zr; if(zr){ d.vive = zr; fEl("fViv").value = zr; }
   function marca(k, bad){ var box = document.querySelector('#frm .fld[data-f="' + k + '"]'); box.classList[bad ? "add" : "remove"]("bad"); if(bad && !malo){ malo = box; } }
   marca("nombre", !d.nombre); marca("apellido", !d.apellido);
   marca("telefono", d.telefono.replace(/\D/g, "").length < 7);
   marca("correo", d.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo));
-  marca("vive", !d.vive);
+  fEl("vivErr").textContent = zAmbigua ? "Toca tu zona en la lista" : "Elige dónde vives";
+  marca("vive", !d.vive || zAmbigua);
   if(!fFile){ fEl("cvErr").textContent = "Adjunta tu currículum"; } marca("cv", !fFile);
   if(malo){ var i = malo.querySelector("input"); if(i && i.type !== "file"){ i.focus(); } else { malo.scrollIntoView({ block: "center" }); } return; }
-  try{ localStorage.setItem("intra_cand", JSON.stringify(d)); }catch(x){}
+  try{ sessionStorage.setItem("intra_cand", JSON.stringify(d)); }catch(x){}
   var btn = fEl("fSend"); btn.disabled = true; btn.textContent = "Enviando… no cierres esta ventana"; fEl("fMsg").hidden = true;
   leerArchivo(fFile, function(a){
     if(!a){ return fError("No pudimos leer el archivo. Prueba con otro."); }
