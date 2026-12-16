@@ -645,7 +645,7 @@ document.addEventListener("keydown", function(e){
 window.addEventListener("beforeunload", function(e){ if(sucio && !$("drawer").hidden){ e.preventDefault(); e.returnValue = ""; } });
 
 /* =================== Tablero de candidatos (CRM) =================== */
-var CRM = null, crmT = 0, KB = [], F = null, CVS = {}, fSucio = false, vista = "vac";
+var CRM = null, crmT = 0, KB = [], F = null, CVS = {}, fSucio = false, vistaAct = "vac";
 var ETAPAS = ["Nuevo", "En revisión", "Entrevista", "Contratado", "Descartado"];
 function eIdx(e){ var i = ETAPAS.indexOf(e); return i < 0 ? 0 : i; }
 function fechaCorta(ms){
@@ -662,7 +662,7 @@ function vacPor(id){ return CRM && id ? CRM.vacantes.filter(function(v){ return 
 function nombreVac(s){ var v = vacPor(s.idVac); return v ? v.title + (v.lugar ? " · " + v.lugar : (v.zone ? " · " + v.zone : "")) : s.puesto; }
 
 function abrirVista(v, vacId){
-  vista = v;
+  vistaAct = v;
   $("panel").hidden = v !== "vac"; $("crm").hidden = v !== "crm";
   $("tabVac").setAttribute("aria-selected", v === "vac" ? "true" : "false"); $("tabCrm").setAttribute("aria-selected", v === "crm" ? "true" : "false");
   try{ sessionStorage.setItem("intra_vista", v); }catch(x){}
