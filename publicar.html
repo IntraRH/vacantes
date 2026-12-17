@@ -377,7 +377,6 @@
       <div class="search"><svg class="i" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" id="kBus" placeholder="Buscar por nombre, teléfono o ID" aria-label="Buscar candidato"></div>
       <select id="kVac" aria-label="Vacante"><option value="">Todas las vacantes</option></select>
       <select id="kGes" aria-label="Gestor" hidden><option value="">Todos los gestores</option></select>
-      <select id="kResp" aria-label="Responsable"><option value="">Todos los responsables</option></select>
       <button class="ab" id="kRec" type="button" title="Actualizar" aria-label="Actualizar tablero"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
     </div>
     <div class="kb" id="kb"><div class="kload">Cargando candidatos…</div></div>
@@ -825,28 +824,22 @@ function llenarFiltros(){
     sg.innerHTML = '<option value="">Todos los gestores</option><option value="__sin">Sin gestor</option>' + gs.map(function(g){ return '<option>' + esc(g) + '</option>'; }).join("");
     sg.value = (gsel === "__sin" || gs.indexOf(gsel) > -1) ? gsel : "";
   }
-  var sr = $("kResp"), rs = sr.value, nombres = [];
-  mios.forEach(function(s){ if(s.resp && nombres.indexOf(s.resp) < 0){ nombres.push(s.resp); } });
-  nombres.sort(function(a, b){ return a.localeCompare(b, "es"); });
-  sr.innerHTML = '<option value="">Todos los responsables</option><option value="__sin">Sin responsable</option>' + nombres.map(function(n){ return '<option>' + esc(n) + '</option>'; }).join("");
-  sr.value = (rs === "__sin" || nombres.indexOf(rs) > -1) ? rs : "";
   var nuevos = mios.filter(function(s){ return s.etapa === "Nuevo"; }).length;
   $("nbCrm").textContent = nuevos; $("nbCrm").hidden = !nuevos; $("nbCrm").title = nuevos + " en Nuevo";
 }
-["kVac", "kResp", "kGes"].forEach(function(id){ $(id).addEventListener("change", pintarKb); });
+["kVac", "kGes"].forEach(function(id){ $(id).addEventListener("change", pintarKb); });
 $("kBus").addEventListener("input", pintarKb);
 
 function pintarKb(){
   if(!CRM){ return; }
-  var fv = $("kVac").value, fr = $("kResp").value, fg = ME.admin ? $("kGes").value : "", q = norm($("kBus").value.trim()), qd = $("kBus").value.replace(/\D/g, "");
+  var fv = $("kVac").value, fg = ME.admin ? $("kGes").value : "", q = norm($("kBus").value.trim()), qd = $("kBus").value.replace(/\D/g, "");
   var mios = misSeg();
   KB = mios.map(function(s){ return { s: s, c: candPor(s.idCand) }; }).filter(function(x){
     if(!x.c){ return false; }
     if(fv && (fv.indexOf("p:") === 0 ? (x.s.idVac || x.s.puesto !== fv.slice(2)) : x.s.idVac !== fv)){ return false; }
-    if(fr === "__sin" ? x.s.resp : (fr && x.s.resp !== fr)){ return false; }
     if(fg === "__sin" ? x.s.gestor : (fg && x.s.gestor !== fg)){ return false; }
     if(q){
-      var txt = norm(x.c.nombre + " " + x.c.apellido + " " + x.c.id + " " + x.c.vive + " " + x.s.puesto + " " + x.s.resp + " " + x.s.gestor);
+      var txt = norm(x.c.nombre + " " + x.c.apellido + " " + x.c.id + " " + x.c.vive + " " + x.s.puesto + " " + x.s.gestor);
       if(txt.indexOf(q) < 0 && !(qd.length >= 3 && x.c.tel.replace(/\D/g, "").indexOf(qd) > -1)){ return false; }
     }
     return true;
@@ -859,7 +852,7 @@ function pintarKb(){
     var items = [];
     KB.forEach(function(x, i){ if(x.s.etapa === et){ items.push(tarjeta(x, i, !fv)); } });
     return '<div class="kcol"><div class="kh"><i class="dot e' + ei + '"></i><b>' + esc(et) + '</b><span class="kn">' + items.length + '</span></div>' +
-      '<div class="kl" data-etapa="' + esc(et) + '">' + (items.join("") || '<p class="kvac">' + (q || fv || fr || fg ? "Nadie con este filtro" : "Sin candidatos") + '</p>') + '</div></div>';
+      '<div class="kl" data-etapa="' + esc(et) + '">' + (items.join("") || '<p class="kvac">' + (q || fv || fg ? "Nadie con este filtro" : "Sin candidatos") + '</p>') + '</div></div>';
   }).join("");
 }
 function tarjeta(x, i, conPuesto){
@@ -870,7 +863,7 @@ function tarjeta(x, i, conPuesto){
     '<div class="km">' + ico(I.pin) + esc(c.vive || "—") + ' · ' + esc(fechaCorta(s.postulo)) + '</div>' +
     '<div class="kf">' + (otros.length ? '<span class="ko" title="' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "sin gestor") + ", " + o.etapa + ")"; }).join("; ")) + '">En otro proceso' + (otros.length > 1 ? " (" + otros.length + ")" : "") + '</span>' : "") +
       (ME.admin && s.gestor ? '<span class="kr">' + esc(s.gestor) + '</span>' : "") +
-      (s.resp && s.resp !== s.gestor ? '<span class="kr">' + esc(s.resp) + '</span>' : "") + (s.veces > 1 ? '<span class="kx">Aplicó ' + s.veces + ' veces</span>' : "") + '<span>' + esc(c.id) + '</span></div>' +
+      (s.veces > 1 ? '<span class="kx">Aplicó ' + s.veces + ' veces</span>' : "") + '<span>' + esc(c.id) + '</span></div>' +
   '</article>';
 }
 
@@ -922,7 +915,6 @@ function pintarFicha(){
   $("fNom").innerHTML = esc(c.nombre + " " + c.apellido) + '<small>' + esc(c.id) + '</small>';
   var dig = c.tel.replace(/\D/g, ""), wa = dig.length === 10 ? "1" + dig : dig;
   var msg = "Hola " + c.nombre.split(" ")[0] + ", te escribimos de intraRHecursos por tu postulación" + (s ? " a " + (vacPor(s.idVac) ? vacPor(s.idVac).title : s.puesto) : "") + ".";
-  var nombres = (CRM.gestores || GES).slice(); CRM.seguimiento.forEach(function(x){ if(x.resp && nombres.indexOf(x.resp) < 0){ nombres.push(x.resp); } });
   var h = '<div class="fcont">' +
     (dig ? '<a class="btn wa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="tel:+' + wa + '">Llamar</a>' : "") +
     (c.correo ? '<a class="btn sec" href="mailto:' + esc(c.correo) + '">Correo</a>' : "") + '</div>' +
@@ -950,23 +942,20 @@ function pintarFicha(){
   if(s && s.mio){
     h += '<div class="fsec"><h4>Seguimiento · ' + esc(nombreVac(s)) + '</h4>' +
       '<div class="fet" role="group" aria-label="Etapa">' + ETAPAS.map(function(et, ei){ return '<button type="button" class="' + (s.etapa === et ? "c" + ei : "") + '" data-et="' + esc(et) + '" aria-pressed="' + (s.etapa === et ? "true" : "false") + '">' + esc(et) + '</button>'; }).join("") + '</div>' +
-      '<div class="fld"><label class="l" for="fResp">Responsable</label><input type="text" id="fResp" list="lResp" maxlength="60" placeholder="¿Quién lo gestiona?" value="' + esc(s.resp) + '" autocomplete="off">' +
-      '<datalist id="lResp">' + nombres.map(function(n){ return '<option value="' + esc(n) + '">'; }).join("") + '</datalist></div>' +
       '<div class="fld"><label class="l" for="fNotas">Agregar nota</label><textarea id="fNotas" maxlength="3000" placeholder="Ej. Llamado el lunes, entrevista el jueves 10 a.m."></textarea>' +
       '<div class="hint">Las notas no se borran: quedan en el historial con tu nombre y la fecha.</div></div>' +
-      '<button class="btn" type="button" id="fGuardar" disabled>Guardar</button> <span class="hint" id="fEst">' + (s.act ? "Actualizado " + esc(fechaCorta(s.act)) : "") + '</span></div>';
+      '<button class="btn" type="button" id="fGuardar" disabled>Guardar nota</button> <span class="hint" id="fEst">' + (s.act ? "Actualizado " + esc(fechaCorta(s.act)) : "") + '</span></div>';
   } else if(s){
     h += '<div class="fsec"><h4>Seguimiento · ' + esc(nombreVac(s)) + '</h4><div class="fro">Este proceso lo maneja <b>' + esc(s.gestor || "administración") + '</b> (etapa: <b>' + esc(s.etapa) + '</b>). Puedes ver su historial, pero solo esa persona puede cambiarlo.</div></div>';
   }
   /* Historial completo de la persona: todos los procesos y todos los gestores */
   var hs = (CRM.historial || []).filter(function(x){ return x.idCand === c.id; }).sort(function(a, b){ return (b.f || 0) - (a.f || 0); });
-  var antiguas = segs.filter(function(x){ return x.notas && !hs.some(function(y){ return y.ev === "Nota" && y.idVac === x.idVac; }); });
-  if(hs.length || antiguas.length){
+  if(hs.length){
     var ver = histTodo ? hs : hs.slice(0, 8);
     h += '<div class="fsec"><h4>Historial (' + hs.length + ')</h4><ul class="hist">' + ver.map(function(x){
-      return '<li class="' + (x.ev === "Nota" ? "nota" : "") + '"><span class="he">' + esc(x.ev) + '</span> · ' + esc(x.quien) + ' · ' + esc(fechaLarga(x.f)) +
+      return '<li class="' + (x.ev.indexOf("Nota") === 0 ? "nota" : "") + '"><span class="he">' + esc(x.ev) + '</span> · ' + esc(x.quien) + ' · ' + esc(fechaLarga(x.f)) +
         (x.puesto ? '<br>' + esc(x.puesto) : "") + (x.det ? '<span class="hd">' + esc(x.det) + '</span>' : "") + '</li>';
-    }).join("") + antiguas.map(function(x){ return '<li class="nota"><span class="he">Notas anteriores</span> · ' + esc(nombreVac(x)) + '<span class="hd">' + esc(x.notas) + '</span></li>'; }).join("") + '</ul>' +
+    }).join("") + '</ul>' +
       (hs.length > ver.length ? '<button type="button" class="hmas" data-histtodo="1">Ver todo (' + hs.length + ')</button>' : "") + '</div>';
   }
   $("fIzq").innerHTML = h; fSucio = false;
@@ -999,18 +988,19 @@ $("fIzq").addEventListener("click", function(e){
   }
   if(e.target.id === "fGuardar"){ guardarFicha(); }
 });
-$("fIzq").addEventListener("input", function(e){ if(e.target.id === "fResp" || e.target.id === "fNotas"){ fSucio = true; $("fGuardar").disabled = false; $("fEst").textContent = "Cambios sin guardar"; } });
+$("fIzq").addEventListener("input", function(e){ if(e.target.id === "fNotas"){ fSucio = true; $("fGuardar").disabled = false; $("fEst").textContent = "Cambios sin guardar"; } });
 $("fIzq").addEventListener("keydown", function(e){ if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); guardarFicha(); } });
 function guardarFicha(cb){
-  var s = segActual(); if(!s || !fSucio || !$("fResp")){ if(cb){ cb(); } return; }
-  var resp = $("fResp").value.trim(), nota = $("fNotas").value.trim();
+  var s = segActual(); if(!s || !fSucio || !$("fNotas")){ if(cb){ cb(); } return; }
+  var nota = $("fNotas").value.trim();
+  if(!nota){ fSucio = false; if(cb){ cb(); } return; }
   var b = $("fGuardar"); b.disabled = true; b.textContent = "Guardando…";
-  api({ accion: "admin_ficha", idCand: s.idCand, idVac: s.idVac, puesto: s.puesto, resp: resp, nota: nota }, function(r){
-    if(!r.ok){ if($("fGuardar")){ $("fGuardar").disabled = false; $("fGuardar").textContent = "Guardar"; } toast(errTxt(r), true); return; }
+  api({ accion: "admin_ficha", idCand: s.idCand, idVac: s.idVac, puesto: s.puesto, nota: nota }, function(r){
+    if(!r.ok){ if($("fGuardar")){ $("fGuardar").disabled = false; $("fGuardar").textContent = "Guardar nota"; } toast(errTxt(r), true); return; }
     fSucio = false;
     if(r.candidatos){ CRM = r; crmT = Date.now(); }
     llenarFiltros(); pintarKb(); if(F && !$("ficha").hidden){ pintarFicha(); if($("fEst")){ $("fEst").textContent = "Guardado"; } }
-    toast(nota ? "Nota guardada en el historial" : "Guardado");
+    toast("Nota guardada en el historial");
     if(cb){ cb(); }
   });
 }
