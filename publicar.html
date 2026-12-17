@@ -958,11 +958,28 @@ function pintarFicha(){
     }).join("") + '</ul>' +
       (hs.length > ver.length ? '<button type="button" class="hmas" data-histtodo="1">Ver todo (' + hs.length + ')</button>' : "") + '</div>';
   }
+  if(ME.admin){
+    h += '<div class="fsec"><button type="button" class="hmas" style="color:var(--red)" data-elim="1">Eliminar candidato…</button>' +
+      '<div class="hint">Úsalo para pruebas o duplicados. Borra su fila, sus tarjetas y su CV (queda 30 días en la papelera de Drive) y deja constancia en el historial. No borres filas a mano en la hoja.</div></div>';
+  }
   $("fIzq").innerHTML = h; fSucio = false;
   $("cvDrive").href = c.cv || "#"; $("cvDrive").hidden = !c.cv;
 }
 $("fIzq").addEventListener("click", function(e){
   if(e.target.closest("[data-histtodo]")){ histTodo = true; pintarFicha(); return; }
+  var el = e.target.closest("[data-elim]");
+  if(el){
+    var cc = candPor(F.idCand);
+    if(!el.getAttribute("data-ok")){ el.setAttribute("data-ok", "1"); el.textContent = "Confirmar: eliminar a " + cc.nombre + " " + cc.apellido + " de todo"; return; }
+    el.disabled = true; el.textContent = "Eliminando…";
+    var quien = cc.nombre + " " + cc.apellido;
+    api({ accion: "admin_eliminar", idCand: F.idCand }, function(r){
+      if(!r.ok){ toast(errTxt(r), true); pintarFicha(); return; }
+      CRM = r; crmT = Date.now(); CVS = {}; cerrarFicha(true); llenarFiltros(); pintarKb(); recargar();
+      toast(quien + " fue eliminado (queda constancia en el historial)");
+    });
+    return;
+  }
   var p = e.target.closest("[data-pos]");
   if(p){
     guardarSiHayCambios();
