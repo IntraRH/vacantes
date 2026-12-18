@@ -103,16 +103,16 @@
   .empty .alt{display:block;margin:18px auto 0;font-size:14px;max-width:340px}
   .empty .alt button{display:inline;margin:0;border:0;background:none;padding:0;min-height:0;color:var(--p);font-weight:700;text-decoration:underline;font-size:inherit}
   /* Banco de talento */
-  .banco{margin:22px 0 0;background:linear-gradient(135deg,#F1ECF9 0%,#E8F1F8 100%);border:1px solid #DCD0EE;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .banco{margin:18px 0 0;background:linear-gradient(135deg,#F1ECF9 0%,#E8F1F8 100%);border:1px solid #DCD0EE;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
   .banco[hidden]{display:none}
-  .bico{width:48px;height:48px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(80,48,134,.12)}
-  .bico svg{width:24px;height:24px;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .banco h2{margin:0 0 4px;font-size:19px;color:var(--p-dark)}
-  .banco p{margin:0;color:var(--mute);font-size:14.5px;max-width:560px}
-  .bbtn{background:var(--p);color:#fff;border-color:var(--p);font-weight:700;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;gap:8px}
+  .bico{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;flex:none;background:#fff;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(80,48,134,.12)}
+  .bico svg{width:19px;height:19px;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .banco h2{margin:0 0 2px;font-size:16px;color:var(--p-dark)}
+  .banco p{margin:0;color:var(--mute);font-size:13.5px}
+  .bbtn{flex:none;background:var(--p);color:#fff;border-color:var(--p);font-weight:700;min-height:40px;padding:0 16px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
   .bbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .bbtn:hover{background:var(--p-dark)}
-  @media (min-width:760px){.banco{flex-direction:row;align-items:center;padding:24px 26px;gap:20px}.btx{flex:1}}
+  @media (min-width:760px){.banco{flex-direction:row;align-items:center;padding:12px 16px;gap:14px}.bico{display:flex}.btx{flex:1}}
 
   /* Tarjetas */
   #list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -158,36 +158,21 @@
   .empty button{display:block;margin:14px auto 0;border:1.5px solid var(--p);background:#fff;color:var(--p);font-weight:600;font-size:14.5px;border-radius:10px;min-height:44px;padding:0 20px;cursor:pointer}
 
   /* Pie de página */
-  .foot{margin-top:40px;background:#fff;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-  .fgrid{display:grid;gap:26px;padding-top:30px;padding-bottom:26px;text-align:center}
-  .flogo{display:block;width:140px;height:auto;margin:0 auto 10px}
-  .ftx{margin:0 0 12px}
-  .fh{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p-dark)}
-  .foot .btn-wa{min-height:44px;padding:0 18px;font-size:14px}
-  .soc{display:grid;grid-template-columns:1fr;gap:8px;max-width:360px;margin:0 auto;text-align:left}
-  .soc-row{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--p-dark);transition:border-color .15s,box-shadow .15s}
-  .soc-row:hover{border-color:#D3C6EA;box-shadow:0 4px 14px rgba(46,26,85,.08)}
-  .soc-ic{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-  .soc-ic svg{width:18px;height:18px;fill:#fff}
-  .soc-tx b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
-  .soc-tx small{display:block;font-size:12px;color:var(--mute)}
-  .soc .soc-row{flex-direction:row;gap:12px;padding:8px 14px 8px 8px}
-  .fcon{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--p-dark);font-weight:600;text-decoration:none;margin:0 0 10px;word-break:break-all}
-  .fcon svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .foot{margin-top:28px;background:#fff;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+  .fline{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:18px;padding-bottom:12px}
+  .flogo{display:block;width:112px;height:auto}
+  .fsoc{display:flex;align-items:center;gap:8px}
+  .fsoc .fh{font-size:12px;font-weight:600;color:var(--p-dark);margin-right:2px}
+  .sic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s}
+  .sic svg{width:16px;height:16px;fill:#fff}
+  .sic:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(46,26,85,.18)}
+  .fcont2{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+  .fcon{display:inline-flex;align-items:center;gap:7px;color:var(--p-dark);font-weight:600;font-size:13px;text-decoration:none}
+  .fcon svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .fcon:hover{color:var(--p);text-decoration:underline}
-  .fbar{border-top:1px solid var(--line);padding:14px 16px 18px;text-align:center;font-size:12px;color:#6B6385;display:flex;flex-direction:column;gap:4px;align-items:center}
-  .fbar b{color:var(--p);font-size:13px}
-  @media (min-width:860px){.fbar{flex-direction:row;justify-content:space-between;max-width:1120px;margin:0 auto;padding:16px 24px 20px}.fcon{justify-content:flex-start}}
-  @media (min-width:860px){
-    .fgrid{grid-template-columns:1fr 1.5fr .9fr;align-items:start;gap:40px;text-align:left;padding-top:38px;padding-bottom:32px}
-    .flogo{margin:0 0 12px}
-    .soc{max-width:none;margin:0;grid-template-columns:1fr;gap:8px}
-    .soc-row{flex-direction:row;gap:12px;padding:8px 14px 8px 8px}
-    .soc-ic{width:32px;height:32px}
-    .soc-tx b{font-size:13.5px}
-    .soc-tx small{display:block;font-size:12px;color:var(--mute)}
-  }
-  @media (min-width:1024px){ .fgrid{grid-template-columns:1.1fr 1.3fr 1fr} }
+  .fbar{border-top:1px solid var(--line);padding:10px 16px 14px;font-size:12px;color:#6B6385;display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap}
+  .fbar b{color:var(--p);font-size:12.5px}
+  @media (min-width:860px){.fline{flex-direction:row;justify-content:space-between;padding-top:16px;padding-bottom:14px}.fbar{max-width:1120px;margin:0 auto;justify-content:space-between;padding:10px 24px 14px}}
 
   /* Formulario */
   .fsub{margin:0 0 12px;color:var(--mute);font-size:14px}
@@ -300,8 +285,8 @@
   <section class="banco" id="banco" hidden aria-labelledby="bancoT">
     <div class="bico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
     <div class="btx"><h2 id="bancoT">¿No está la vacante que te interesa?</h2>
-    <p>Déjanos tu currículum y cuéntanos qué puesto o área buscas. Te tendremos en cuenta para las próximas vacantes.</p></div>
-    <button type="button" class="btn bbtn" id="bancoBtn">Aplicar aquí <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p>Déjanos tu currículum y te tendremos en cuenta para próximas vacantes.</p></div>
+    <button type="button" class="btn bbtn" id="bancoBtn">Dejar mi CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </section>
   <noscript>
     <div class="card">
@@ -311,18 +296,12 @@
     </div>
   </noscript>
 </main>
-<footer class="foot"><div class="wrap fgrid">
-<div class="fc1"><img class="flogo" src="logo.svg" alt="intraRHecursos" width="140" height="38" loading="lazy"><p class="ftx">¿Tienes dudas sobre alguna vacante? Te ayudamos.</p><a class="btn btn-wa" id="footWa" href="https://wa.me/18494524751">Escríbenos por WhatsApp</a></div>
-<div class="fc2"><p class="fh">Síguenos y entérate de nuevas vacantes</p><div class="soc">
-<a class="soc-row" href="https://www.whatsapp.com/channel/0029Vb2L9x5GJP8Pmh9R831D" target="_blank" rel="noopener"><span class="soc-ic" style="background:#25D366"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="soc-tx"><b>Canal de WhatsApp</b><small>Únete y recibe las vacantes</small></span></a>
-<a class="soc-row" href="https://www.instagram.com/intraempleos?igsh=YXR4cDZzMG5maTZm" target="_blank" rel="noopener"><span class="soc-ic" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="soc-tx"><b>Instagram</b><small>@intraempleos</small></span></a>
-<a class="soc-row" href="https://www.linkedin.com/in/intrarhecursos/" target="_blank" rel="noopener"><span class="soc-ic" style="background:#0A66C2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="soc-tx"><b>LinkedIn</b><small>intraRHecursos</small></span></a>
-</div></div>
-<div class="fc3"><p class="fh">Contacto</p>
-<a class="fcon" href="mailto:tugente@intrarhecursos.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>tugente@intrarhecursos.com</a>
-<a class="fcon" id="footTel" href="https://wa.me/18494524751" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>849-452-4751 (WhatsApp)</a>
-</div>
-</div><div class="fbar"><span>© <span id="anio">2026</span> intraRHecursos · Oportunidades de empleo</span><b>¡Un saludo Super Gente!</b></div></footer>
+<footer class="foot"><div class="wrap fline">
+<img class="flogo" src="logo.svg" alt="intraRHecursos" width="120" height="33" loading="lazy">
+<div class="fsoc"><span class="fh">Síguenos</span><a class="sic" href="https://www.whatsapp.com/channel/0029Vb2L9x5GJP8Pmh9R831D" target="_blank" rel="noopener" style="background:#25D366" title="Canal de WhatsApp: vacantes al día" aria-label="Canal de WhatsApp: vacantes al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="sic" href="https://www.instagram.com/intraempleos?igsh=YXR4cDZzMG5maTZm" target="_blank" rel="noopener" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)" title="Instagram @intraempleos" aria-label="Instagram @intraempleos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="sic" href="https://www.linkedin.com/in/intrarhecursos/" target="_blank" rel="noopener" style="background:#0A66C2" title="LinkedIn intraRHecursos" aria-label="LinkedIn intraRHecursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+<div class="fcont2"><a class="fcon" href="mailto:tugente@intrarhecursos.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>tugente@intrarhecursos.com</a>
+<a class="fcon" id="footTel" href="https://wa.me/18494524751" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>849-452-4751</a></div>
+</div><div class="fbar"><span>© <span id="anio">2026</span> intraRHecursos</span><b>¡Un saludo Super Gente!</b></div></footer>
 
 <div class="sheet" id="sheet" hidden>
   <div class="panel2" role="dialog" aria-modal="true" aria-labelledby="sTitle">
@@ -856,8 +835,7 @@ function init(){
   if(SCRIPT_URL){ document.getElementById("paso2").textContent = "Toca Aplicar aquí y llena tus datos"; }
   document.getElementById("fileIc").innerHTML = ICON_CHECK; document.getElementById("icGal").innerHTML = svg('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>'); document.getElementById("icCam").innerHTML = svg('<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>'); document.getElementById("icDoc").innerHTML = svg('<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M16 13H8"/><path d="M16 17H8"/>'); document.getElementById("okIc").innerHTML = ICON_CHECK;
   var dudas = waLink(null, "¡Hola, equipo de intraRHecursos! Tengo una duda sobre las vacantes: ");
-  document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
-  document.getElementById("footWa").href = dudas;
+  document.getElementById("footTel").href = dudas;
   try{ document.getElementById("anio").textContent = new Date().getFullYear(); }catch(e){}
   try{ document.getElementById("banco").hidden = !SCRIPT_URL; }catch(e){}
   try{ var tactil = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
