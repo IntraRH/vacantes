@@ -43,9 +43,6 @@
   .bar{background:#fff;border-bottom:1px solid var(--line)}
   .bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
   .bar img{display:block;width:150px;height:auto}
-  .topwa{display:inline-flex;align-items:center;gap:6px;color:var(--green-dark);font-weight:600;font-size:13.5px;text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid #CDE8D7;background:#F3FAF6;white-space:nowrap}
-  .topwa svg{width:17px;height:17px}
-  .topwa:hover{background:#E6F5EC}
   @media (min-width:860px){.bar .wrap{min-height:68px}.bar img{width:168px}}
 
   /* Presentación */
@@ -227,7 +224,7 @@
   .done p{margin:0 0 6px;font-size:15px;color:var(--mute)}
   .done .btn{display:flex;width:100%}
 
-  /* Celulares pequeños */  @media (max-width:389px){.bar img{width:128px}.topwa{font-size:12.5px;padding:6px 10px}.btn-form{padding:0 13px}.noreq{font-size:12px}}
+  /* Celulares pequeños */  @media (max-width:389px){.bar img{width:128px}.btn-form{padding:0 13px}.noreq{font-size:12px}}
   .sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(27,21,48,.62);display:flex;align-items:flex-end;justify-content:center;z-index:10}
   .sheet[hidden]{display:none}
   .panel2{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;padding:24px 20px 20px}
@@ -251,7 +248,7 @@
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos" width="172" height="47"><a class="topwa" id="topWa" href="https://wa.me/18494524751" target="_blank" rel="noopener">¿Dudas? Escríbenos</a></div></header>
+<header class="bar"><div class="wrap"><img src="logo.svg" alt="intraRHecursos" width="172" height="47"></div></header>
 <section class="hero" aria-label="Presentación">
   <div class="wrap hwrap">
     <div class="hl">
@@ -840,7 +837,7 @@ function init(){
   try{ document.getElementById("banco").hidden = !SCRIPT_URL; }catch(e){}
   try{ var tactil = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
        if(!tactil){ document.documentElement.classList.add("escritorio"); } }catch(e){}
-  document.getElementById("topWa").innerHTML = ICON_WA + "<span>¿Dudas? Escríbenos</span>"; document.getElementById("topWa").href = dudas;
+
 
   document.getElementById("list").addEventListener("click", function(e){
     if(up(e.target, this, "data-clear")){ st.cat = ""; st.zone = ""; st.q = ""; st.exact = ""; qEl.value = ""; render(); return; }
