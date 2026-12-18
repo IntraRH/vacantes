@@ -183,7 +183,6 @@
   .fx svg{width:18px;height:18px;fill:none;stroke:var(--p-dark);stroke-width:2.4;stroke-linecap:round}
   .fx:hover{background:#E4DAF3}
   /* En computadora no hace falta "Tomar foto" (la clase la pone el código si no es celular) */
-  .escritorio .fopt[for="fCam"],.escritorio .solomovil{display:none}
   .fprev{margin:0 0 12px;padding:9px 12px;background:#FFF8E1;border:1px solid #F0DC9A;border-radius:10px;font-size:13px;color:#5B4A0E}
   .fprev[hidden]{display:none}
   .fprev button{display:inline;border:0;background:none;padding:0;color:var(--p);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
@@ -208,6 +207,8 @@
   .fopt:active,.fopt:hover{background:var(--p-soft)}
   .bad .fopt{border-color:#C62828}
   .filebtn[hidden],.fopts[hidden]{display:none}
+  .fchg+.fchg{margin-left:12px}
+  .fchg[hidden]{display:none}
   .fchg{margin-left:auto;flex:none;border:0;background:transparent;color:var(--p);font-weight:600;font-size:13.5px;cursor:pointer;padding:6px 2px;text-decoration:underline}
   .filebtn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:1.5px dashed #B9A6DE;border-radius:12px;background:#FBFAFD;padding:8px 12px;cursor:pointer;color:var(--p);font-weight:600;font-size:15px;text-align:left}
   .filebtn svg{width:22px;height:22px;flex:none}
@@ -347,8 +348,8 @@
           <input type="file" id="fGal" accept="image/*" hidden>
           <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
           <input type="file" id="fDoc" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" hidden>
-          <div class="filebtn ok" id="fileBtn" hidden><span id="fileIc"></span><span id="fileTx"></span><button type="button" class="fchg" id="fChg">Cambiar</button></div>
-          <div class="fhint">PDF, Word o foto (JPG, PNG).<span class="solomovil"> Si lo tienes en papel, toca <b>Tomar foto</b>.</span></div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
+          <div class="filebtn ok" id="fileBtn" hidden><span id="fileIc"></span><span id="fileTx"></span><button type="button" class="fchg" id="fAdd" hidden>+ Página</button><button type="button" class="fchg" id="fChg">Cambiar</button></div>
+          <div class="fhint">PDF, Word o foto. ¿Lo tienes en papel? Toca <b>Tomar foto</b>; si tiene varias páginas, puedes agregar una foto por página.</div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
         <div class="hp" aria-hidden="true"><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
         <button class="btn fsend" id="fSend" type="submit">Enviar mi currículum</button>
         <p class="priv">Al enviar, aceptas que intraRHecursos use tus datos solo para procesos de selección de personal.</p>
@@ -626,7 +627,7 @@ function render(){
 
 /* ---- Formulario propio (guarda en Drive/Hoja vía Apps Script) ---- */
 var ZONAS = "Punta Cana|Bávaro|Verón|Friusa|El Cortecito|Cabeza de Toro|Cap Cana|Uvero Alto|Macao|Juanillo|Higüey|San Rafael del Yuma|Boca de Yuma|Otra zona de La Altagracia|Bayahíbe|Dominicus|La Romana|Guaymate|Villa Hermosa|El Seibo|Miches|Hato Mayor|Sabana de la Mar|San Pedro de Macorís|Juan Dolio|Guayacanes|Consuelo|Santo Domingo Este|Santo Domingo Norte|Santo Domingo Oeste|Distrito Nacional|Boca Chica|Los Alcarrizos|Pedro Brand|San Antonio de Guerra|Monte Plata|San Cristóbal|Haina|Baní|Azua|San José de Ocoa|Santiago|Moca|La Vega|Jarabacoa|Constanza|Bonao|Cotuí|San Francisco de Macorís|Salcedo|Nagua|Samaná|Las Terrenas|Puerto Plata|Sosúa|Cabarete|Mao|Montecristi|Dajabón|Santiago Rodríguez|San Juan de la Maguana|Elías Piña|Barahona|Neiba|Jimaní|Pedernales|Fuera del país".split("|");
-var fsheet = document.getElementById("fsheet"), fv = null, fBtnOrigen = null, fFile = null;
+var fsheet = document.getElementById("fsheet"), fv = null, fBtnOrigen = null, fFile = null, fFotos = [];
 var fIds = { nombre: "fNom", apellido: "fApe", telefono: "fTel", correo: "fMail", vive: "fViv" };
 function fEl(id){ return document.getElementById(id); }
 /* Los datos se recuerdan solo durante esta visita (para aplicar a varias vacantes sin volver a escribir).
@@ -635,7 +636,7 @@ try{ localStorage.removeItem("intra_cand"); }catch(e){}
 function fGuardado(){ try{ return JSON.parse(sessionStorage.getItem("intra_cand") || "{}"); }catch(e){ return {}; } }
 function fVaciar(){ for(var k in fIds){ fEl(fIds[k]).value = ""; } try{ sessionStorage.removeItem("intra_cand"); }catch(e){} fEl("fPrev").hidden = true; fEl("fNom").focus(); }
 function openForm(v, btn){
-  fv = v; fBtnOrigen = btn; fFile = null;
+  fv = v; fBtnOrigen = btn; fFile = null; fFotos = [];
   var banco = !!v.banco;
   fEl("fTitle").textContent = banco ? "Déjanos tu currículum" : "Envía tu currículum";
   fEl("fSub").textContent = banco ? "Te tendremos en cuenta para próximas vacantes." : v.title + " · " + v.zone + (v.lugar ? " (" + v.lugar + ")" : "");
@@ -689,23 +690,81 @@ zIn.addEventListener("blur", function(){ setTimeout(function(){ zCerrar(); var r
 
 /* archivo */
 function fLimpiarArchivo(){
-  fFile = null;
+  fFile = null; fFotos = [];
   ["fGal","fCam","fDoc"].forEach(function(id){ fEl(id).value = ""; });
-  fEl("fileBtn").hidden = true; fEl("fOpts").hidden = false;
+  fEl("fileBtn").hidden = true; fEl("fOpts").hidden = false; fEl("fAdd").hidden = true;
 }
 function fElegido(){
   var f = this.files && this.files[0];
-  fFile = null;
-  if(!f){ return; }
-  var ok = /\.(pdf|docx?|jpe?g|png|heic|heif|webp)$/i.test(f.name) || /^image\//.test(f.type) || /pdf|word/.test(f.type);
+  this.value = "";
+  if(f){ fTomar(f); }
+}
+function fTomar(f){
+  var ok = /\.(pdf|docx?|jpe?g|png|heic|heif|webp)$/i.test(f.name || "") || /^image\//.test(f.type) || /pdf|word/.test(f.type);
   var box = fEl("fOpts").parentNode;
-  if(!ok){ fEl("cvErr").textContent = "Ese formato no sirve. Usa PDF, Word o una foto."; box.classList.add("bad"); this.value = ""; return; }
-  if(f.size > 25 * 1024 * 1024 || (!/^image\//.test(f.type) && f.size > 10 * 1024 * 1024)){ fEl("cvErr").textContent = "El archivo pesa demasiado (máximo 10 MB)."; box.classList.add("bad"); this.value = ""; return; }
+  if(!ok){ fEl("cvErr").textContent = "Ese formato no sirve. Usa PDF, Word o una foto."; box.classList.add("bad"); return; }
+  if(f.size > 25 * 1024 * 1024 || (!/^image\//.test(f.type) && f.size > 10 * 1024 * 1024)){ fEl("cvErr").textContent = "El archivo pesa demasiado (máximo 10 MB)."; box.classList.add("bad"); return; }
+  var foto = esFotoArch(f);
+  if(foto){ if(fFotos.length >= 6){ return; } fFotos.push(f); } else { fFotos = []; }
   fFile = f; box.classList.remove("bad");
-  fEl("fileTx").textContent = /^image\//.test(f.type) && /^image\.|^IMG|^\d/.test(f.name) ? "Foto lista" : f.name;
+  fEl("fileTx").textContent = foto ? (fFotos.length > 1 ? fFotos.length + " páginas" : "Foto lista") : f.name;
+  fEl("fAdd").hidden = !foto || fFotos.length >= 6;
   fEl("fileBtn").hidden = false; fEl("fOpts").hidden = true;
 }
+function fFotoNueva(e){
+  if(!document.documentElement.classList.contains("escritorio")){ return; }
+  if(e){ e.preventDefault(); }
+  camaraWeb(fTomar, function(){ fEl("fCam").click(); });
+}
+document.querySelector('label[for="fCam"]').addEventListener("click", fFotoNueva);
+fEl("fAdd").addEventListener("click", function(){ if(document.documentElement.classList.contains("escritorio")){ fFotoNueva(); } else { fEl("fCam").click(); } });
 ["fGal","fCam","fDoc"].forEach(function(id){ fEl(id).addEventListener("change", fElegido); });
+/* ===== Fotos del currículum: varias páginas se unen en una sola imagen; en computadora se usa la cámara web ===== */
+function unirFotos(files, cb){
+  var imgs = [], listos = 0, fallo = false;
+  files.forEach(function(f, i){
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onload = function(){ imgs[i] = im; if(++listos === files.length && !fallo){ dibujar(); } };
+    im.onerror = function(){ if(!fallo){ fallo = true; cb(null); } };
+    im.src = u;
+  });
+  function dibujar(){
+    var W = 1240, gap = 24, alto = 0;
+    var hs = imgs.map(function(im){ var h = Math.round(im.height * W / im.width); alto += h; return h; });
+    alto += gap * (imgs.length - 1);
+    var s = Math.min(1, 16000 / alto), c = document.createElement("canvas");
+    c.width = Math.round(W * s); c.height = Math.round(alto * s);
+    var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    var y = 0; imgs.forEach(function(im, i){ g.drawImage(im, 0, Math.round(y * s), c.width, Math.round(hs[i] * s)); y += hs[i] + gap; URL.revokeObjectURL(im.src); });
+    cb({ b64: c.toDataURL("image/jpeg", 0.82).split(",")[1], tipo: "image/jpeg", nombre: imgs.length > 1 ? "curriculum-" + imgs.length + "-paginas.jpg" : "curriculum-foto.jpg" });
+  }
+}
+function camaraWeb(listo, sinCamara){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ sinCamara(); return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }).then(function(st){
+    var ov = document.createElement("div");
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Tomar foto del currículum");
+    ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(20,12,40,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;font-family:inherit";
+    ov.innerHTML = '<div style="color:#fff;font-weight:600;font-size:15px;text-align:center">Pon la hoja del currículum frente a la cámara, con buena luz, y toca <b>Tomar foto</b>.</div>' +
+      '<video autoplay playsinline muted style="max-width:min(92vw,900px);max-height:68vh;border-radius:14px;background:#000"></video>' +
+      '<div style="display:flex;gap:10px"><button type="button" data-c="no" style="border:1px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer">Cancelar</button>' +
+      '<button type="button" data-c="si" style="border:0;background:#0B7A3E;color:#fff;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer">Tomar foto</button></div>';
+    document.body.appendChild(ov);
+    var v = ov.querySelector("video"); v.srcObject = st;
+    function cerrar(){ st.getTracks().forEach(function(t){ t.stop(); }); ov.remove(); document.removeEventListener("keydown", esc_); }
+    function esc_(e){ if(e.key === "Escape"){ cerrar(); } }
+    document.addEventListener("keydown", esc_);
+    ov.querySelector('[data-c="no"]').onclick = cerrar;
+    ov.querySelector('[data-c="si"]').onclick = function(){
+      var c = document.createElement("canvas"); c.width = v.videoWidth || 1280; c.height = v.videoHeight || 720;
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+      c.toBlob(function(bl){ cerrar(); var f; try{ f = new File([bl], "foto-curriculum.jpg", { type: "image/jpeg" }); }catch(x){ f = bl; f.name = "foto-curriculum.jpg"; } listo(f); }, "image/jpeg", 0.9);
+    };
+    setTimeout(function(){ try{ ov.querySelector('[data-c="si"]').focus(); }catch(x){} }, 50);
+  }).catch(function(){ sinCamara(); });
+}
+function esFotoArch(f){ return /^image\//.test(f.type || "") || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name || ""); }
+
 fEl("fChg").addEventListener("click", fLimpiarArchivo);
 fEl("fPrevBtn").addEventListener("click", fVaciar);
 
@@ -746,7 +805,7 @@ fEl("frm").addEventListener("submit", function(e){
   if(malo){ var i = malo.querySelector("input"); if(i && i.type !== "file"){ i.focus(); } else { malo.scrollIntoView({ block: "center" }); } return; }
   try{ var gd = {}; for(var kk in fIds){ gd[kk] = d[kk]; } sessionStorage.setItem("intra_cand", JSON.stringify(gd)); }catch(x){}
   var btn = fEl("fSend"); btn.disabled = true; btn.textContent = "Enviando… no cierres esta ventana"; fEl("fMsg").hidden = true;
-  leerArchivo(fFile, function(a){
+  (fFotos.length > 1 ? function(cb){ unirFotos(fFotos, function(r){ if(r){ cb(r); } else { leerArchivo(fFotos[0], cb); } }); } : function(cb){ leerArchivo(fFile, cb); })(function(a){
     if(!a){ return fError("No pudimos leer el archivo. Prueba con otro."); }
     d.puesto = fv.title; d.zona = fv.zone; d.cat = fv.cat || ""; d.lugar = fv.lugar || ""; d.id = fv.id || "";
     if(fv.banco){ d.general = 1; d.puesto = "Banco de talento"; d.zona = ""; d.id = ""; } d.archivo = a.b64; d.tipo = a.tipo; d.nombreArchivo = a.nombre; d.web = fEl("fWeb").value;
