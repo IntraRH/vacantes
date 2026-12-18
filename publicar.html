@@ -273,6 +273,8 @@
   .quien i{width:8px;height:8px;border-radius:50%;background:var(--green)}
   .pill.ges{background:#E8F0FE;color:#1A4FA0}
   .kf .ko{background:#FDECEC;color:#A11C1C}
+  .kc.kbloq{background:#FBF7F7;border-style:dashed;cursor:pointer}
+  .kc.kbloq .kt b{color:var(--mute)}
   .fotro{background:#FDECEC;border:1px solid #F3BDBD;border-radius:12px;padding:10px 12px;font-size:13px;color:#7A1515;margin:12px 0 0}
   .fotro b{color:#5C0E0E}
   .fotro ul{margin:6px 0 0;padding-left:18px}
@@ -495,7 +497,12 @@ var I = {
 var ERR = { clave: "Clave incorrecta.", bloqueado: "Demasiados intentos. Espera 10 minutos.", faltan_datos: "Faltan datos obligatorios.", no_existe: "Ya no existe. Toca Actualizar.",
   permiso: "Eso lo maneja otro gestor: no tienes permiso para cambiarlo.", formato: "Ese archivo no se acepta. Usa PDF, Word o una foto.", muy_grande: "El archivo pesa más de 10 MB.", sin_cv: "No tiene currículum guardado." };
 var ME = { nombre: "", admin: true }, GES = [];
-function errTxt(r){ return ERR[r.error] || "No se pudo completar. Revisa tu internet e intenta de nuevo."; }
+function errTxt(r){
+  if(r.error === "ocupado"){ return "Este candidato está activo con " + (r.por || "otro gestor") + (r.puesto ? " (" + r.puesto + " · " + r.etapa + ")" : "") + ". No puedes usarlo hasta que " + (r.por || "ese gestor") + " lo descarte o lo contrate."; }
+  return ERR[r.error] || "No se pudo completar. Revisa tu internet e intenta de nuevo.";
+}
+/* ¿Este proceso está bloqueado para mí? (el candidato está activo con otro gestor) */
+function bloqueado(s){ return !!(s && s.bloqueo && !ME.admin); }
 
 function api(datos, cb){
   datos.clave = CLAVE;
@@ -856,12 +863,12 @@ function pintarKb(){
   }).join("");
 }
 function tarjeta(x, i, conPuesto){
-  var c = x.c, s = x.s, otros = otrosActivos(s);
-  return '<article class="kc" draggable="true" tabindex="0" data-k="' + i + '" aria-label="' + esc(c.nombre + " " + c.apellido) + '">' +
+  var c = x.c, s = x.s, otros = otrosActivos(s), bl = bloqueado(s);
+  return '<article class="kc' + (bl ? " kbloq" : "") + '" draggable="' + (bl ? "false" : "true") + '" tabindex="0" data-k="' + i + '" aria-label="' + esc(c.nombre + " " + c.apellido) + '">' +
     '<div class="kt"><b>' + esc(c.nombre + " " + c.apellido) + '</b>' + (s.alerta ? '<span class="ka" title="Posible duplicado: revisa la ficha">!</span>' : "") + '</div>' +
     (conPuesto ? '<div class="kp">' + esc(nombreVac(s)) + '</div>' : "") +
     '<div class="km">' + ico(I.pin) + esc(c.vive || "—") + ' · ' + esc(fechaCorta(s.postulo)) + '</div>' +
-    '<div class="kf">' + (otros.length ? '<span class="ko" title="' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "sin gestor") + ", " + o.etapa + ")"; }).join("; ")) + '">En otro proceso' + (otros.length > 1 ? " (" + otros.length + ")" : "") + '</span>' : "") +
+    '<div class="kf">' + (s.bloqueo ? '<span class="ko" title="' + esc("Activo con " + s.bloqueo.por + ": " + s.bloqueo.puesto + " · " + s.bloqueo.etapa) + '">' + (ME.admin ? "Activo con " : "Ocupado por ") + esc(s.bloqueo.por) + '</span>' : otros.length ? '<span class="ko" title="' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "sin gestor") + ", " + o.etapa + ")"; }).join("; ")) + '">En otro proceso' + (otros.length > 1 ? " (" + otros.length + ")" : "") + '</span>' : "") +
       (ME.admin && s.gestor ? '<span class="kr">' + esc(s.gestor) + '</span>' : "") +
       (s.veces > 1 ? '<span class="kx">Aplicó ' + s.veces + ' veces</span>' : "") + '<span>' + esc(c.id) + '</span></div>' +
   '</article>';
@@ -885,6 +892,7 @@ $("kb").addEventListener("keydown", function(e){ var k = e.target.closest(".kc")
 function moverEtapa(s, etapa, silencio){
   if(!s || s.etapa === etapa){ return; }
   if(!s.mio){ toast(ERR.permiso, true); return; }
+  if(bloqueado(s) && etapa !== "Descartado"){ toast(errTxt({ error: "ocupado", por: s.bloqueo.por, puesto: s.bloqueo.puesto, etapa: s.bloqueo.etapa }), true); return; }
   var antes = s.etapa; s.etapa = etapa; llenarFiltros(); pintarKb(); if(F && !$("ficha").hidden){ pintarFicha(); }
   api({ accion: "admin_etapa", idCand: s.idCand, idVac: s.idVac, puesto: s.puesto, etapa: etapa }, function(r){
     if(!r.ok){ s.etapa = antes; llenarFiltros(); pintarKb(); if(F && !$("ficha").hidden){ pintarFicha(); } toast(errTxt(r), true); return; }
@@ -939,7 +947,11 @@ function pintarFicha(){
     h += '<div class="falert"><p><b>¿Es la misma persona?</b> Se parece a <b>' + esc(o.nombre + " " + o.apellido) + '</b> (' + esc(id) + ', tel. ' + esc(o.tel) + ').</p>' +
       '<div class="btns"><button class="btn" type="button" data-unir="' + esc(id) + '">Sí, unir fichas</button><button class="btn sec" type="button" data-nodup="1">No, son distintas</button></div></div>';
   });
-  if(s && s.mio){
+  if(s && s.mio && bloqueado(s)){
+    h += '<div class="fsec"><h4>Seguimiento · ' + esc(nombreVac(s)) + '</h4><div class="fotro" style="margin-top:0"><b>Ocupado por ' + esc(s.bloqueo.por) + '.</b> Esta persona está activa en su proceso (' + esc(s.bloqueo.puesto) + ' · ' + esc(s.bloqueo.etapa) + '). ' +
+      'No puedes avanzarla ni agregar notas hasta que ' + esc(s.bloqueo.por) + ' la descarte o la contrate. Entonces se libera sola para ti.</div>' +
+      (s.etapa !== "Descartado" ? '<button class="btn sec" type="button" data-et="Descartado" style="margin-top:10px">Descartar de mi vacante</button>' : "") + '</div>';
+  } else if(s && s.mio){
     h += '<div class="fsec"><h4>Seguimiento · ' + esc(nombreVac(s)) + '</h4>' +
       '<div class="fet" role="group" aria-label="Etapa">' + ETAPAS.map(function(et, ei){ return '<button type="button" class="' + (s.etapa === et ? "c" + ei : "") + '" data-et="' + esc(et) + '" aria-pressed="' + (s.etapa === et ? "true" : "false") + '">' + esc(et) + '</button>'; }).join("") + '</div>' +
       '<div class="fld"><label class="l" for="fNotas">Agregar nota</label><textarea id="fNotas" maxlength="3000" placeholder="Ej. Llamado el lunes, entrevista el jueves 10 a.m."></textarea>' +
@@ -1121,7 +1133,8 @@ function tarjetaPost(c, i, sel){
     ((c.procesos || []).length ? '<div class="pcp">' + c.procesos.map(chipProc).join("") + '</div>' : '<div class="pcp"><span class="chip c4">Sin procesos</span></div>') +
     (act.length ? '<div style="color:#A11C1C;font-weight:600;margin-top:6px">Activo en ' + act.length + ' proceso' + (act.length > 1 ? "s" : "") + '. Coordina con ' + esc(act.map(function(x){ return x.gestor || "administración"; }).filter(function(g, k, arr){ return arr.indexOf(g) === k; }).join(", ")) + '.</div>' : "") +
     ((c.historial || []).length ? '<div class="hint">' + c.historial.length + ' movimientos en su historial: se cargan en su ficha.</div>' : "") +
-    '</div>' + (sel ? "" : '<button class="btn" type="button" data-elegir="' + i + '">Elegir</button>') + '</div>';
+    (c.ocupado && !ME.admin ? '<div style="color:#A11C1C;font-weight:700;margin-top:6px">Ocupado por ' + esc(c.ocupado.por) + ' (' + esc(c.ocupado.puesto) + ' · ' + esc(c.ocupado.etapa) + '). No lo puedes postular hasta que lo libere.</div>' : "") +
+    '</div>' + (sel ? "" : (c.ocupado && !ME.admin ? '<button class="btn sec" type="button" disabled>Ocupado</button>' : '<button class="btn" type="button" data-elegir="' + i + '">Elegir</button>')) + '</div>';
 }
 function buscarPost(q, cb){
   api({ accion: "admin_buscar", q: q }, function(r){ cb(r.ok ? r.resultados : null, r); });
