@@ -284,6 +284,7 @@
   .kf .ko{background:#FDECEC;color:#A11C1C}
   .kc.kbloq{background:#FBF7F7;border-style:dashed;cursor:pointer}
   .kc.kbloq .kt b{color:var(--mute)}
+  .fbanco{background:#FFF8E1;border:1px solid #F0DC9A;border-radius:12px;padding:10px 12px;font-size:13px;color:#5B4A0E}
   .fotro{background:#FDECEC;border:1px solid #F3BDBD;border-radius:12px;padding:10px 12px;font-size:13px;color:#7A1515;margin:12px 0 0}
   .fotro b{color:#5C0E0E}
   .fotro ul{margin:6px 0 0;padding-left:18px}
@@ -520,14 +521,18 @@ function enlaceCorreo(para, asunto, cuerpo){
 var msgTipo = "", WA_EMPRESA = "849-452-4751", WEB_VACANTES = "https://intrarh.github.io/vacantes/";
 function firmaNombre(){ return ME.nombre && ME.nombre !== "Administración" ? ME.nombre : ""; }
 function firmaCorreo(){ return (firmaNombre() ? firmaNombre() + "\n" : "") + "Equipo de Talento · intraRHecursos\nWhatsApp: " + WA_EMPRESA + " · " + CUENTA_CORREO; }
-function tipoPorEtapa(s){ return !s ? "recibido" : ({ "Entrevista": "entrevista", "Contratado": "seleccionado", "Descartado": "gracias" })[s.etapa] || "recibido"; }
+function tipoPorEtapa(s){ if(s && s.banco && s.etapa !== "Descartado"){ return "banco"; } return !s ? "recibido" : ({ "Entrevista": "entrevista", "Contratado": "seleccionado", "Descartado": "gracias" })[s.etapa] || "recibido"; }
 function mensajes(c, s){
   var n = (c.nombre || "").split(" ")[0] || "", v = s ? vacPor(s.idVac) : null;
   var puesto = v ? v.title : (s ? s.puesto : "la vacante"), lugar = v ? (v.lugar || v.zone) : "";
   var vac = (v || s ? "la vacante de " : "") + puesto + (lugar ? " en " + lugar : "");
   var yo = firmaNombre() ? "Te escribe " + firmaNombre() + ", del equipo de Talento de intraRHecursos." : "Te escribimos del equipo de Talento de intraRHecursos.";
   var hola = "¡Hola, " + n + "! " + yo + "\n\n", fin = "\n\n¡Un saludo Super Gente!";
-  return {
+  var MB = s && s.banco ? { banco: { t: "Banco de talento: recibimos tu CV", asunto: "Recibimos tu currículum · intraRHecursos",
+      texto: hola + "Gracias por dejarnos tu currículum en nuestro banco de talento" + (interesDe(s) ? " para " + interesDe(s) : "") + ". Lo tenemos presente para las próximas vacantes." +
+        "\n\n¿Tienes unos minutos para conversar y conocer mejor tu perfil? Respóndenos por aquí y coordinamos." + fin } } : {};
+  if(s && s.banco){ vac = "nuestras vacantes de " + (interesDe(s) || "tu área"); }
+  return Object.assign(MB, {
     recibido: { t: "Recibimos tu postulación", asunto: "Recibimos tu postulación: " + puesto,
       texto: hola + "Gracias por postularte a " + vac + ". Ya tenemos tu currículum y estamos revisando tu perfil." +
         "\n\n¿Tienes unos minutos esta semana para conversar? Respóndenos por aquí y coordinamos." + fin },
@@ -543,7 +548,7 @@ function mensajes(c, s){
     gracias: { t: "Agradecer y cerrar el proceso", asunto: "Tu postulación a " + puesto + " · intraRHecursos",
       texto: hola + "Gracias por tu interés en " + vac + " y por el tiempo que nos dedicaste. En esta ocasión seguimos con otros perfiles, pero tu currículum queda guardado para futuras oportunidades." +
         "\n\nTe invitamos a ver nuestras vacantes en " + WEB_VACANTES + fin }
-  };
+  });
 }
 function errTxt(r){
   if(r.error === "ocupado"){ return "Este candidato está activo con " + (r.por || "otro gestor") + (r.puesto ? " (" + r.puesto + " · " + r.etapa + ")" : "") + ". No puedes usarlo hasta que " + (r.por || "ese gestor") + " lo descarte o lo contrate."; }
@@ -903,10 +908,12 @@ function cargarCrm(aviso){
 $("kRec").addEventListener("click", function(){ cargarCrm(true); });
 $("kb").addEventListener("click", function(e){ if(e.target.id === "kReint"){ e.preventDefault(); cargarCrm(); } });
 
-function misSeg(){ return CRM.seguimiento.filter(function(s){ return s.mio; }); }
+function misSeg(){ return CRM.seguimiento.filter(function(s){ return s.mio && !s.banco; }); }
+function bancoSeg(){ return CRM.seguimiento.filter(function(s){ return s.banco; }); }
+function interesDe(s){ return String(s.puesto || "").replace(/^Banco de talento:\s*/, ""); }
 function activa(s){ return (CRM.activas || ["Nuevo", "En revisión", "Entrevista"]).indexOf(s.etapa) > -1; }
 /* Otros procesos ACTIVOS de la misma persona (con cualquier gestor) */
-function otrosActivos(s){ return CRM.seguimiento.filter(function(x){ return x.idCand === s.idCand && x !== s && activa(x); }); }
+function otrosActivos(s){ return CRM.seguimiento.filter(function(x){ return x.idCand === s.idCand && x !== s && !x.banco && activa(x); }); }
 function llenarFiltros(){
   var mios = misSeg();
   var sv = $("kVac"), quiere = sv.getAttribute("data-quiere"), sel = quiere !== null ? quiere : sv.value;
@@ -915,8 +922,10 @@ function llenarFiltros(){
   var ops = CRM.vacantes.filter(function(v){ return v.mia || cuenta[v.id]; }).map(function(v){ return { k: v.id, t: v.title + (v.lugar ? " · " + v.lugar : " · " + v.zone) + (v.publicada ? "" : " (oculta)"), n: cuenta[v.id] || 0 }; });
   Object.keys(cuenta).forEach(function(k){ if(k.indexOf("p:") === 0){ ops.push({ k: k, t: k.slice(2) + " (eliminada)", n: cuenta[k] }); } });
   ops.sort(function(a, b){ return (b.n > 0) - (a.n > 0) || a.t.localeCompare(b.t, "es"); });
-  sv.innerHTML = '<option value="">' + (ME.admin ? "Todas las vacantes" : "Todas mis vacantes") + ' (' + mios.length + ')</option>' + ops.map(function(o){ return '<option value="' + esc(o.k) + '">' + esc(o.t) + " (" + o.n + ")</option>"; }).join("");
-  sv.value = ops.some(function(o){ return o.k === sel; }) ? sel : "";
+  var nb = bancoSeg().filter(function(x){ return candPor(x.idCand); }).length;
+  sv.innerHTML = '<option value="">' + (ME.admin ? "Todas las vacantes" : "Todas mis vacantes") + ' (' + mios.length + ')</option>' +
+    (nb ? '<option value="BANCO">★ Banco de talento (' + nb + ')</option>' : "") + ops.map(function(o){ return '<option value="' + esc(o.k) + '">' + esc(o.t) + " (" + o.n + ")</option>"; }).join("");
+  sv.value = (sel === "BANCO" && nb) || ops.some(function(o){ return o.k === sel; }) ? sel : "";
   var sg = $("kGes"); sg.hidden = !ME.admin;
   if(ME.admin){
     var gsel = sg.value, gs = (CRM.gestores || GES).slice();
@@ -933,10 +942,10 @@ $("kBus").addEventListener("input", pintarKb);
 function pintarKb(){
   if(!CRM){ return; }
   var fv = $("kVac").value, fg = ME.admin ? $("kGes").value : "", q = norm($("kBus").value.trim()), qd = $("kBus").value.replace(/\D/g, "");
-  var mios = misSeg();
+  var mios = fv === "BANCO" ? bancoSeg() : misSeg();
   KB = mios.map(function(s){ return { s: s, c: candPor(s.idCand) }; }).filter(function(x){
     if(!x.c){ return false; }
-    if(fv && (fv.indexOf("p:") === 0 ? (x.s.idVac || x.s.puesto !== fv.slice(2)) : x.s.idVac !== fv)){ return false; }
+    if(fv && fv !== "BANCO" && (fv.indexOf("p:") === 0 ? (x.s.idVac || x.s.puesto !== fv.slice(2)) : x.s.idVac !== fv)){ return false; }
     if(fg === "__sin" ? x.s.gestor : (fg && x.s.gestor !== fg)){ return false; }
     if(q){
       var txt = norm(x.c.nombre + " " + x.c.apellido + " " + x.c.id + " " + x.c.vive + " " + x.s.puesto + " " + x.s.gestor);
@@ -945,12 +954,13 @@ function pintarKb(){
     return true;
   });
   KB.sort(function(a, b){ return (b.s.postulo || 0) - (a.s.postulo || 0); });
+  if(!mios.length && fv === "BANCO"){ $("kb").innerHTML = '<div class="kload">Nadie en el banco de talento todavía.</div>'; return; }
   if(!mios.length){
     $("kb").innerHTML = '<div class="kload">Todavía no tienes candidatos. Cuando alguien aplique a tus vacantes, aparecerá aquí en <b>Nuevo</b>. También puedes tocar <b>Postular candidato</b>.</div>'; return;
   }
   $("kb").innerHTML = ETAPAS.map(function(et, ei){
     var items = [];
-    KB.forEach(function(x, i){ if(x.s.etapa === et){ items.push(tarjeta(x, i, !fv)); } });
+    KB.forEach(function(x, i){ if(x.s.etapa === et){ items.push(tarjeta(x, i, !fv || fv === "BANCO")); } });
     return '<div class="kcol"><div class="kh"><i class="dot e' + ei + '"></i><b>' + esc(et) + '</b><span class="kn">' + items.length + '</span></div>' +
       '<div class="kl" data-etapa="' + esc(et) + '">' + (items.join("") || '<p class="kvac">' + (q || fv || fg ? "Nadie con este filtro" : "Sin candidatos") + '</p>') + '</div></div>';
   }).join("");
@@ -959,7 +969,7 @@ function tarjeta(x, i, conPuesto){
   var c = x.c, s = x.s, otros = otrosActivos(s), bl = bloqueado(s);
   return '<article class="kc' + (bl ? " kbloq" : "") + '" draggable="' + (bl ? "false" : "true") + '" tabindex="0" data-k="' + i + '" aria-label="' + esc(c.nombre + " " + c.apellido) + '">' +
     '<div class="kt"><b>' + esc(c.nombre + " " + c.apellido) + '</b>' + (s.alerta ? '<span class="ka" title="Posible duplicado: revisa la ficha">!</span>' : "") + '</div>' +
-    (conPuesto ? '<div class="kp">' + esc(nombreVac(s)) + '</div>' : "") +
+    (conPuesto ? '<div class="kp">' + (s.banco ? "★ Le interesa: " + esc(interesDe(s)) : esc(nombreVac(s))) + '</div>' : "") +
     '<div class="km">' + ico(I.pin) + esc(c.vive || "—") + ' · ' + esc(fechaCorta(s.postulo)) + '</div>' +
     '<div class="kf">' + (s.bloqueo ? '<span class="ko" title="' + esc("Activo con " + s.bloqueo.por + ": " + s.bloqueo.puesto + " · " + s.bloqueo.etapa) + '">' + (ME.admin ? "Activo con " : "Ocupado por ") + esc(s.bloqueo.por) + '</span>' : otros.length ? '<span class="ko" title="' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "sin gestor") + ", " + o.etapa + ")"; }).join("; ")) + '">En otro proceso' + (otros.length > 1 ? " (" + otros.length + ")" : "") + '</span>' : "") +
       (ME.admin && s.gestor ? '<span class="kr">' + esc(s.gestor) + '</span>' : "") +
@@ -1032,7 +1042,7 @@ function pintarFicha(){
   h += '<div class="fsec"><h4>Procesos (' + segs.length + ')</h4><div class="fpos">' + segs.map(function(x, i){
     var act = x === s;
     return '<button type="button" data-pos="' + i + '" aria-current="' + (act ? "true" : "false") + '"><span class="fn">' + esc(nombreVac(x)) + '</span>' +
-      '<span class="fg">' + esc(x.mio && !ME.admin ? "Tuyo" : (x.gestor || "Sin gestor")) + '</span>' +
+      '<span class="fg">' + esc(x.banco ? "Banco" : x.mio && !ME.admin ? "Tuyo" : (x.gestor || "Sin gestor")) + '</span>' +
       (x.veces > 1 ? '<span class="chip c1">' + x.veces + '×</span>' : "") + '<span class="chip c' + eIdx(x.etapa) + '">' + esc(x.etapa) + '</span></button>';
   }).join("") + '</div></div>';
   var alertas = [];
@@ -1042,7 +1052,12 @@ function pintarFicha(){
     h += '<div class="falert"><p><b>¿Es la misma persona?</b> Se parece a <b>' + esc(o.nombre + " " + o.apellido) + '</b> (' + esc(id) + ', tel. ' + esc(o.tel) + ').</p>' +
       '<div class="btns"><button class="btn" type="button" data-unir="' + esc(id) + '">Sí, unir fichas</button><button class="btn sec" type="button" data-nodup="1">No, son distintas</button></div></div>';
   });
-  if(s && s.mio && bloqueado(s)){
+  if(s && s.banco){
+    h += '<div class="fsec"><h4>Banco de talento</h4><div class="fbanco">No encontró su vacante y dejó su currículum. <b>Le interesa: ' + esc(interesDe(s)) + '</b>.' +
+      ' Si tienes una vacante para esta persona, postúlala y pasará a tu tablero.</div>' +
+      '<button class="btn ok" type="button" data-postbanco="1" style="margin-top:10px">Postular a una de mis vacantes</button>' +
+      (s.mio ? '<div class="hint" style="margin-top:10px">Para sacarla del banco: <button type="button" class="hmas" data-et="Descartado">marcar como descartada</button></div>' : "") + '</div>';
+  } else if(s && s.mio && bloqueado(s)){
     h += '<div class="fsec"><h4>Seguimiento · ' + esc(nombreVac(s)) + '</h4><div class="fotro" style="margin-top:0"><b>Ocupado por ' + esc(s.bloqueo.por) + '.</b> Esta persona está activa en su proceso (' + esc(s.bloqueo.puesto) + ' · ' + esc(s.bloqueo.etapa) + '). ' +
       'No puedes avanzarla ni agregar notas hasta que ' + esc(s.bloqueo.por) + ' la descarte o la contrate. Entonces se libera sola para ti.</div>' +
       (s.etapa !== "Descartado" ? '<button class="btn sec" type="button" data-et="Descartado" style="margin-top:10px">Descartar de mi vacante</button>' : "") + '</div>';
@@ -1074,6 +1089,7 @@ function pintarFicha(){
 }
 $("fIzq").addEventListener("click", function(e){
   if(e.target.closest("[data-histtodo]")){ histTodo = true; pintarFicha(); return; }
+  if(e.target.closest("[data-postbanco]")){ abrirPost("", F.idCand); return; }
   var el = e.target.closest("[data-elim]");
   if(el){
     var cc = candPor(F.idCand);
@@ -1197,20 +1213,26 @@ function mostrarCv(cv){
 
 /* =================== Postular candidato (gestor) =================== */
 var PO = { elegido: null, res: [], nuevo: false, enviando: false, confirmaNuevo: false };
-function abrirPost(vacId){
-  if(!CRM){ api({ accion: "admin_crm" }, function(r){ if(!r.ok){ toast(errTxt(r), true); return; } CRM = r; crmT = Date.now(); if(r.etapas){ ETAPAS = r.etapas; } abrirPost(vacId); }); return; }
+function abrirPost(vacId, idCand){
+  if(!CRM){ api({ accion: "admin_crm" }, function(r){ if(!r.ok){ toast(errTxt(r), true); return; } CRM = r; crmT = Date.now(); if(r.etapas){ ETAPAS = r.etapas; } abrirPost(vacId, idCand); }); return; }
   var vs = CRM.vacantes.filter(function(v){ return v.mia; });
   if(!vs.length){ toast(ME.admin ? "Primero crea una vacante." : "Todavía no tienes vacantes asignadas. Pídele a administración que te asigne una.", true); return; }
   vs.sort(function(a, b){ return (b.publicada - a.publicada) || a.title.localeCompare(b.title, "es"); });
   $("pVac").innerHTML = vs.map(function(v){ return '<option value="' + esc(v.id) + '">' + esc(v.title + " · " + (v.lugar || v.zone)) + (v.publicada ? "" : " (oculta)") + (ME.admin && v.gestor ? " — " + esc(v.gestor) : "") + '</option>'; }).join("");
-  var pre = vacId || ($("kVac").value && $("kVac").value.indexOf("p:") !== 0 ? $("kVac").value : "");
+  var kv = $("kVac").value, pre = vacId || (kv && kv !== "BANCO" && kv.indexOf("p:") !== 0 ? kv : "");
   if(pre && vs.some(function(v){ return v.id === pre; })){ $("pVac").value = pre; }
   PO = { elegido: null, res: [], nuevo: false, enviando: false, confirmaNuevo: false };
   ["pBus", "pNom", "pApe", "pTel", "pMail", "pViv", "pNota"].forEach(function(id){ $(id).value = ""; }); $("pCv").value = "";
   $("pRes").innerHTML = ""; $("mPost").hidden = true;
+  if(idCand && candPor(idCand)){
+    var cc = candPor(idCand), procs = CRM.seguimiento.filter(function(x){ return x.idCand === idCand; });
+    var act = procs.filter(function(x){ return !x.banco && activa(x) && (x.gestor || "Administración") !== ME.nombre; }).sort(function(a, b){ return (a.postulo || 0) - (b.postulo || 0); })[0];
+    PO.elegido = Object.assign({}, cc, { procesos: procs, historial: (CRM.historial || []).filter(function(x){ return x.idCand === idCand; }),
+      ocupado: act ? { por: act.gestor || "Administración", puesto: nombreVac(act), etapa: act.etapa } : null });
+  }
   pasoPost();
   $("dPost").hidden = false; document.body.style.overflow = "hidden";
-  setTimeout(function(){ $("pBus").focus(); }, 60);
+  setTimeout(function(){ (PO.elegido ? $("pVac") : $("pBus")).focus(); }, 60);
 }
 function cerrarPost(){ $("dPost").hidden = true; if($("ficha").hidden){ document.body.style.overflow = ""; } }
 function pasoPost(){
@@ -1220,10 +1242,12 @@ function pasoPost(){
   $("pCvL").innerHTML = e && e.cv ? 'Currículum nuevo <small>(opcional: reemplaza el que ya tiene)</small>' : 'Currículum <small>(opcional)</small>';
   if(e){ $("pElegido").innerHTML = tarjetaPost(e, -1, true); }
   $("mPost").hidden = true;
+  var oc = e && e.ocupado && !ME.admin; $("pEnviar").disabled = !!oc;
+  if(oc){ $("mPost").textContent = errTxt({ error: "ocupado", por: e.ocupado.por, puesto: e.ocupado.puesto, etapa: e.ocupado.etapa }); $("mPost").hidden = false; }
 }
 function chipProc(x){ return '<span class="chip c' + eIdx(x.etapa) + '">' + esc((vacPor(x.idVac) ? vacPor(x.idVac).title : x.puesto) + " · " + (x.gestor || "sin gestor") + " · " + x.etapa) + '</span>'; }
 function tarjetaPost(c, i, sel){
-  var act = (c.procesos || []).filter(function(x){ return activa(x); });
+  var act = (c.procesos || []).filter(function(x){ return activa(x) && !x.banco; });
   return '<div class="pc' + (sel ? " sel" : "") + '"><div class="pci"><b>' + esc(c.nombre + " " + c.apellido) + '</b> · ' + esc(c.id) + '<br>' + esc(c.tel || "sin teléfono") + (c.vive ? " · " + esc(c.vive) : "") +
     (c.cv ? " · tiene CV" : " · sin CV") +
     ((c.procesos || []).length ? '<div class="pcp">' + c.procesos.map(chipProc).join("") + '</div>' : '<div class="pcp"><span class="chip c4">Sin procesos</span></div>') +

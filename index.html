@@ -101,7 +101,18 @@
   .count b{color:var(--p-dark);font-weight:600}
   .count button{border:0;background:none;color:var(--p);font:inherit;font-weight:600;cursor:pointer;padding:0 0 0 6px;text-decoration:underline;text-underline-offset:2px}
   .empty .alt{display:block;margin:18px auto 0;font-size:14px;max-width:340px}
-  .empty .alt a{color:var(--green);font-weight:700}
+  .empty .alt button{display:inline;margin:0;border:0;background:none;padding:0;min-height:0;color:var(--p);font-weight:700;text-decoration:underline;font-size:inherit}
+  /* Banco de talento */
+  .banco{margin:22px 0 0;background:linear-gradient(135deg,#F1ECF9 0%,#E8F1F8 100%);border:1px solid #DCD0EE;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .banco[hidden]{display:none}
+  .bico{width:48px;height:48px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(80,48,134,.12)}
+  .bico svg{width:24px;height:24px;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .banco h2{margin:0 0 4px;font-size:19px;color:var(--p-dark)}
+  .banco p{margin:0;color:var(--mute);font-size:14.5px;max-width:560px}
+  .bbtn{background:var(--p);color:#fff;border-color:var(--p);font-weight:700;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;gap:8px}
+  .bbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .bbtn:hover{background:var(--p-dark)}
+  @media (min-width:760px){.banco{flex-direction:row;align-items:center;padding:24px 26px;gap:20px}.btx{flex:1}}
 
   /* Tarjetas */
   #list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -286,6 +297,12 @@
   </div>
   <p class="count" id="count"></p>
   <div id="list"></div>
+  <section class="banco" id="banco" hidden aria-labelledby="bancoT">
+    <div class="bico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+    <div class="btx"><h2 id="bancoT">¿No está la vacante que te interesa?</h2>
+    <p>Déjanos tu currículum y cuéntanos qué puesto o área buscas. Te tendremos en cuenta para las próximas vacantes.</p></div>
+    <button type="button" class="btn bbtn" id="bancoBtn">Aplicar aquí <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </section>
   <noscript>
     <div class="card">
       <h2>Aplica por WhatsApp</h2>
@@ -333,6 +350,7 @@
       <p class="fsub" id="fSub"></p>
       <p class="fprev" id="fPrev" hidden>Usamos los datos que escribiste antes. <button type="button" id="fPrevBtn">¿Es otra persona? Empezar en blanco</button></p>
       <form class="frm" id="frm" novalidate>
+        <div class="fld" data-f="interes" id="fldInt" hidden><label for="fInt">¿Qué puesto o área te interesa?</label><input type="text" id="fInt" autocomplete="off" maxlength="80" placeholder="Ej. Cocina, Recepción, Contabilidad" role="combobox" aria-expanded="false" aria-controls="il"><ul class="zl" id="il" role="listbox" hidden></ul><div class="err">Escribe el puesto o área que te interesa</div></div>
         <div class="row2">
           <div class="fld" data-f="nombre"><label for="fNom">Nombre</label><input type="text" id="fNom" autocomplete="given-name" autocapitalize="words"><div class="err">Escribe tu nombre</div></div>
           <div class="fld" data-f="apellido"><label for="fApe">Apellido</label><input type="text" id="fApe" autocomplete="family-name" autocapitalize="words"><div class="err">Escribe tu apellido</div></div>
@@ -585,7 +603,8 @@ function render(){
   var abierto = false, html = "";
   for(var i = 0; i < shown.length; i++){ html += card(shown[i], i, abierto); }
   document.getElementById("list").innerHTML = html || '<div class="empty">No encontramos vacantes con eso.<button type="button" data-clear="1">Ver todas las vacantes</button>' +
-    '<span class="alt">¿No está el puesto que buscas? <a href="' + esc(waLink(null, "¡Hola, equipo de intraRHecursos! Busco empleo y me gustaría dejarles mi currículum.")) + '" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y déjanos tu currículum para próximas vacantes.</span></div>';
+    (SCRIPT_URL ? '<span class="alt">¿No está el puesto que buscas? <button type="button" data-banco="1">Déjanos tu currículum aquí</button> y te tendremos en cuenta para próximas vacantes.</span></div>' :
+    '<span class="alt">¿No está el puesto que buscas? <a href="' + esc(waLink(null, "¡Hola, equipo de intraRHecursos! Busco empleo y me gustaría dejarles mi currículum.")) + '" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y déjanos tu currículum para próximas vacantes.</span></div>');
 }
 
 /* ---- Formulario propio (guarda en Drive/Hoja vía Apps Script) ---- */
@@ -600,7 +619,10 @@ function fGuardado(){ try{ return JSON.parse(sessionStorage.getItem("intra_cand"
 function fVaciar(){ for(var k in fIds){ fEl(fIds[k]).value = ""; } try{ sessionStorage.removeItem("intra_cand"); }catch(e){} fEl("fPrev").hidden = true; fEl("fNom").focus(); }
 function openForm(v, btn){
   fv = v; fBtnOrigen = btn; fFile = null;
-  fEl("fSub").textContent = v.title + " · " + v.zone + (v.lugar ? " (" + v.lugar + ")" : "");
+  var banco = !!v.banco;
+  fEl("fTitle").textContent = banco ? "Déjanos tu currículum" : "Envía tu currículum";
+  fEl("fSub").textContent = banco ? "Te tendremos en cuenta para próximas vacantes." : v.title + " · " + v.zone + (v.lugar ? " (" + v.lugar + ")" : "");
+  fEl("fldInt").hidden = !banco; fEl("fInt").value = banco && st.q ? st.q : "";
   fEl("fbody").hidden = false; fEl("fDone").hidden = true;
   fEl("fMsg").hidden = true; fEl("fSend").disabled = false; fEl("fSend").textContent = "Enviar mi currículum";
   var g = fGuardado();
@@ -697,6 +719,7 @@ fEl("frm").addEventListener("submit", function(e){
   /* Si escribió la zona sin tilde o en minúscula ("higuey"), se guarda tal como está en la lista ("Higüey") para que el filtro del Excel funcione */
   var zr = zResolver(d.vive); var zAmbigua = !!d.vive && !zr; if(zr){ d.vive = zr; fEl("fViv").value = zr; }
   function marca(k, bad){ var box = document.querySelector('#frm .fld[data-f="' + k + '"]'); box.classList[bad ? "add" : "remove"]("bad"); if(bad && !malo){ malo = box; } }
+  if(fv.banco){ d.interes = fEl("fInt").value.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""); marca("interes", !d.interes); }
   marca("nombre", !d.nombre); marca("apellido", !d.apellido);
   marca("telefono", d.telefono.replace(/\D/g, "").length < 7);
   marca("correo", d.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo));
@@ -704,18 +727,20 @@ fEl("frm").addEventListener("submit", function(e){
   marca("vive", !d.vive || zAmbigua);
   if(!fFile){ fEl("cvErr").textContent = "Adjunta tu currículum"; } marca("cv", !fFile);
   if(malo){ var i = malo.querySelector("input"); if(i && i.type !== "file"){ i.focus(); } else { malo.scrollIntoView({ block: "center" }); } return; }
-  try{ sessionStorage.setItem("intra_cand", JSON.stringify(d)); }catch(x){}
+  try{ var gd = {}; for(var kk in fIds){ gd[kk] = d[kk]; } sessionStorage.setItem("intra_cand", JSON.stringify(gd)); }catch(x){}
   var btn = fEl("fSend"); btn.disabled = true; btn.textContent = "Enviando… no cierres esta ventana"; fEl("fMsg").hidden = true;
   leerArchivo(fFile, function(a){
     if(!a){ return fError("No pudimos leer el archivo. Prueba con otro."); }
-    d.puesto = fv.title; d.zona = fv.zone; d.cat = fv.cat || ""; d.lugar = fv.lugar || ""; d.id = fv.id || ""; d.archivo = a.b64; d.tipo = a.tipo; d.nombreArchivo = a.nombre; d.web = fEl("fWeb").value;
+    d.puesto = fv.title; d.zona = fv.zone; d.cat = fv.cat || ""; d.lugar = fv.lugar || ""; d.id = fv.id || "";
+    if(fv.banco){ d.general = 1; d.puesto = "Banco de talento"; d.zona = ""; d.id = ""; } d.archivo = a.b64; d.tipo = a.tipo; d.nombreArchivo = a.nombre; d.web = fEl("fWeb").value;
     var x = new XMLHttpRequest();
     x.open("POST", SCRIPT_URL, true);
     x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
     x.timeout = 120000;
     x.onload = function(){
       var r = {}; try{ r = JSON.parse(x.responseText); }catch(err){}
-      if(r.ok){ fEl("fbody").hidden = true; fEl("fDone").hidden = false; fEl("fDoneTx").textContent = "¡Gracias, " + (d.nombre.split(" ")[0] || "") + "! Ya tenemos tu currículum para " + fv.title + " (" + (fv.lugar || fv.zone) + ")."; }
+      if(r.ok){ fEl("fbody").hidden = true; fEl("fDone").hidden = false; fEl("fDoneTx").textContent = "¡Gracias, " + (d.nombre.split(" ")[0] || "") + "! " + (fv.banco ? "Guardamos tu currículum en nuestro banco de talento para " + d.interes + "." : "Ya tenemos tu currículum para " + fv.title + " (" + (fv.lugar || fv.zone) + ").");
+        fEl("fDoneTx2").textContent = fv.banco ? "Cuando tengamos una vacante que encaje contigo, te escribiremos por WhatsApp o te llamaremos." : "Nuestro equipo de Talento revisará tu perfil. Si encaja con la vacante, te escribiremos por WhatsApp o te llamaremos."; }
       else if(r.error === "muy_grande"){ fError("El archivo pesa demasiado. Prueba con una foto o un PDF más liviano."); }
       else if(r.error === "formato"){ fError("Ese formato no sirve. Usa PDF, Word o una foto."); }
       else { fError(); }
@@ -734,6 +759,38 @@ fEl("fClose").addEventListener("click", closeForm);
 fEl("fX").addEventListener("click", closeForm);
 fsheet.addEventListener("click", function(e){ if(e.target === fsheet){ closeForm(); } });
 document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.keyCode === 27) && !fsheet.hidden){ closeForm(); } });
+
+/* ---- Banco de talento: "¿No está la vacante que te interesa?" ---- */
+var AREAS = ["Administración y oficina","Agricultura y agroindustria","Almacén e inventario","Auditoría","Banca y seguros","Bares y bebidas","Belleza y estética","Bienes raíces","Calidad","Call center y atención telefónica","Choferes y conducción","Cocina","Compras y abastecimiento","Comunicación y relaciones públicas","Construcción y obras","Diseño de interiores","Diseño gráfico y creativo","E-commerce y ventas en línea","Educación y formación","Electricidad y electrónica","Enfermería","Eventos y entretenimiento","Farmacia","Finanzas y contabilidad","Gerencia y supervisión","Hotelería y villas","Housekeeping y limpieza","Ingeniería y arquitectura","Legal","Mantenimiento","Manufactura y producción","Marketing","Mecánica","Medicina y salud","Pasantías","Recepción","Recursos humanos","Restaurantes y alimentos","Seguridad","Servicios domésticos","Tecnología e informática","Telecomunicaciones","Tiendas y atención al cliente","Transporte y logística","Turismo y viajes","Ventas"];
+function abrirBanco(btn){ openForm({ title: "Banco de talento", zone: "", banco: true }, btn); setTimeout(function(){ try{ fEl("fInt").focus(); }catch(e){} }, 60); }
+fEl("bancoBtn").addEventListener("click", function(){ abrirBanco(this); });
+document.getElementById("list").addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest("[data-banco]") : null; if(b){ abrirBanco(b); } });
+(function(){
+  var il = fEl("il"), inp = fEl("fInt"), sel = -1;
+  function lista(){
+    var q = norm(inp.value.replace(/^\s+|\s+$/g, "")), vistos = {}, out = [];
+    AREAS.concat(VACANTES.map(function(v){ return v.title; })).forEach(function(t){
+      var k = norm(t); if(!vistos[k] && (!q || k.indexOf(q) > -1)){ vistos[k] = 1; out.push(t); }
+    });
+    return out.slice(0, 40);
+  }
+  function pintar(){
+    var out = lista(); sel = -1;
+    il.innerHTML = out.map(function(t){ return '<li role="option">' + esc(t) + '</li>'; }).join("") + (inp.value.trim() && !out.some(function(t){ return norm(t) === norm(inp.value.trim()); }) ? '<li class="none">También puedes dejarlo como lo escribiste</li>' : "");
+    il.hidden = !il.innerHTML; inp.setAttribute("aria-expanded", il.hidden ? "false" : "true");
+  }
+  function cerrar(){ il.hidden = true; inp.setAttribute("aria-expanded", "false"); }
+  inp.addEventListener("focus", pintar); inp.addEventListener("input", pintar);
+  inp.addEventListener("keydown", function(e){
+    var items = il.querySelectorAll("li:not(.none)");
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if(!items.length){ return; } sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; [].forEach.call(items, function(li, j){ li.className = j === sel ? "on" : ""; }); items[sel].scrollIntoView({ block: "nearest" }); }
+    else if(e.key === "Enter" && !il.hidden){ e.preventDefault(); if(sel > -1){ inp.value = items[sel].textContent; } cerrar(); }
+    else if(e.key === "Escape"){ e.stopPropagation(); cerrar(); }
+  });
+  il.addEventListener("mousedown", function(e){ e.preventDefault(); });
+  il.addEventListener("click", function(e){ var li = e.target.closest ? e.target.closest("li") : e.target; if(li && li.className !== "none"){ inp.value = li.textContent; cerrar(); inp.parentNode.classList.remove("bad"); } });
+  inp.addEventListener("blur", function(){ setTimeout(cerrar, 150); });
+})();
 
 /* ---- Ventana "elige tu correo" ---- */
 var sheet = document.getElementById("sheet"), lastBtn = null, cur = null;
@@ -802,6 +859,7 @@ function init(){
   document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
   document.getElementById("footWa").href = dudas;
   try{ document.getElementById("anio").textContent = new Date().getFullYear(); }catch(e){}
+  try{ document.getElementById("banco").hidden = !SCRIPT_URL; }catch(e){}
   try{ var tactil = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
        if(!tactil){ document.documentElement.classList.add("escritorio"); } }catch(e){}
   document.getElementById("topWa").innerHTML = ICON_WA + "<span>¿Dudas? Escríbenos</span>"; document.getElementById("topWa").href = dudas;
