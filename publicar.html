@@ -200,6 +200,42 @@
   .cn.ir:hover{background:var(--p-soft);color:var(--p)}
 
   /* ===== Tablero de candidatos ===== */
+  .lbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+  .etabs{display:flex;gap:6px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+  .etabs::-webkit-scrollbar{display:none}
+  .etabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .etabs button b{font-weight:700;color:var(--p-dark)}
+  .etabs button[aria-selected="true"]{background:var(--p);border-color:var(--p);color:#fff}
+  .etabs button[aria-selected="true"] b{color:#fff}
+  .etabs .dot{width:8px;height:8px}
+  .vtog{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;flex:none}
+  .vtog button{border:0;background:none;border-radius:7px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+  .vtog button[aria-pressed="true"]{background:var(--p-soft);color:var(--p)}
+  .ll{display:flex;flex-direction:column;gap:8px}
+  .ll[hidden],.kb[hidden]{display:none}
+  .lr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .lr:hover{border-color:var(--p-line);box-shadow:0 4px 12px rgba(46,26,85,.08)}
+  .lr.lbloq{background:#FBF7F7;border-style:dashed}
+  .lmain{flex:1;min-width:0}
+  .lmain .ln{font-weight:700;color:var(--p-dark);font-size:14.5px}
+  .lmain .lv{font-size:13px;color:var(--p);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lmain .lm{font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:2px}
+  .lmain .lm .i{width:13px;height:13px;vertical-align:-2px}
+  .lb{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px}
+  .lb.r{background:#FDECEC;color:#A11C1C}
+  .lb.a{background:#FFF4D6;color:#7A5A00}
+  .lb.g{background:#E8F0FE;color:#1A4FA0}
+  .lact{display:flex;align-items:center;gap:6px;flex:none}
+  .lest{border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;font-size:13px;font-weight:600;background:#fff;color:var(--p-dark);cursor:pointer;min-width:132px}
+  .lest.c0{border-color:#9DBBF0;background:#EEF4FF}.lest.c1{border-color:#EBCB8B;background:#FFF8E8}.lest.c2{border-color:#C9B3EE;background:#F5EFFF}.lest.c3{border-color:#9FD4B3;background:#EEFAF2}.lest.c4{border-color:#D5D2DC;background:#F5F4F7}
+  .lest:disabled{opacity:.6;cursor:not-allowed}
+  .lact .lib{flex:none;padding:0;min-height:0;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--p-dark);text-decoration:none}
+  .lib:hover{border-color:var(--p-line);background:var(--p-soft)}
+  .lib svg{width:18px;height:18px}
+  .lib.lwa{background:#E9F8EF;border-color:#BFE8CF;color:#0B7A3E}
+  .lib.lwa svg{fill:#0B7A3E}
+  .lvac{padding:28px 10px;text-align:center;color:var(--mute);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:12px}
+  @media (max-width:640px){ .lr{flex-wrap:wrap;padding:12px} .lact{width:100%} .lest{flex:1} .vtog{margin-left:auto} }
   .bcnt{margin:0 0 10px;color:var(--mute);font-size:13px}
   .blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
   .bc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(46,26,85,.05);transition:box-shadow .15s,border-color .15s}
@@ -397,7 +433,7 @@
 
   <section id="crm" hidden>
     <div class="head">
-      <div><h1>Candidatos</h1><p>Arrastra cada tarjeta a su etapa (en el celular, cámbiala desde la ficha). Toca una tarjeta para ver el CV, los datos y todo su historial.</p></div>
+      <div><h1>Candidatos</h1><p id="kAyuda">Cambia la etapa desde cada fila, escribe por WhatsApp o abre el CV sin salir de la lista.</p></div>
       <button class="btn ok" id="bPost" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>Postular candidato</button>
     </div>
     <div class="ktools">
@@ -406,6 +442,9 @@
       <select id="kGes" aria-label="Gestor" hidden><option value="">Todos los gestores</option></select>
       <button class="ab" id="kRec" type="button" title="Actualizar" aria-label="Actualizar tablero"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
     </div>
+    <div class="lbar" id="lbar"><div class="etabs" id="etabs" role="tablist" aria-label="Etapa"></div>
+      <div class="vtog" role="group" aria-label="Vista"><button type="button" data-vk="lista" aria-pressed="true">Lista</button><button type="button" data-vk="tablero" aria-pressed="false">Tablero</button></div></div>
+    <div class="ll" id="ll"></div>
     <div class="kb" id="kb"><div class="kload">Cargando candidatos…</div></div>
   </section>
 
@@ -990,8 +1029,14 @@ function pintarKb(){
   KB.sort(function(a, b){ return (b.s.postulo || 0) - (a.s.postulo || 0); });
   if(!mios.length && fv === "BANCO"){ $("kb").innerHTML = '<div class="kload">Nadie en el banco de talento todavía.</div>'; return; }
   if(!mios.length){
+    $("ll").hidden = true; $("kb").hidden = false;
     $("kb").innerHTML = '<div class="kload">Todavía no tienes candidatos. Cuando alguien aplique a tus vacantes, aparecerá aquí en <b>Nuevo</b>. También puedes tocar <b>Postular candidato</b>.</div>'; return;
   }
+  var lista = modoK === "lista";
+  $("ll").hidden = !lista; $("kb").hidden = lista; $("lbar").style.display = "";
+  $("etabs").hidden = !lista;
+  $("kAyuda").textContent = lista ? "Cambia la etapa desde cada fila, escribe por WhatsApp o abre el CV sin salir de la lista." : "Arrastra cada tarjeta a su etapa (en el celular, cámbiala desde la ficha). Toca una tarjeta para ver el CV y su historial.";
+  if(lista){ pintarLista(q || fv || fg); return; }
   $("kb").innerHTML = ETAPAS.map(function(et, ei){
     var items = [];
     KB.forEach(function(x, i){ if(x.s.etapa === et){ items.push(tarjeta(x, i, !fv || fv === "BANCO")); } });
@@ -999,6 +1044,67 @@ function pintarKb(){
       '<div class="kl" data-etapa="' + esc(et) + '">' + (items.join("") || '<p class="kvac">' + (q || fv || fg ? "Nadie con este filtro" : "Sin candidatos") + '</p>') + '</div></div>';
   }).join("");
 }
+/* ===== Vista Lista: una fila por candidato, con etapa, WhatsApp y CV a mano ===== */
+var modoK = "lista", etapaL = "act";
+try{ modoK = localStorage.getItem("intra_modo") || "lista"; }catch(x){}
+var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.89-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>';
+var DOC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4M10 17h4"/></svg>';
+function pintarLista(hayFiltro){
+  var cuenta = { act: 0, todos: KB.length };
+  ETAPAS.forEach(function(e){ cuenta[e] = 0; });
+  KB.forEach(function(x){ cuenta[x.s.etapa] = (cuenta[x.s.etapa] || 0) + 1; if(activa(x.s)){ cuenta.act++; } });
+  var tabs = [["act", "Activos"]].concat(ETAPAS.map(function(e){ return [e, e]; })).concat([["todos", "Todos"]]);
+  $("etabs").innerHTML = tabs.map(function(t){
+    var ei = ETAPAS.indexOf(t[0]);
+    return '<button type="button" role="tab" data-et2="' + esc(t[0]) + '" aria-selected="' + (etapaL === t[0] ? "true" : "false") + '">' + (ei > -1 ? '<i class="dot e' + ei + '"></i>' : "") + esc(t[1]) + ' <b>' + (cuenta[t[0]] || 0) + '</b></button>';
+  }).join("");
+  var filas = [];
+  KB.forEach(function(x, i){
+    var ok = etapaL === "todos" || (etapaL === "act" ? activa(x.s) : x.s.etapa === etapaL);
+    if(ok){ filas.push(i); }
+  });
+  /* Primero lo que pide atención: Nuevo, luego En revisión, Entrevista…; dentro, lo más reciente arriba */
+  filas.sort(function(a, b){ var ea = ETAPAS.indexOf(KB[a].s.etapa), eb = ETAPAS.indexOf(KB[b].s.etapa); return ea - eb || (KB[b].s.postulo || 0) - (KB[a].s.postulo || 0); });
+  if(!filas.length){ $("ll").innerHTML = '<div class="lvac">' + (hayFiltro ? "Nadie con este filtro." : "No hay candidatos en esta etapa.") + '</div>'; return; }
+  $("ll").innerHTML = filas.map(function(i){ return filaLista(KB[i], i); }).join("");
+}
+function filaLista(x, i){
+  var c = x.c, s = x.s, bl = bloqueado(s), otros = otrosActivos(s), ei = eIdx(s.etapa);
+  var dig = (c.tel || "").replace(/\D/g, ""), wa = dig.length === 10 ? "1" + dig : dig;
+  var m = mensajes(c, s)[tipoPorEtapa(s)];
+  var badges = (s.bloqueo ? '<span class="lb r">' + (ME.admin ? "Activo con " : "Ocupado por ") + esc(s.bloqueo.por) + '</span>' : otros.length ? '<span class="lb r" title="' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "administración") + ")"; }).join("; ")) + '">En otro proceso</span>' : "") +
+    (s.veces > 1 ? '<span class="lb a">Aplicó ' + s.veces + ' veces</span>' : "") + (s.alerta ? '<span class="lb a" title="Revisa la ficha">¿Duplicado?</span>' : "") +
+    (ME.admin && s.gestor ? '<span class="lb g">' + esc(s.gestor) + '</span>' : "");
+  return '<div class="lr' + (bl ? " lbloq" : "") + '" data-k="' + i + '" tabindex="0">' +
+    '<div class="lmain"><div class="ln">' + esc(c.nombre + " " + c.apellido) + '</div>' +
+    '<div class="lv">' + esc(nombreVac(s)) + '</div>' +
+    '<div class="lm"><span>' + ico(I.pin) + ' ' + esc(c.vive || "—") + '</span><span>' + esc(fechaCorta(s.postulo)) + '</span>' + badges + '</div></div>' +
+    '<div class="lact">' +
+      '<select class="lest c' + ei + '" data-lk="' + i + '" aria-label="Etapa de ' + esc(c.nombre) + '"' + (bl ? " disabled" : "") + '>' + ETAPAS.map(function(e){ return '<option' + (e === s.etapa ? " selected" : "") + '>' + esc(e) + '</option>'; }).join("") + '</select>' +
+      (dig ? '<a class="lib lwa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(m.texto) + '" target="_blank" rel="noopener" title="WhatsApp: ' + esc(m.t) + '" aria-label="Escribir por WhatsApp">' + WA_SVG + '</a>' : "") +
+      '<button class="lib" type="button" data-lver="' + i + '" title="Ver CV y ficha" aria-label="Ver CV y ficha">' + DOC_SVG + '</button>' +
+    '</div></div>';
+}
+$("etabs").addEventListener("click", function(e){ var b = e.target.closest("[data-et2]"); if(b){ etapaL = b.getAttribute("data-et2"); pintarKb(); } });
+document.querySelector(".vtog").addEventListener("click", function(e){
+  var b = e.target.closest("[data-vk]"); if(!b){ return; }
+  modoK = b.getAttribute("data-vk"); try{ localStorage.setItem("intra_modo", modoK); }catch(x){}
+  [].forEach.call(this.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  pintarKb();
+});
+$("ll").addEventListener("change", function(e){
+  var sel = e.target.closest("[data-lk]"); if(!sel){ return; }
+  var x = KB[Number(sel.getAttribute("data-lk"))]; if(x){ moverEtapa(x.s, sel.value); }
+});
+$("ll").addEventListener("click", function(e){
+  if(e.target.closest("select, a")){ return; }
+  var v = e.target.closest("[data-lver]"), r = e.target.closest(".lr");
+  var k = v ? v.getAttribute("data-lver") : r ? r.getAttribute("data-k") : null;
+  if(k !== null){ abrirFicha(KB[Number(k)]); }
+});
+$("ll").addEventListener("keydown", function(e){ var r = e.target.closest(".lr"); if(r && e.target === r && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); abrirFicha(KB[Number(r.getAttribute("data-k"))]); } });
+try{ [].forEach.call(document.querySelectorAll(".vtog button"), function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-vk") === modoK ? "true" : "false"); }); }catch(x){}
+
 function tarjeta(x, i, conPuesto){
   var c = x.c, s = x.s, otros = otrosActivos(s), bl = bloqueado(s);
   return '<article class="kc' + (bl ? " kbloq" : "") + '" draggable="' + (bl ? "false" : "true") + '" tabindex="0" data-k="' + i + '" aria-label="' + esc(c.nombre + " " + c.apellido) + '">' +
@@ -1007,7 +1113,7 @@ function tarjeta(x, i, conPuesto){
     '<div class="km">' + ico(I.pin) + esc(c.vive || "—") + ' · ' + esc(fechaCorta(s.postulo)) + '</div>' +
     '<div class="kf">' + (s.bloqueo ? '<span class="ko" title="' + esc("Activo con " + s.bloqueo.por + ": " + s.bloqueo.puesto + " · " + s.bloqueo.etapa) + '">' + (ME.admin ? "Activo con " : "Ocupado por ") + esc(s.bloqueo.por) + '</span>' : otros.length ? '<span class="ko" title="' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "sin gestor") + ", " + o.etapa + ")"; }).join("; ")) + '">En otro proceso' + (otros.length > 1 ? " (" + otros.length + ")" : "") + '</span>' : "") +
       (ME.admin && s.gestor ? '<span class="kr">' + esc(s.gestor) + '</span>' : "") +
-      (s.veces > 1 ? '<span class="kx">Aplicó ' + s.veces + ' veces</span>' : "") + '<span>' + esc(c.id) + '</span></div>' +
+      (s.veces > 1 ? '<span class="kx">Aplicó ' + s.veces + ' veces</span>' : "") + '</div>' +
   '</article>';
 }
 
