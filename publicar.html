@@ -235,6 +235,8 @@
   .fbody{flex:1;overflow:auto;display:grid;grid-template-columns:400px minmax(0,1fr)}
   .fizq{padding:16px 18px;border-right:1px solid var(--line);overflow:auto}
   .fder{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+  .fmsgsel{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+  .fmsgsel select{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;font-size:13px;background:#fff;color:var(--ink)}
   .fcont{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
   .fcont .btn{min-height:36px;padding:0 12px;font-size:13.5px}
   .btn.wa{background:#0B7A3E;border-color:#0B7A3E}
@@ -512,6 +514,36 @@ function enlaceCorreo(para, asunto, cuerpo){
   if(esCelular()){ return "mailto:" + para + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo); }
   return "https://mail.google.com/mail/?authuser=" + encodeURIComponent(CUENTA_CORREO) + "&view=cm&fs=1&to=" + encodeURIComponent(para) +
     "&su=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+}
+/* ===== Mensajes predeterminados para escribirle al candidato (WhatsApp y correo) =====
+   Cambian según la etapa; el gestor puede elegir otro en "Mensaje". Cierre de la casa: ¡Un saludo Super Gente! */
+var msgTipo = "", WA_EMPRESA = "849-452-4751", WEB_VACANTES = "https://intrarh.github.io/vacantes/";
+function firmaNombre(){ return ME.nombre && ME.nombre !== "Administración" ? ME.nombre : ""; }
+function firmaCorreo(){ return (firmaNombre() ? firmaNombre() + "\n" : "") + "Equipo de Talento · intraRHecursos\nWhatsApp: " + WA_EMPRESA + " · " + CUENTA_CORREO; }
+function tipoPorEtapa(s){ return !s ? "recibido" : ({ "Entrevista": "entrevista", "Contratado": "seleccionado", "Descartado": "gracias" })[s.etapa] || "recibido"; }
+function mensajes(c, s){
+  var n = (c.nombre || "").split(" ")[0] || "", v = s ? vacPor(s.idVac) : null;
+  var puesto = v ? v.title : (s ? s.puesto : "la vacante"), lugar = v ? (v.lugar || v.zone) : "";
+  var vac = (v || s ? "la vacante de " : "") + puesto + (lugar ? " en " + lugar : "");
+  var yo = firmaNombre() ? "Te escribe " + firmaNombre() + ", del equipo de Talento de intraRHecursos." : "Te escribimos del equipo de Talento de intraRHecursos.";
+  var hola = "¡Hola, " + n + "! " + yo + "\n\n", fin = "\n\n¡Un saludo Super Gente!";
+  return {
+    recibido: { t: "Recibimos tu postulación", asunto: "Recibimos tu postulación: " + puesto,
+      texto: hola + "Gracias por postularte a " + vac + ". Ya tenemos tu currículum y estamos revisando tu perfil." +
+        "\n\n¿Tienes unos minutos esta semana para conversar? Respóndenos por aquí y coordinamos." + fin },
+    entrevista: { t: "Invitar a entrevista", asunto: "Entrevista: " + puesto + " · intraRHecursos",
+      texto: hola + "¡Tenemos buenas noticias! Tu perfil avanzó en el proceso para " + vac + " y nos gustaría entrevistarte." +
+        "\n\n¿Qué día y hora te quedan mejor? Si puedes, indícanos dos opciones y te confirmamos." + fin },
+    datos: { t: "Pedir información o documentos", asunto: "Información para tu postulación: " + puesto,
+      texto: hola + "Seguimos avanzando con tu postulación a " + vac + ". Para continuar necesitamos que nos envíes por aquí:" +
+        "\n\n- \n- \n\nCualquier duda, estamos para ayudarte." + fin },
+    seleccionado: { t: "¡Fue seleccionado/a!", asunto: "¡Felicidades! " + puesto + " · intraRHecursos",
+      texto: hola + "¡Felicidades! Nos alegra mucho contarte que quedaste para " + vac + "." +
+        "\n\nEn breve te contactamos con los próximos pasos para tu ingreso. ¡Bienvenido/a a la familia!" + fin },
+    gracias: { t: "Agradecer y cerrar el proceso", asunto: "Tu postulación a " + puesto + " · intraRHecursos",
+      texto: hola + "Gracias por tu interés en " + vac + " y por el tiempo que nos dedicaste. En esta ocasión seguimos con otros perfiles, pero tu currículum queda guardado para futuras oportunidades." +
+        "\n\nTe invitamos a ver nuestras vacantes en " + WEB_VACANTES + fin }
+  };
 }
 function errTxt(r){
   if(r.error === "ocupado"){ return "Este candidato está activo con " + (r.por || "otro gestor") + (r.puesto ? " (" + r.puesto + " · " + r.etapa + ")" : "") + ". No puedes usarlo hasta que " + (r.por || "ese gestor") + " lo descarte o lo contrate."; }
@@ -967,7 +999,7 @@ function moverEtapa(s, etapa, silencio){
 var histTodo = false;
 function abrirFicha(x){
   if(!x){ return; }
-  F = { idCand: x.c.id, idVac: x.s.idVac, puesto: x.s.puesto }; fSucio = false; histTodo = false;
+  F = { idCand: x.c.id, idVac: x.s.idVac, puesto: x.s.puesto }; fSucio = false; histTodo = false; msgTipo = "";
   $("velo2").hidden = false; $("ficha").hidden = false; document.body.style.overflow = "hidden";
   pintarFicha();
   if(window.innerWidth >= 900){ cargarCv(); } else { cvBoton(); }
@@ -983,10 +1015,12 @@ function pintarFicha(){
   if(s){ F.idVac = s.idVac; F.puesto = s.puesto; }
   $("fNom").innerHTML = esc(c.nombre + " " + c.apellido) + '<small>' + esc(c.id) + '</small>';
   var dig = c.tel.replace(/\D/g, ""), wa = dig.length === 10 ? "1" + dig : dig;
-  var msg = "Hola " + c.nombre.split(" ")[0] + ", te escribimos de intraRHecursos por tu postulación" + (s ? " a " + (vacPor(s.idVac) ? vacPor(s.idVac).title : s.puesto) : "") + ".";
-  var h = '<div class="fcont">' +
-    (dig ? '<a class="btn wa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="tel:+' + wa + '">Llamar</a>' : "") +
-    (c.correo ? '<a class="btn sec" href="' + esc(enlaceCorreo(c.correo, s ? "Tu postulación a " + (vacPor(s.idVac) ? vacPor(s.idVac).title : s.puesto) + " · intraRHecursos" : "intraRHecursos", msg)) + '"' + (esCelular() ? "" : ' target="_blank" rel="noopener"') + '>Correo</a>' : "") + '</div>' +
+  var MS = mensajes(c, s), tipo = MS[msgTipo] ? msgTipo : tipoPorEtapa(s), m = MS[tipo];
+  var h = '<div class="fmsgsel"><label for="fMsgTipo">Mensaje</label><select id="fMsgTipo">' + Object.keys(MS).map(function(k){
+      return '<option value="' + k + '"' + (k === tipo ? " selected" : "") + '>' + esc(MS[k].t) + (k === tipoPorEtapa(s) ? " (según su etapa)" : "") + '</option>'; }).join("") + '</select></div>' +
+    '<div class="fcont">' +
+    (dig ? '<a class="btn wa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(m.texto) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="tel:+' + wa + '">Llamar</a>' : "") +
+    (c.correo ? '<a class="btn sec" href="' + esc(enlaceCorreo(c.correo, m.asunto, m.texto + "\n\n" + firmaCorreo())) + '"' + (esCelular() ? "" : ' target="_blank" rel="noopener"') + '>Correo</a>' : "") + '</div>' +
     '<dl class="fd"><dt>Teléfono</dt><dd>' + esc(c.tel || "—") + '</dd><dt>Correo</dt><dd>' + esc(c.correo || "—") + '</dd><dt>Vive en</dt><dd>' + esc(c.vive || "—") + '</dd>' +
     '<dt>Primera vez</dt><dd>' + esc(fechaLarga(c.primera)) + '</dd><dt>Última vez</dt><dd>' + esc(fechaLarga(c.ultima)) + '</dd></dl>';
   /* Aviso: está activo en otro proceso (de otro gestor o de otra vacante) */
@@ -1078,6 +1112,7 @@ $("fIzq").addEventListener("click", function(e){
   }
   if(e.target.id === "fGuardar"){ guardarFicha(); }
 });
+$("fIzq").addEventListener("change", function(e){ if(e.target.id === "fMsgTipo"){ msgTipo = e.target.value; var g = fSucio, n = $("fNotas") ? $("fNotas").value : ""; pintarFicha(); if($("fNotas")){ $("fNotas").value = n; } if(g){ fSucio = true; if($("fGuardar")){ $("fGuardar").disabled = false; } } } });
 $("fIzq").addEventListener("input", function(e){ if(e.target.id === "fNotas"){ fSucio = true; $("fGuardar").disabled = false; $("fEst").textContent = "Cambios sin guardar"; } });
 $("fIzq").addEventListener("keydown", function(e){ if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); guardarFicha(); } });
 function guardarFicha(cb){
