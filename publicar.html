@@ -269,6 +269,13 @@
   .cvbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.12);background:#fff}
   .cvmsg{color:var(--mute);text-align:center;font-size:13.5px;max-width:320px}
   @media (max-width:900px){ .fbody{display:block;overflow:auto} .fizq{overflow:visible;border-right:0;border-bottom:1px solid var(--line)} .fder{min-height:0} .cvbox{min-height:260px} .cvbox iframe{min-height:70vh} }
+  .tfld{position:relative}
+  .tl{position:absolute;left:0;right:0;top:100%;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid var(--p-line);border-radius:12px;max-height:230px;overflow:auto;box-shadow:0 10px 24px rgba(46,26,85,.14)}
+  .tl[hidden]{display:none}
+  .tl li{padding:9px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+  .tl li:hover,.tl li.on{background:var(--p-soft)}
+  .tl li.none{color:var(--mute);cursor:default;background:none;font-size:13px}
+  .tl li b{color:var(--p)}
   .quien{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--p-dark);background:#F3F0F8;border-radius:999px;padding:4px 11px;white-space:nowrap}
   .quien i{width:8px;height:8px;border-radius:50%;background:var(--green)}
   .pill.ges{background:#E8F0FE;color:#1A4FA0}
@@ -396,7 +403,7 @@
           <input type="text" id="vZonaOtra" placeholder="Escribe la zona" style="margin-top:6px" hidden></div>
         <div class="fld"><label class="l" for="vLug">Lugar <small>(opcional)</small></label><input type="text" id="vLug" maxlength="60" placeholder="Ej. Cap Cana" autocomplete="off"></div>
       </div>
-      <div class="fld"><label class="l" for="vTipo">Tipo de trabajo</label><select id="vTipo"></select></div>
+      <div class="fld tfld"><label class="l" for="vTipo">Tipo de trabajo <small>(escribe o elige un área)</small></label><input type="text" id="vTipo" maxlength="60" autocomplete="off" placeholder="Ej. Ventas, Contabilidad, Cocina…" role="combobox" aria-expanded="false" aria-controls="tl"><ul class="tl" id="tl" role="listbox" hidden></ul></div>
       <div class="fld" id="fldGes" hidden><label class="l" for="vGes">Gestor <small>(quién maneja esta vacante y sus candidatos)</small></label><select id="vGes"></select></div>
       <div class="fld"><label class="l" for="vReq">Requisitos <small>(uno por línea)</small><span class="cnt" id="reqCnt"></span></label>
         <textarea id="vReq" placeholder="Bachiller.&#10;Experiencia en caja.&#10;Residir en Verón, Bávaro o Punta Cana."></textarea>
@@ -691,12 +698,10 @@ function abrir(v, duplicar){
   $("tVac").textContent = duplicar ? "Duplicar vacante" : (v ? "Editar vacante" : "Nueva vacante");
   var zonas = zonasTodas();
   $("vZona").innerHTML = zonas.map(function(z){ return '<option>' + esc(z) + '</option>'; }).join("") + '<option value="__otra">Otra zona…</option>';
-  var tipos = (DATA.tipos || []).slice();
-  if(v && v.cat && tipos.indexOf(v.cat) < 0){ tipos.push(v.cat); }
-  $("vTipo").innerHTML = tipos.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join("");
+  tCerrar();
   $("vTit").value = v ? v.title + (duplicar ? " (copia)" : "") : "";
   $("vZona").value = v ? v.zone : ($("fZona").value || zonas[0]); $("vZonaOtra").hidden = true; $("vZonaOtra").value = "";
-  $("vLug").value = v ? v.lugar : ""; $("vTipo").value = v && v.cat ? v.cat : tipos[0];
+  $("vLug").value = v ? v.lugar : ""; $("vTipo").value = v && v.cat ? v.cat : "";
   $("fldGes").hidden = !ME.admin;
   if(ME.admin){
     var gs = GES.slice(); if(v && v.gestor && gs.indexOf(v.gestor) < 0){ gs.push(v.gestor); }
@@ -729,6 +734,53 @@ function vista(){
 }
 $("fVac").addEventListener("input", function(){ sucio = true; $("bCancelar").textContent = "Cancelar"; $("mVac").hidden = true; vista(); });
 $("fVac").addEventListener("change", vista);
+/* ---- Tipo de trabajo: se escribe y salen sugerencias (como "¿Dónde vives?" en la página de candidatos) ---- */
+var tSel = -1;
+function tiposTodos(){
+  var out = [], ks = {};
+  (DATA.tipos || []).concat(DATA.vacantes.map(function(v){ return v.cat; })).forEach(function(t){
+    t = String(t || "").trim(); var k = norm(t); if(t && !ks[k]){ ks[k] = 1; out.push(t); }
+  });
+  return out.sort(function(a, b){ return a.localeCompare(b, "es"); });
+}
+function tPintar(){
+  var raw = $("vTipo").value.trim(), q = norm(raw), lista = tiposTodos(), out = [];
+  lista.forEach(function(t){ if(!q || norm(t).indexOf(q) > -1){ out.push(t); } });
+  tSel = -1;
+  var exacto = out.some(function(t){ return norm(t) === q; });
+  $("tl").innerHTML = out.map(function(t){
+    var n = norm(t), k = q ? n.indexOf(q) : -1;
+    var txt = k > -1 && q ? esc(t.slice(0, k)) + "<b>" + esc(t.slice(k, k + q.length)) + "</b>" + esc(t.slice(k + q.length)) : esc(t);
+    return '<li role="option" data-t="' + esc(t) + '">' + txt + '</li>';
+  }).join("") + (raw && !exacto ? '<li class="none">' + (out.length ? "O deja “" + esc(raw) + "” como un área nueva" : "No está en la lista: se guardará “" + esc(raw) + "” como un área nueva") + '</li>' : "");
+  $("tl").hidden = !$("tl").innerHTML; $("vTipo").setAttribute("aria-expanded", $("tl").hidden ? "false" : "true");
+}
+function tCerrar(){ $("tl").hidden = true; $("vTipo").setAttribute("aria-expanded", "false"); }
+/* Igual que en la lista si coincide (sin importar tildes/mayúsculas); si solo hay una que lo contiene, esa; si no, lo escrito */
+function tResolver(t){
+  var raw = String(t || "").trim(), q = norm(raw), lista = tiposTodos(), m = [];
+  if(!q){ return ""; }
+  for(var i = 0; i < lista.length; i++){ var n = norm(lista[i]); if(n === q){ return lista[i]; } if(n.indexOf(q) > -1){ m.push(lista[i]); } }
+  return m.length === 1 ? m[0] : raw;
+}
+function tElegir(t){ $("vTipo").value = t; tCerrar(); sucio = true; vista(); }
+$("vTipo").addEventListener("focus", tPintar);
+$("vTipo").addEventListener("input", tPintar);
+$("vTipo").addEventListener("keydown", function(e){
+  var items = $("tl").querySelectorAll("li[data-t]");
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault(); if($("tl").hidden){ tPintar(); return; } if(!items.length){ return; }
+    tSel = (tSel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    [].forEach.call(items, function(li, j){ li.className = j === tSel ? "on" : ""; });
+    items[tSel].scrollIntoView({ block: "nearest" });
+  } else if(e.key === "Enter" && !$("tl").hidden){
+    e.preventDefault(); if(tSel > -1){ tElegir(items[tSel].getAttribute("data-t")); } else { tCerrar(); }
+  } else if(e.key === "Escape" && !$("tl").hidden){ e.stopPropagation(); tCerrar(); }
+});
+$("tl").addEventListener("mousedown", function(e){ e.preventDefault(); });
+$("tl").addEventListener("click", function(e){ var li = e.target.closest("li[data-t]"); if(li){ tElegir(li.getAttribute("data-t")); } });
+$("vTipo").addEventListener("blur", function(){ setTimeout(function(){ tCerrar(); var r = tResolver($("vTipo").value); if(r && r !== $("vTipo").value){ $("vTipo").value = r; vista(); } }, 150); });
+
 $("vZona").addEventListener("change", function(){ $("vZonaOtra").hidden = this.value !== "__otra"; if(this.value === "__otra"){ $("vZonaOtra").focus(); } });
 $("bNueva").addEventListener("click", function(){ abrir(null); });
 $("bCancelar").addEventListener("click", intentarCerrar);
@@ -739,7 +791,7 @@ $("bGuardar").addEventListener("click", guardar);
 $("drawer").addEventListener("keydown", function(e){ if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); guardar(); } });
 function guardar(){
   var zona = $("vZona").value === "__otra" ? $("vZonaOtra").value.trim() : $("vZona").value;
-  var v = { id: editId, title: $("vTit").value.trim(), zone: zona, lugar: $("vLug").value.trim(), cat: $("vTipo").value,
+  var v = { id: editId, title: $("vTit").value.trim(), zone: zona, lugar: $("vLug").value.trim(), cat: tResolver($("vTipo").value),
             req: $("vReq").value, kw: $("vKw").value.trim(), publicada: $("vPub").checked };
   if(ME.admin){ v.gestor = $("vGes").value; }
   var m = $("mVac"), b = $("bGuardar"), bt = b.querySelector("span");
