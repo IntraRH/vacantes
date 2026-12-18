@@ -70,7 +70,7 @@
   .st span{font-size:12.5px;color:var(--mute);font-weight:500}
   .st[aria-pressed="true"]{border-color:var(--p);background:var(--p-soft)}
   .st.warn b{color:var(--amber)}
-  .st.link span{display:flex;align-items:center;gap:4px}
+  .st.link{display:none}
 
   .tools{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
   .search{position:relative;flex:1 1 260px}
@@ -160,8 +160,7 @@
   @media (max-width:980px){
     .db{grid-template-columns:1fr}
     .dprev{border-left:0;border-top:1px solid var(--line)}
-    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .st.link{display:none}
+    .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
   }
   @media (max-width:760px){
     .wrap{padding:0 14px}
@@ -170,8 +169,8 @@
     .head{margin-top:18px}
     .head h1{font-size:20px}
     .head .btn{width:100%}
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .st{padding:9px 12px}.st b{font-size:19px}
+    .stats{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-right:-14px;padding-right:14px}.stats::-webkit-scrollbar{display:none}
+    .st{flex:0 0 auto;width:auto;min-width:92px;padding:8px 12px}.st b{font-size:18px}.st span{white-space:nowrap}
     .tools select{flex:1 1 calc(50% - 30px);min-width:0;font-size:13.5px;padding:9px 8px}
     .th{display:none}
     .tabla{background:transparent;border:0}
@@ -413,7 +412,7 @@
       <button class="st" type="button" data-f="oc"><b id="sOc">–</b><span>Ocultas</span></button>
       <button class="st warn" type="button" data-f="sinreq"><b id="sSin">–</b><span>Sin requisitos</span></button>
       <button class="st warn" type="button" data-f="singes" id="stSinGes" hidden><b id="sSinGes">–</b><span>Sin gestor</span></button>
-      <a class="st link" id="sPostL" href="#" target="_blank" rel="noopener"><b id="sPost">–</b><span>Postulaciones · ver tablero</span></a>
+      <a class="st link" id="sPostL" href="#" target="_blank" rel="noopener" hidden><b id="sPost">–</b><span>Postulaciones</span></a>
     </div>
 
     <div class="tools">
@@ -478,7 +477,7 @@
       <div class="fld" id="fldGes" hidden><label class="l" for="vGes">Gestor <small>(quién maneja esta vacante y sus candidatos)</small></label><select id="vGes"></select></div>
       <div class="fld"><label class="l" for="vReq">Requisitos <small>(uno por línea)</small><span class="cnt" id="reqCnt"></span></label>
         <textarea id="vReq" placeholder="Bachiller.&#10;Experiencia en caja.&#10;Residir en Verón, Bávaro o Punta Cana."></textarea>
-        <div class="hint">Escribe cada requisito en una línea. Si lo dejas vacío, el candidato verá: “Requisitos al contactarte”.</div></div>
+        <div class="hint">Escribe cada requisito en una línea. Si lo dejas vacío, se le explicarán al contactarle.</div></div>
       <div class="fld"><label class="l" for="vKw">Palabras para el buscador <small>(opcional, no se muestran)</small></label>
         <input type="text" id="vKw" maxlength="300" placeholder="Ej. chofer, conductor, transporte" autocomplete="off">
         <div class="hint">Ayudan a que la vacante aparezca cuando el candidato busca con otras palabras.</div></div>
@@ -720,7 +719,7 @@ function pintar(){
 function fila(v){
   var n = cuantas(v), id = esc(v.id);
   var meta = '<span>' + esc(v.cat || "Sin tipo") + '</span>' +
-    (v.req.length ? '<span>· ' + v.req.length + ' requisito' + (v.req.length === 1 ? "" : "s") + '</span>' : '<span class="pill warn">Sin requisitos</span>') +
+    (v.req.length ? '<span>· ' + v.req.length + ' requisito' + (v.req.length === 1 ? "" : "s") + '</span>' : "") +
     (v.publicada ? "" : '<span class="pill off">Oculta</span>') +
     (ME.admin ? (v.gestor ? '<span class="pill ges">' + esc(v.gestor) + '</span>' : '<span class="pill warn">Sin gestor</span>') : "");
   var menu = (menuId && menuId === v.id) ? '<div class="menu" role="menu">' +
@@ -842,9 +841,9 @@ function vista(){
   $("reqCnt").textContent = req.length ? req.length + " requisito" + (req.length === 1 ? "" : "s") : "";
   $("pv").innerHTML = '<div class="ph"><span class="tile">' + ico(I.brief) + '</span><div><h4>' + esc(t) + '</h4>' +
     '<div class="tg"><span class="z">' + ico(I.pin) + esc(zona) + (lug ? " · " + esc(lug) : "") + '</span>' + ($("vTipo").value ? '<span>' + esc($("vTipo").value) + '</span>' : '') + '</div></div></div>' +
-    '<div class="pf">' + (req.length ? '<div class="rq"><b>Ver requisitos ▴</b><ul>' + req.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div>' : '<p class="nr">Requisitos al contactarte</p>') +
+    '<div class="pf">' + (req.length ? '<div class="rq"><b>Ver requisitos ▴</b><ul>' + req.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div>' : '<p class="nr"></p>') +
     '<span class="ap">Aplicar aquí <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>';
-  $("pvLink").innerHTML = $("vPub").checked ? "Enlace directo para anuncios:<br><b>" + esc(PAGINA + "?puesto=" + encodeURIComponent($("vTit").value.trim() || "…")) + "</b>" : "<b>Oculta:</b> no aparecerá en la página hasta que la publiques.";
+  $("pvLink").innerHTML = $("vPub").checked ? "Enlace directo para anuncios:<br><b>" + esc(PAGINA + "?puesto=" + encodeURIComponent($("vTit").value.trim() || "nombre-del-puesto")) + "</b>" : "<b>Oculta:</b> no aparecerá en la página hasta que la publiques.";
 }
 $("fVac").addEventListener("input", function(){ sucio = true; $("bCancelar").textContent = "Cancelar"; $("mVac").hidden = true; vista(); });
 $("fVac").addEventListener("change", vista);
@@ -1145,7 +1144,7 @@ function pintarBanco(){
     return '<article class="bc' + (x.s.etapa === "Descartado" ? " desc" : "") + '">' +
       '<div class="bn">' + esc(x.c.nombre + " " + x.c.apellido) + '</div>' +
       '<span class="bi">★ ' + esc(interesDe(x.s) || "Sin indicar") + '</span>' +
-      '<div class="bm">' + ico(I.pin) + ' ' + esc(x.c.vive || "—") + ' · ' + esc(fechaCorta(x.s.postulo)) + ' · ' + esc(x.c.id) + (x.s.etapa === "Descartado" ? " · Descartado" : "") + '</div>' +
+      '<div class="bm">' + ico(I.pin) + ' ' + esc(x.c.vive || "—") + ' · ' + esc(fechaCorta(x.s.postulo)) + (x.s.etapa === "Descartado" ? " · Descartado" : "") + '</div>' +
       (otros.length ? '<div class="bw">Ya está en proceso: ' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "administración") + ")"; }).join("; ")) + '</div>' : "") +
       '<div class="bb"><button class="btn sec" type="button" data-bver="' + i + '">Ver CV y datos</button><button class="btn ok" type="button" data-bpost="' + i + '">Postular</button></div>' +
     '</article>';
@@ -1215,7 +1214,7 @@ function pintarFicha(){
     (dig ? '<a class="btn wa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(m.texto) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="tel:+' + wa + '">Llamar</a>' : "") +
     (c.correo ? '<a class="btn sec" href="' + esc(enlaceCorreo(c.correo, m.asunto, m.texto + "\n\n" + firmaCorreo())) + '"' + (esCelular() ? "" : ' target="_blank" rel="noopener"') + '>Correo</a>' : "") + '</div>' +
     '<dl class="fd"><dt>Teléfono</dt><dd>' + esc(c.tel || "—") + '</dd><dt>Correo</dt><dd>' + esc(c.correo || "—") + '</dd><dt>Vive en</dt><dd>' + esc(c.vive || "—") + '</dd>' +
-    '<dt>Primera vez</dt><dd>' + esc(fechaLarga(c.primera)) + '</dd><dt>Última vez</dt><dd>' + esc(fechaLarga(c.ultima)) + '</dd></dl>';
+    (fechaLarga(c.primera) === fechaLarga(c.ultima) ? '<dt>Postuló</dt><dd>' + esc(fechaLarga(c.primera)) + '</dd>' : '<dt>Primera vez</dt><dd>' + esc(fechaLarga(c.primera)) + '</dd><dt>Última vez</dt><dd>' + esc(fechaLarga(c.ultima)) + '</dd>') + '</dl>';
   /* Aviso: está activo en otro proceso (de otro gestor o de otra vacante) */
   var otros = s ? otrosActivos(s) : [];
   if(otros.length){

@@ -243,6 +243,7 @@
   .copyrow .btn+.btn{margin-left:10px}
   .manual{font-size:14px;color:var(--mute);margin:14px 0 0;word-wrap:break-word;overflow-wrap:anywhere}
   .manual b{color:var(--ink);font-weight:600}
+  .close[hidden]{display:none}
   .close{display:block;width:100%;margin:6px 0 0;border:0;background:transparent;color:var(--mute);font-size:16px;min-height:52px;font-weight:600;cursor:pointer}
   .done .sg{font-weight:700;color:var(--p);margin-top:10px}
 </style>
@@ -262,7 +263,6 @@
       <li><span class="n">2</span><span id="paso2">Postúlate por WhatsApp o correo</span></li>
       <li><span class="n">3</span>Envía tu currículum</li>
     </ol>
-    <span class="fmt">Formatos: <b>PDF, Word o imagen (JPG, PNG)</b></span>
     </div>
   </div>
 </section>
@@ -358,7 +358,7 @@
       <p id="fDoneTx2">Nuestro equipo de Talento revisará tu perfil. Si encaja con la vacante, te escribiremos por WhatsApp o te llamaremos.</p>
       <p class="sg">¡Un saludo Super Gente!</p>
     </div>
-    <button class="close" id="fClose" type="button">Cerrar</button>
+    <button class="close" id="fClose" type="button" hidden>Cerrar</button>
   </div>
 </div>
 
@@ -478,7 +478,7 @@ function build(v){
 }
 
 function reqBlock(v, abierto){
-  if(!v.req || !v.req.length){ return '<p class="noreq">Requisitos al contactarte</p>'; }
+  if(!v.req || !v.req.length){ return '<p class="noreq"></p>'; }
   var li = "";
   for(var k = 0; k < v.req.length; k++){ li += "<li>" + esc(v.req[k]) + "</li>"; }
   return '<details class="req"' + (abierto ? " open" : "") + '><summary>Ver requisitos</summary><ul>' + li + '</ul></details>';
@@ -599,7 +599,7 @@ function openForm(v, btn){
   fEl("fTitle").textContent = banco ? "Déjanos tu currículum" : "Envía tu currículum";
   fEl("fSub").textContent = banco ? "Te tendremos en cuenta para próximas vacantes." : v.title + " · " + v.zone + (v.lugar ? " (" + v.lugar + ")" : "");
   fEl("fldInt").hidden = !banco; fEl("fInt").value = banco && st.q ? st.q : "";
-  fEl("fbody").hidden = false; fEl("fDone").hidden = true;
+  fEl("fbody").hidden = false; fEl("fDone").hidden = true; fEl("fClose").hidden = true;
   fEl("fMsg").hidden = true; fEl("fSend").disabled = false; fEl("fSend").textContent = "Enviar mi currículum";
   var g = fGuardado();
   var hay = false;
@@ -715,7 +715,7 @@ fEl("frm").addEventListener("submit", function(e){
     x.timeout = 120000;
     x.onload = function(){
       var r = {}; try{ r = JSON.parse(x.responseText); }catch(err){}
-      if(r.ok){ fEl("fbody").hidden = true; fEl("fDone").hidden = false; fEl("fDoneTx").textContent = "¡Gracias, " + (d.nombre.split(" ")[0] || "") + "! " + (fv.banco ? "Guardamos tu currículum en nuestro banco de talento para " + d.interes + "." : "Ya tenemos tu currículum para " + fv.title + " (" + (fv.lugar || fv.zone) + ").");
+      if(r.ok){ fEl("fbody").hidden = true; fEl("fDone").hidden = false; fEl("fClose").hidden = false; fEl("fDoneTx").textContent = "¡Gracias, " + (d.nombre.split(" ")[0] || "") + "! " + (fv.banco ? "Guardamos tu currículum en nuestro banco de talento para " + d.interes + "." : "Ya tenemos tu currículum para " + fv.title + " (" + (fv.lugar || fv.zone) + ").");
         fEl("fDoneTx2").textContent = fv.banco ? "Cuando tengamos una vacante que encaje contigo, te escribiremos por WhatsApp o te llamaremos." : "Nuestro equipo de Talento revisará tu perfil. Si encaja con la vacante, te escribiremos por WhatsApp o te llamaremos."; }
       else if(r.error === "muy_grande"){ fError("El archivo pesa demasiado. Prueba con una foto o un PDF más liviano."); }
       else if(r.error === "formato"){ fError("Ese formato no sirve. Usa PDF, Word o una foto."); }
