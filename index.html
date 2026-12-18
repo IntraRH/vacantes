@@ -80,15 +80,28 @@
   .search{display:block;width:100%;height:46px;border:1px solid #D5CBE8;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F70' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 14px center;background-size:20px;padding:0 14px 0 44px;font-size:15px;color:var(--ink);-webkit-appearance:none;appearance:none;box-shadow:0 1px 2px rgba(46,26,85,.04)}
   .search::placeholder{color:#857D9C}
   .search:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(80,48,134,.15)}
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;margin:10px 0 0}
-  .seg button{border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13.5px;color:var(--mute);min-height:38px;padding:0 10px;cursor:pointer;white-space:nowrap}
+  .seg{display:flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;margin:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-width:0}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13.5px;color:var(--mute);min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap}
   .seg button:hover{color:var(--p-dark)}
   .seg button[aria-pressed="true"]{background:var(--p);color:#fff;font-weight:600}
-  @media (min-width:640px){.seg{display:flex}.seg button{flex:1 0 auto;padding:0 16px}}
-  @media (min-width:860px){.tools{display:flex;gap:12px;align-items:center;padding-top:22px}.tools .search{flex:1 1 auto}.tools .seg{flex:0 0 auto;margin:0}}
+  /* Barra de búsqueda fija al bajar, para no perderla en una lista larga */
+  .tools{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:14px 16px 10px;transition:box-shadow .2s}
+  .tools.fija{box-shadow:0 8px 18px -12px rgba(46,26,85,.35);border-bottom:1px solid var(--line)}
+  .frow{display:flex;gap:8px;margin-top:8px;align-items:stretch}
+  .area{flex:0 0 auto;max-width:46%;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23503086' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/14px;padding:0 30px 0 12px;font:inherit;font-size:13.5px;font-weight:500;color:var(--p-dark);-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis}
+  .area:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(80,48,134,.15)}
+  .area.on{border-color:var(--p);background-color:var(--p-soft)}
+  /* Celular: Área y Zona como dos menús iguales; en pantallas grandes, la zona como botones */
+  @media (max-width:639px){.seg{display:none}.area{flex:1 1 0;max-width:none;min-width:0}}
+  @media (min-width:640px){.zsel{display:none}.tools{margin:0 -24px;padding:16px 24px 12px}.seg button{flex:1 0 auto;padding:0 16px}}
+  @media (min-width:860px){.tools{display:flex;gap:10px;align-items:center;padding-top:18px}.tools .search{flex:1 1 auto}.frow{margin:0;flex:0 0 auto}.area{max-width:230px}.tools .seg{flex:0 0 auto}}
   .count{margin:16px 2px 10px;color:var(--mute);font-size:13.5px}
   .count[hidden]{display:none}
   .count b{color:var(--p-dark);font-weight:600}
+  .count button{border:0;background:none;color:var(--p);font:inherit;font-weight:600;cursor:pointer;padding:0 0 0 6px;text-decoration:underline;text-underline-offset:2px}
+  .empty .alt{display:block;margin:18px auto 0;font-size:14px;max-width:340px}
+  .empty .alt a{color:var(--green);font-weight:700}
 
   /* Tarjetas */
   #list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -140,16 +153,20 @@
   .ftx{margin:0 0 12px}
   .fh{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p-dark)}
   .foot .btn-wa{min-height:44px;padding:0 18px;font-size:14px}
-  .soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:380px;margin:0 auto}
+  .soc{display:grid;grid-template-columns:1fr;gap:8px;max-width:360px;margin:0 auto;text-align:left}
   .soc-row{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--p-dark);transition:border-color .15s,box-shadow .15s}
   .soc-row:hover{border-color:#D3C6EA;box-shadow:0 4px 14px rgba(46,26,85,.08)}
   .soc-ic{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
   .soc-ic svg{width:18px;height:18px;fill:#fff}
-  .soc-tx b{display:block;font-size:12.5px;font-weight:600;line-height:1.25}
-  .soc-tx small{display:none}
-  .foot a.mail{color:var(--p);font-weight:600;text-decoration:none;word-break:break-all}
-  .foot a.mail:hover{text-decoration:underline}
-  .fbar{border-top:1px solid var(--line);padding:14px 0 18px;text-align:center;font-size:12px;color:#6B6385}
+  .soc-tx b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
+  .soc-tx small{display:block;font-size:12px;color:var(--mute)}
+  .soc .soc-row{flex-direction:row;gap:12px;padding:8px 14px 8px 8px}
+  .fcon{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--p-dark);font-weight:600;text-decoration:none;margin:0 0 10px;word-break:break-all}
+  .fcon svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .fcon:hover{color:var(--p);text-decoration:underline}
+  .fbar{border-top:1px solid var(--line);padding:14px 16px 18px;text-align:center;font-size:12px;color:#6B6385;display:flex;flex-direction:column;gap:4px;align-items:center}
+  .fbar b{color:var(--p);font-size:13px}
+  @media (min-width:860px){.fbar{flex-direction:row;justify-content:space-between;max-width:1120px;margin:0 auto;padding:16px 24px 20px}.fcon{justify-content:flex-start}}
   @media (min-width:860px){
     .fgrid{grid-template-columns:1fr 1.5fr .9fr;align-items:start;gap:40px;text-align:left;padding-top:38px;padding-bottom:32px}
     .flogo{margin:0 0 12px}
@@ -159,14 +176,17 @@
     .soc-tx b{font-size:13.5px}
     .soc-tx small{display:block;font-size:12px;color:var(--mute)}
   }
-  @media (min-width:1024px){
-    .soc{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .soc-row{flex-direction:column;text-align:center;padding:14px 8px;gap:8px}
-    .soc-tx small{display:none}
-  }
+  @media (min-width:1024px){ .fgrid{grid-template-columns:1.1fr 1.3fr 1fr} }
 
   /* Formulario */
   .fsub{margin:0 0 12px;color:var(--mute);font-size:14px}
+  #fbody{position:relative}
+  #fTitle{padding-right:44px}
+  .fx{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--p-soft);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .fx svg{width:18px;height:18px;fill:none;stroke:var(--p-dark);stroke-width:2.4;stroke-linecap:round}
+  .fx:hover{background:#E4DAF3}
+  /* En computadora no hace falta "Tomar foto" (la clase la pone el código si no es celular) */
+  .escritorio .fopt[for="fCam"],.escritorio .solomovil{display:none}
   .fprev{margin:0 0 12px;padding:9px 12px;background:#FFF8E1;border:1px solid #F0DC9A;border-radius:10px;font-size:13px;color:#5B4A0E}
   .fprev[hidden]{display:none}
   .fprev button{display:inline;border:0;background:none;padding:0;color:var(--p);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
@@ -257,7 +277,11 @@
   <div class="only" id="only" hidden>Estás viendo una sola vacante.<button type="button" id="onlyBtn">Ver todas las vacantes</button></div>
   <div class="tools" id="tools" hidden>
     <input class="search" id="q" type="search" placeholder="Escribe el puesto (ej. chófer)" aria-label="Buscar puesto" autocomplete="off">
-    <div class="seg" id="seg" role="group" aria-label="Zona"></div>
+    <div class="frow">
+      <select class="area" id="area" aria-label="Área de trabajo"><option value="">Todas las áreas</option></select>
+      <select class="area zsel" id="zonaSel" aria-label="Zona"><option value="">Todas las zonas</option></select>
+      <div class="seg" id="seg" role="group" aria-label="Zona"></div>
+    </div>
 
   </div>
   <p class="count" id="count"></p>
@@ -277,8 +301,11 @@
 <a class="soc-row" href="https://www.instagram.com/intraempleos?igsh=YXR4cDZzMG5maTZm" target="_blank" rel="noopener"><span class="soc-ic" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="soc-tx"><b>Instagram</b><small>@intraempleos</small></span></a>
 <a class="soc-row" href="https://www.linkedin.com/in/intrarhecursos/" target="_blank" rel="noopener"><span class="soc-ic" style="background:#0A66C2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="soc-tx"><b>LinkedIn</b><small>intraRHecursos</small></span></a>
 </div></div>
-<div class="fc3"><p class="fh">Correo</p><a class="mail" href="mailto:tugente@intrarhecursos.com">tugente@intrarhecursos.com</a></div>
-</div><div class="fbar">intraRHecursos · Oportunidades de empleo</div></footer>
+<div class="fc3"><p class="fh">Contacto</p>
+<a class="fcon" href="mailto:tugente@intrarhecursos.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>tugente@intrarhecursos.com</a>
+<a class="fcon" id="footTel" href="https://wa.me/18494524751" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>849-452-4751 (WhatsApp)</a>
+</div>
+</div><div class="fbar"><span>© <span id="anio">2026</span> intraRHecursos · Oportunidades de empleo</span><b>¡Un saludo Super Gente!</b></div></footer>
 
 <div class="sheet" id="sheet" hidden>
   <div class="panel2" role="dialog" aria-modal="true" aria-labelledby="sTitle">
@@ -301,6 +328,7 @@
 <div class="sheet" id="fsheet" hidden>
   <div class="panel2" role="dialog" aria-modal="true" aria-labelledby="fTitle">
     <div id="fbody">
+      <button class="fx" type="button" id="fX" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       <h3 id="fTitle">Envía tu currículum</h3>
       <p class="fsub" id="fSub"></p>
       <p class="fprev" id="fPrev" hidden>Usamos los datos que escribiste antes. <button type="button" id="fPrevBtn">¿Es otra persona? Empezar en blanco</button></p>
@@ -322,9 +350,9 @@
           <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
           <input type="file" id="fDoc" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" hidden>
           <div class="filebtn ok" id="fileBtn" hidden><span id="fileIc"></span><span id="fileTx"></span><button type="button" class="fchg" id="fChg">Cambiar</button></div>
-          <div class="fhint">PDF, Word o foto (JPG, PNG). Si lo tienes en papel, toca <b>Tomar foto</b>.</div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
+          <div class="fhint">PDF, Word o foto (JPG, PNG).<span class="solomovil"> Si lo tienes en papel, toca <b>Tomar foto</b>.</span></div><div class="err" id="cvErr">Adjunta tu currículum</div></div>
         <div class="hp" aria-hidden="true"><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
-        <button class="btn fsend" id="fSend" type="submit">Enviar</button>
+        <button class="btn fsend" id="fSend" type="submit">Enviar mi currículum</button>
         <p class="priv">Al enviar, aceptas que intraRHecursos use tus datos solo para procesos de selección de personal.</p>
         <p class="fmsg" id="fMsg" hidden></p>
       </form>
@@ -492,6 +520,14 @@ function buildTools(){
   var z = '<button type="button" data-zone="">Todas</button>';
   uniq("zone").sort().forEach(function(x){ z += '<button type="button" data-zone="' + esc(x) + '">' + esc(x) + '</button>'; });
   document.getElementById("seg").innerHTML = z;
+  /* Áreas: solo las que tienen vacantes ahora, con cuántas hay */
+  var cuenta = {};
+  VACANTES.forEach(function(v){ var c = v.cat || "Otros"; cuenta[c] = (cuenta[c] || 0) + 1; });
+  var sel = document.getElementById("area"), cats = Object.keys(cuenta).sort(function(a, b){ return a.localeCompare(b, "es"); });
+  sel.innerHTML = '<option value="">Todas las áreas</option>' + cats.map(function(c){ return '<option value="' + esc(c) + '">' + esc(c) + ' (' + cuenta[c] + ')</option>'; }).join("");
+  sel.hidden = cats.length < 2;
+  var zs = document.getElementById("zonaSel");
+  zs.innerHTML = '<option value="">Todas las zonas</option>' + uniq("zone").sort().map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join("");
 }
 var KW = [
  [/Ch[oó]fer/i,"chofer conductor camion camionero transporte transportista logistica reparto delivery almacen"],
@@ -534,7 +570,7 @@ function render(){
     if(!v._k){ v._k = kwOf(v); }
     var okq = true;
     if(q){ if(st.exact){ okq = (t === st.exact); } else { q.split(/\s+/).forEach(function(w){ if(w && v._k.indexOf(w) < 0){ okq = false; } }); } }
-    return (!st.zone || v.zone === st.zone) && okq;
+    return (!st.zone || v.zone === st.zone) && (!st.cat || (v.cat || "Otros") === st.cat) && okq;
   });
   [].forEach.call(tools.querySelectorAll("button"), function(b){
     var on = b.getAttribute("data-zone") === st.zone;
@@ -542,10 +578,14 @@ function render(){
   });
   var cnt = document.getElementById("count");
   cnt.hidden = solo;
-  cnt.innerHTML = "<b>" + shown.length + "</b> " + (shown.length === 1 ? "vacante" : "vacantes");
+  var filtro = st.zone || st.cat || st.q;
+  cnt.innerHTML = "<b>" + shown.length + "</b> " + (shown.length === 1 ? "vacante" : "vacantes") + (filtro && shown.length ? ' <button type="button" data-clear="1">Quitar filtros</button>' : "");
+  var ar = document.getElementById("area"); if(ar){ ar.value = st.cat; ar.classList.toggle("on", !!st.cat); }
+  var zs = document.getElementById("zonaSel"); if(zs){ zs.value = st.zone; zs.classList.toggle("on", !!st.zone); }
   var abierto = false, html = "";
   for(var i = 0; i < shown.length; i++){ html += card(shown[i], i, abierto); }
-  document.getElementById("list").innerHTML = html || '<div class="empty">No encontramos vacantes con eso.<button type="button" data-clear="1">Ver todas las vacantes</button></div>';
+  document.getElementById("list").innerHTML = html || '<div class="empty">No encontramos vacantes con eso.<button type="button" data-clear="1">Ver todas las vacantes</button>' +
+    '<span class="alt">¿No está el puesto que buscas? <a href="' + esc(waLink(null, "¡Hola, equipo de intraRHecursos! Busco empleo y me gustaría dejarles mi currículum.")) + '" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y déjanos tu currículum para próximas vacantes.</span></div>';
 }
 
 /* ---- Formulario propio (guarda en Drive/Hoja vía Apps Script) ---- */
@@ -562,7 +602,7 @@ function openForm(v, btn){
   fv = v; fBtnOrigen = btn; fFile = null;
   fEl("fSub").textContent = v.title + " · " + v.zone + (v.lugar ? " (" + v.lugar + ")" : "");
   fEl("fbody").hidden = false; fEl("fDone").hidden = true;
-  fEl("fMsg").hidden = true; fEl("fSend").disabled = false; fEl("fSend").textContent = "Enviar";
+  fEl("fMsg").hidden = true; fEl("fSend").disabled = false; fEl("fSend").textContent = "Enviar mi currículum";
   var g = fGuardado();
   var hay = false;
   for(var k in fIds){ fEl(fIds[k]).value = g[k] || ""; if(g[k]){ hay = true; } }
@@ -691,6 +731,7 @@ function fError(t){
 }
 fEl("frm").addEventListener("input", function(e){ var b = e.target.parentNode; if(b && b.classList){ b.classList.remove("bad"); } });
 fEl("fClose").addEventListener("click", closeForm);
+fEl("fX").addEventListener("click", closeForm);
 fsheet.addEventListener("click", function(e){ if(e.target === fsheet){ closeForm(); } });
 document.addEventListener("keydown", function(e){ if((e.key === "Escape" || e.keyCode === 27) && !fsheet.hidden){ closeForm(); } });
 
@@ -760,6 +801,9 @@ function init(){
   var dudas = waLink(null, "¡Hola, equipo de intraRHecursos! Tengo una duda sobre las vacantes: ");
   document.getElementById("footWa").innerHTML = ICON_WA + "Escríbenos por WhatsApp";
   document.getElementById("footWa").href = dudas;
+  try{ document.getElementById("anio").textContent = new Date().getFullYear(); }catch(e){}
+  try{ var tactil = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+       if(!tactil){ document.documentElement.classList.add("escritorio"); } }catch(e){}
   document.getElementById("topWa").innerHTML = ICON_WA + "<span>¿Dudas? Escríbenos</span>"; document.getElementById("topWa").href = dudas;
 
   document.getElementById("list").addEventListener("click", function(e){
@@ -783,6 +827,14 @@ function init(){
       else if(c){ st.cat = c.getAttribute("data-cat"); render(); }
     });
     qEl.addEventListener("input", function(){ st.q = qEl.value; st.exact = ""; render(); });
+    document.getElementById("area").addEventListener("change", function(){ st.cat = this.value; render(); try{ document.getElementById("count").scrollIntoView({ block: "nearest" }); }catch(e){} });
+    document.getElementById("zonaSel").addEventListener("change", function(){ st.zone = this.value; render(); });
+    document.getElementById("count").addEventListener("click", function(e){
+      if(up(e.target, this, "data-clear")){ st.cat = ""; st.zone = ""; st.q = ""; st.exact = ""; qEl.value = ""; render(); }
+    });
+    /* Sombra suave cuando la barra de búsqueda queda fija arriba */
+    var marca = document.createElement("div"); tools.parentNode.insertBefore(marca, tools);
+    if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ tools.classList.toggle("fija", !es[0].isIntersecting); }).observe(marca); }
   }
 
   /* Enlace directo a una vacante: ?puesto=Cajera  (muestra solo esa vacante) */
