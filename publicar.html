@@ -193,11 +193,25 @@
   .vistas button{border:0;background:none;padding:10px 14px 11px;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:7px}
   .vistas button:hover{color:var(--p-dark)}
   .vistas button[aria-selected="true"]{color:var(--p);border-bottom-color:var(--p)}
+  .vistas button{white-space:nowrap}
+  @media (max-width:480px){ .vistas .lg{display:none} .vistas button{padding:10px 10px 11px} }
   .vistas .nb{font-size:11.5px;background:var(--p-soft);color:var(--p);border-radius:999px;padding:1px 8px;font-weight:600}
   .cn.ir{cursor:pointer;border-radius:8px;padding:4px 6px;margin:-4px -6px}
   .cn.ir:hover{background:var(--p-soft);color:var(--p)}
 
   /* ===== Tablero de candidatos ===== */
+  .bcnt{margin:0 0 10px;color:var(--mute);font-size:13px}
+  .blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .bc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(46,26,85,.05);transition:box-shadow .15s,border-color .15s}
+  .bc:hover{border-color:var(--p-line);box-shadow:0 6px 16px rgba(46,26,85,.10)}
+  .bc .bn{font-weight:700;color:var(--p-dark);font-size:15px;line-height:1.25}
+  .bc .bi{display:inline-flex;align-self:flex-start;background:#FFF4D6;color:#7A5A00;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+  .bc .bm{font-size:12.5px;color:var(--mute)}
+  .bc .bm .i{width:13px;height:13px;vertical-align:-2px}
+  .bc .bw{font-size:12px;background:#FDECEC;color:#A11C1C;border-radius:8px;padding:5px 8px}
+  .bc .bb{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+  .bc .bb .btn{min-height:36px;padding:0 12px;font-size:13px;flex:1;justify-content:center}
+  .bc.desc{opacity:.7}
   .ktools{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}
   .ktools .search{flex:1 1 240px}
   .ktools select{flex:0 1 240px;min-width:0}
@@ -349,6 +363,7 @@
   <nav class="vistas" id="vistas" role="tablist" hidden>
     <button type="button" role="tab" id="tabVac" data-v="vac" aria-selected="true">Vacantes</button>
     <button type="button" role="tab" id="tabCrm" data-v="crm" aria-selected="false">Candidatos <span class="nb" id="nbCrm" hidden></span></button>
+    <button type="button" role="tab" id="tabBan" data-v="banco" aria-selected="false">Banco<span class="lg"> de talento</span> <span class="nb" id="nbBan" hidden></span></button>
   </nav>
   <section id="panel" hidden>
     <div class="head">
@@ -392,6 +407,20 @@
       <button class="ab" id="kRec" type="button" title="Actualizar" aria-label="Actualizar tablero"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
     </div>
     <div class="kb" id="kb"><div class="kload">Cargando candidatos…</div></div>
+  </section>
+
+  <section id="bancoV" hidden>
+    <div class="head">
+      <div><h1>Banco de talento</h1><p>Personas que no encontraron su vacante y dejaron su currículum. Ábrelas para ver su CV y postúlalas a una de tus vacantes cuando encajen.</p></div>
+    </div>
+    <div class="ktools">
+      <div class="search"><svg class="i" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" id="bBus" placeholder="Buscar por nombre, teléfono, interés o zona" aria-label="Buscar en el banco"></div>
+      <select id="bArea" aria-label="Interés"><option value="">Todos los intereses</option></select>
+      <select id="bEst" aria-label="Estado"><option value="act">Disponibles</option><option value="desc">Descartados</option><option value="">Todos</option></select>
+      <button class="ab" id="bRec" type="button" title="Actualizar" aria-label="Actualizar banco"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
+    </div>
+    <p class="bcnt" id="bCnt"></p>
+    <div class="blist" id="bList"><div class="kload">Cargando…</div></div>
   </section>
 </main>
 
@@ -593,7 +622,7 @@ $("fLogin").addEventListener("submit", function(e){
     $("vistas").hidden = false;
     datos(r);
     var vg = ""; try{ vg = sessionStorage.getItem("intra_vista") || ""; }catch(x){}
-    if(vg === "crm"){ abrirVista("crm"); }
+    if(vg === "crm" || vg === "banco"){ abrirVista(vg); } else { api({ accion: "admin_crm" }, function(r2){ if(r2.ok && !CRM){ CRM = r2; crmT = Date.now(); if(r2.etapas){ ETAPAS = r2.etapas; } llenarFiltros(); } }); }
   });
 });
 $("bSalir").addEventListener("click", function(){ try{ sessionStorage.removeItem("intra_admin"); }catch(x){} location.reload(); });
@@ -884,8 +913,10 @@ function nombreVac(s){ var v = vacPor(s.idVac); return v ? v.title + (v.lugar ? 
 
 function abrirVista(v, vacId){
   vistaAct = v;
-  $("panel").hidden = v !== "vac"; $("crm").hidden = v !== "crm";
+  $("panel").hidden = v !== "vac"; $("crm").hidden = v !== "crm"; $("bancoV").hidden = v !== "banco";
   $("tabVac").setAttribute("aria-selected", v === "vac" ? "true" : "false"); $("tabCrm").setAttribute("aria-selected", v === "crm" ? "true" : "false");
+  $("tabBan").setAttribute("aria-selected", v === "banco" ? "true" : "false");
+  if(v === "banco"){ if(!CRM || Date.now() - crmT > 60000){ cargarCrm(); } else { llenarFiltros(); pintarBanco(); } }
   try{ sessionStorage.setItem("intra_vista", v); }catch(x){}
   if(v === "crm"){
     if(vacId !== undefined){ $("kVac").setAttribute("data-quiere", vacId); }
@@ -900,7 +931,7 @@ function cargarCrm(aviso){
     if(!r.ok){ $("kb").innerHTML = '<div class="kload">No se pudo cargar. <a href="#" id="kReint">Intentar de nuevo</a></div>'; toast(errTxt(r), true); return; }
     CRM = r; crmT = Date.now(); if(r.etapas){ ETAPAS = r.etapas; }
     CVS = {};
-    llenarFiltros(); pintarKb();
+    llenarFiltros(); pintarKb(); pintarBanco();
     if(F && !$("ficha").hidden){ pintarFicha(); }
     if(aviso){ toast("Tablero actualizado"); }
   });
@@ -924,8 +955,8 @@ function llenarFiltros(){
   ops.sort(function(a, b){ return (b.n > 0) - (a.n > 0) || a.t.localeCompare(b.t, "es"); });
   var nb = bancoSeg().filter(function(x){ return candPor(x.idCand); }).length;
   sv.innerHTML = '<option value="">' + (ME.admin ? "Todas las vacantes" : "Todas mis vacantes") + ' (' + mios.length + ')</option>' +
-    (nb ? '<option value="BANCO">★ Banco de talento (' + nb + ')</option>' : "") + ops.map(function(o){ return '<option value="' + esc(o.k) + '">' + esc(o.t) + " (" + o.n + ")</option>"; }).join("");
-  sv.value = (sel === "BANCO" && nb) || ops.some(function(o){ return o.k === sel; }) ? sel : "";
+    ops.map(function(o){ return '<option value="' + esc(o.k) + '">' + esc(o.t) + " (" + o.n + ")</option>"; }).join("");
+  sv.value = ops.some(function(o){ return o.k === sel; }) ? sel : "";
   var sg = $("kGes"); sg.hidden = !ME.admin;
   if(ME.admin){
     var gsel = sg.value, gs = (CRM.gestores || GES).slice();
@@ -935,6 +966,9 @@ function llenarFiltros(){
   }
   var nuevos = mios.filter(function(s){ return s.etapa === "Nuevo"; }).length;
   $("nbCrm").textContent = nuevos; $("nbCrm").hidden = !nuevos; $("nbCrm").title = nuevos + " en Nuevo";
+  var disp = bancoSeg().filter(function(x){ return x.etapa !== "Descartado" && candPor(x.idCand); }).length;
+  $("nbBan").textContent = disp; $("nbBan").hidden = !disp; $("nbBan").title = disp + " disponibles";
+  if(vistaAct === "banco"){ pintarBanco(); }
 }
 ["kVac", "kGes"].forEach(function(id){ $(id).addEventListener("change", pintarKb); });
 $("kBus").addEventListener("input", pintarKb);
@@ -976,6 +1010,49 @@ function tarjeta(x, i, conPuesto){
       (s.veces > 1 ? '<span class="kx">Aplicó ' + s.veces + ' veces</span>' : "") + '<span>' + esc(c.id) + '</span></div>' +
   '</article>';
 }
+
+/* ---- Banco de talento (pestaña propia) ---- */
+var BL = [];
+function pintarBanco(){
+  if(!CRM || !$("bList")){ return; }
+  var todos = bancoSeg().map(function(s){ return { s: s, c: candPor(s.idCand) }; }).filter(function(x){ return x.c; });
+  var sa = $("bArea"), av = sa.value, cuenta = {};
+  todos.forEach(function(x){ var k = interesDe(x.s) || "Sin indicar"; cuenta[k] = (cuenta[k] || 0) + 1; });
+  var ks = Object.keys(cuenta).sort(function(a, b){ return a.localeCompare(b, "es"); });
+  sa.innerHTML = '<option value="">Todos los intereses</option>' + ks.map(function(k){ return '<option value="' + esc(k) + '">' + esc(k) + ' (' + cuenta[k] + ')</option>'; }).join("");
+  sa.value = ks.indexOf(av) > -1 ? av : "";
+  var q = norm($("bBus").value.trim()), qd = $("bBus").value.replace(/\D/g, ""), est = $("bEst").value, ar = sa.value;
+  BL = todos.filter(function(x){
+    if(est === "act" && x.s.etapa === "Descartado"){ return false; }
+    if(est === "desc" && x.s.etapa !== "Descartado"){ return false; }
+    if(ar && (interesDe(x.s) || "Sin indicar") !== ar){ return false; }
+    if(q){
+      var t = norm(x.c.nombre + " " + x.c.apellido + " " + x.c.id + " " + x.c.vive + " " + interesDe(x.s));
+      if(t.indexOf(q) < 0 && !(qd.length >= 3 && x.c.tel.replace(/\D/g, "").indexOf(qd) > -1)){ return false; }
+    }
+    return true;
+  }).sort(function(a, b){ return (b.s.postulo || 0) - (a.s.postulo || 0); });
+  $("bCnt").textContent = BL.length + (BL.length === 1 ? " persona" : " personas") + (est === "act" ? (BL.length === 1 ? " disponible" : " disponibles") : est === "desc" ? (BL.length === 1 ? " descartada" : " descartadas") : "");
+  if(!todos.length){ $("bList").innerHTML = '<div class="kload">Todavía nadie ha dejado su currículum en el banco. Cuando alguien no encuentre su vacante en la página y lo deje, aparecerá aquí.</div>'; return; }
+  $("bList").innerHTML = BL.length ? BL.map(function(x, i){
+    var otros = otrosActivos(x.s);
+    return '<article class="bc' + (x.s.etapa === "Descartado" ? " desc" : "") + '">' +
+      '<div class="bn">' + esc(x.c.nombre + " " + x.c.apellido) + '</div>' +
+      '<span class="bi">★ ' + esc(interesDe(x.s) || "Sin indicar") + '</span>' +
+      '<div class="bm">' + ico(I.pin) + ' ' + esc(x.c.vive || "—") + ' · ' + esc(fechaCorta(x.s.postulo)) + ' · ' + esc(x.c.id) + (x.s.etapa === "Descartado" ? " · Descartado" : "") + '</div>' +
+      (otros.length ? '<div class="bw">Ya está en proceso: ' + esc(otros.map(function(o){ return nombreVac(o) + " (" + (o.gestor || "administración") + ")"; }).join("; ")) + '</div>' : "") +
+      '<div class="bb"><button class="btn sec" type="button" data-bver="' + i + '">Ver CV y datos</button><button class="btn ok" type="button" data-bpost="' + i + '">Postular</button></div>' +
+    '</article>';
+  }).join("") : '<div class="kload">Nadie con este filtro.</div>';
+}
+["bArea", "bEst"].forEach(function(id){ $(id).addEventListener("change", pintarBanco); });
+$("bBus").addEventListener("input", pintarBanco);
+$("bRec").addEventListener("click", function(){ cargarCrm(true); });
+$("bList").addEventListener("click", function(e){
+  var v = e.target.closest("[data-bver]"), p = e.target.closest("[data-bpost]");
+  if(v){ abrirFicha(BL[Number(v.getAttribute("data-bver"))]); }
+  else if(p){ var x = BL[Number(p.getAttribute("data-bpost"))]; if(x){ abrirPost("", x.c.id); } }
+});
 
 /* Arrastrar y soltar entre etapas */
 var arrastrando = null;
