@@ -504,6 +504,15 @@ var I = {
 var ERR = { clave: "Clave incorrecta.", bloqueado: "Demasiados intentos. Espera 10 minutos.", faltan_datos: "Faltan datos obligatorios.", no_existe: "Ya no existe. Toca Actualizar.",
   permiso: "Eso lo maneja otro gestor: no tienes permiso para cambiarlo.", formato: "Ese archivo no se acepta. Usa PDF, Word o una foto.", muy_grande: "El archivo pesa más de 10 MB.", sin_cv: "No tiene currículum guardado." };
 var ME = { nombre: "", admin: true }, GES = [];
+/* Correo: en el celular abre la app (mailto); en la PC abre Gmail en el navegador con la cuenta de la empresa,
+   porque en la PC "mailto" solo funciona si hay un programa de correo instalado (Outlook, Mail…). */
+var CUENTA_CORREO = "tugente@intrarhecursos.com";
+function esCelular(){ try{ return window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }catch(e){ return false; } }
+function enlaceCorreo(para, asunto, cuerpo){
+  if(esCelular()){ return "mailto:" + para + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo); }
+  return "https://mail.google.com/mail/?authuser=" + encodeURIComponent(CUENTA_CORREO) + "&view=cm&fs=1&to=" + encodeURIComponent(para) +
+    "&su=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+}
 function errTxt(r){
   if(r.error === "ocupado"){ return "Este candidato está activo con " + (r.por || "otro gestor") + (r.puesto ? " (" + r.puesto + " · " + r.etapa + ")" : "") + ". No puedes usarlo hasta que " + (r.por || "ese gestor") + " lo descarte o lo contrate."; }
   return ERR[r.error] || "No se pudo completar. Revisa tu internet e intenta de nuevo.";
@@ -977,7 +986,7 @@ function pintarFicha(){
   var msg = "Hola " + c.nombre.split(" ")[0] + ", te escribimos de intraRHecursos por tu postulación" + (s ? " a " + (vacPor(s.idVac) ? vacPor(s.idVac).title : s.puesto) : "") + ".";
   var h = '<div class="fcont">' +
     (dig ? '<a class="btn wa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="tel:+' + wa + '">Llamar</a>' : "") +
-    (c.correo ? '<a class="btn sec" href="mailto:' + esc(c.correo) + '">Correo</a>' : "") + '</div>' +
+    (c.correo ? '<a class="btn sec" href="' + esc(enlaceCorreo(c.correo, s ? "Tu postulación a " + (vacPor(s.idVac) ? vacPor(s.idVac).title : s.puesto) + " · intraRHecursos" : "intraRHecursos", msg)) + '"' + (esCelular() ? "" : ' target="_blank" rel="noopener"') + '>Correo</a>' : "") + '</div>' +
     '<dl class="fd"><dt>Teléfono</dt><dd>' + esc(c.tel || "—") + '</dd><dt>Correo</dt><dd>' + esc(c.correo || "—") + '</dd><dt>Vive en</dt><dd>' + esc(c.vive || "—") + '</dd>' +
     '<dt>Primera vez</dt><dd>' + esc(fechaLarga(c.primera)) + '</dd><dt>Última vez</dt><dd>' + esc(fechaLarga(c.ultima)) + '</dd></dl>';
   /* Aviso: está activo en otro proceso (de otro gestor o de otra vacante) */
